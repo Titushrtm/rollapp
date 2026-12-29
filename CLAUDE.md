@@ -14,6 +14,8 @@ Adresse: https://titushrtm.github.io/rollapp/ (GitHub Pages, Branch `main`, Ordn
 
 **Versionsnummer (Wunsch des Nutzers): Jede große Änderung bekommt eine neue Nummer.** Vorher in `js/version.js` oben eintragen: große Änderung nächste ganze Zahl (4, 5, 6), kleine Änderung Stelle dahinter (4.1). Dazu Datum und kurz in einfachen Worten, was neu ist. Die Nummer auch in den Titel des Pull Requests schreiben.
 
+**Mergen (Wunsch des Nutzers vom 29.12.2026): Claude merged eigene Pull Requests selbst nach `main`**, mit Merge-Commit, sobald alle Tests sauber sind. Danach prüfen, ob die Seite die neue Version ausliefert. Vorher fragen, wenn gespeicherte Daten oder Sicherheitshinweise betroffen sind. Pull Requests von anderen nie selbst mergen.
+
 Aufteilung: Alles zu einem Fahrzeug liegt in `modelle/<id>/`, die App selbst in `js/`. In `js/` und `index.html` steht nichts, was nur für ein Modell gilt. Normale Skripte mit gemeinsamen globalen Namen, keine Module, damit die Seite auch per Doppelklick läuft.
 
 Ablauf: `modelle/liste.js` und `js/start.js` laufen zuerst. `start.js` bestimmt das gewählte Fahrzeug (`FZ`), lädt dessen Dateien und danach die App (Reihenfolge steht dort). Jede Modelldatei trägt ihre Teile in `BUCH` ein, `js/buch.js` macht daraus die globalen Namen mit leeren Vorgaben. Es ist immer nur ein Reparaturbuch geladen, beim Wechsel lädt die Seite neu.
