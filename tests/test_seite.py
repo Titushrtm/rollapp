@@ -17,7 +17,7 @@ async def main():
  for(const k in BAUM)if(!seen.has(k))o.push('verwaist '+k);const nie=ids.filter(i=>!ziel.has(i));
  for(const k in ERK)ERK[k][1].forEach(i=>ids.includes(i)||o.push('ERK '+i));return{fehler:o,Fehlerbilder:ids.length,Schritte:FEHLER.reduce((a,f)=>a+f.s.length,0),Defekte:opt.length-1,Pfade:pf,ohneFrage:nie}}'''))
         # Links und Ansichten
-        print('Links',await ev("[...document.querySelectorAll('a[href^=\"#\"]')].filter(a=>!['start','fehler','check','plan','wissen','werte'].includes(a.hash.slice(1))&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)"))
+        print('Links',await ev("[...document.querySelectorAll('a[href^=\"#\"]')].filter(a=>!['start','fehler','check','plan','wissen','werte','heft'].includes(a.hash.slice(1))&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)"))
         click=lambda s:ev(f"document.querySelector(`{s}`).dispatchEvent(new MouseEvent('click',{{bubbles:true,cancelable:true}}))")
         # alle Defekte: was leuchtet, was sagt das Messgeraet
         await pg.goto(U+'#plan')
@@ -49,7 +49,7 @@ async def main():
         # Breite in allen Ansichten bei 320 und 360 mit allem offen
         for w in (320,360,412,768,1200):
             await pg.set_viewport_size({'width':w,'height':800})
-            for v in ['start','fehler','check','plan','wissen','werte']:
+            for v in ['start','fehler','check','plan','wissen','werte','heft']:
                 await ev(f"location.hash='{v}'");await ev("document.querySelectorAll('details').forEach(d=>d.open=true)");await pg.wait_for_timeout(60)
                 x=await ev("[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('section:not([hidden]) *')].filter(e=>!e.closest('svg,.scroll')&&e.getBoundingClientRect().right>innerWidth+1).length]")
                 if x!=[0,0]: print('BREITE',w,v,x)

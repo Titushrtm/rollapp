@@ -190,6 +190,21 @@ const LEX=[['Masse','Der Rückweg zur Batterie. Statt eines zweiten Kabels dient
 const VOR=['Motor kalt, Roller auf dem Hauptständer, Schlüssel abgezogen.','Bei Arbeiten an Kabeln Batterie abklemmen: zuerst Minus, dann Plus. Anklemmen umgekehrt.','Vor jedem Abziehen ein Foto vom Stecker machen.','Am Stecker ziehen, nie am Kabel. Viele haben eine kleine Nase zum Drücken.','Immer nur eine Sache ändern, dann testen. Sonst weißt du nicht, was geholfen hat.','Schrauben in der richtigen Reihenfolge auf ein Blatt Papier legen.'];
 const WERK=['Kreuzschlitz und Schlitz','Steckschlüsselsatz','Kerzenschlüssel','Multimeter, ein einfaches reicht','Kontaktspray und feines Schleifpapier','Ersatzsicherung 7,5 A','Handschuhe und Taschenlampe'];
 const WART=[['Vor jeder Fahrt','Bremsen, Licht, Reifen, 2-Takt-Öl'],['Alle 5.000 km','Zündkerze neu, Luftfilter reinigen, Getriebeöl prüfen, Bremsbeläge prüfen'],['Alle 10.000 km','Getriebeöl neu, Variorollen und Riemen prüfen, Leerlauf und Gaszug einstellen'],['Bei 15.000, 30.000, 45.000 km','Antriebsriemen neu, Sekundärluftkasten reinigen'],['Alle 20.000 km','Riemen der Ölpumpe neu, Kühlung reinigen'],['Alle 2 Jahre','Bremsflüssigkeit DOT 4 neu']];
+/* Dieselben Arbeiten zum Rechnen: alle = Abstand in km, jahre = Abstand in Jahren, bis = letzter km-Stand, den der Plan nennt.
+   Muss zu WART passen, das prüft tests/test_heft.py. Kennungen nicht ändern, sie stehen in gespeicherten Einträgen. */
+const WARTPLAN=[
+{id:'kerze',t:'Zündkerze neu',alle:5000},
+{id:'luftfilter',t:'Luftfilter reinigen',alle:5000},
+{id:'getriebeoel-pruefen',t:'Getriebeöl prüfen',alle:5000},
+{id:'bremsbelaege',t:'Bremsbeläge prüfen',alle:5000},
+{id:'getriebeoel-neu',t:'Getriebeöl neu',alle:10000},
+{id:'vario',t:'Variorollen und Riemen prüfen',alle:10000},
+{id:'leerlauf',t:'Leerlauf und Gaszug einstellen',alle:10000},
+{id:'riemen',t:'Antriebsriemen neu',alle:15000,bis:45000},
+{id:'sekundaerluft',t:'Sekundärluftkasten reinigen',alle:15000,bis:45000},
+{id:'oelpumpe',t:'Riemen der Ölpumpe neu',alle:20000},
+{id:'kuehlung',t:'Kühlung reinigen',alle:20000},
+{id:'bremsfluessigkeit',t:'Bremsflüssigkeit DOT 4 neu',jahre:2}];
 
 const LADEN=['Ladegerät für Motorradbatterien nehmen, 12 V. Autolader sind oft zu stark.','Faustregel: Ladestrom ist ein Zehntel der Kapazität. Bei 4 Ah also etwa 0,4 A, bei 9 Ah etwa 0,9 A.','Batterie abklemmen und ausbauen, zuerst Minus. Gut lüften, kein Feuer, keine Funken.','Laut Handbuch etwa 5 Stunden, stark entladen länger, aber nie über 8 Stunden mit festem Strom. Automatische Lader schalten selbst ab.','Ein paar Stunden ruhen lassen, dann messen: Es sollen mindestens 12,6 V sein.'];
 
