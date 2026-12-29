@@ -10,14 +10,14 @@
 <link rel="stylesheet" href="css/app.css">
 </head><body>
 
-<nav id="nav" aria-label="Bereiche"><a href="#start">Start</a><a href="#fehler">Fehler</a><a href="#plan">Plan</a><a href="#wissen">Wissen</a><a href="#werte">Werte</a></nav>
+<nav id="nav" aria-label="Bereiche"><a href="#start">Start</a><a href="#fehler">Fehler</a><a href="#plan">Plan</a><a href="#wissen">Wissen</a><a href="#werte">Werte</a><a href="#heft">Heft</a></nav>
 
 <main>
 <section class="sky" data-v="start">
 <h1>Vespa LX 50, 2&#8209;Takt</h1>
 <p>Dein Reparaturbuch für das Vergaser-Modell, Baujahr 2005 bis 2009. Du brauchst kein Vorwissen.</p>
 <div id="weiter"></div>
-<div class="big"><a href="#fehler"><b>Etwas ist kaputt</b>Fragen beantworten, Fehler finden</a><a href="#check"><b>Ganzen Roller prüfen</b>Kurze Tests, dann eine Liste mit Fehlern</a><a href="#plan"><b>Kabel verfolgen</b>Schaltplan zum Antippen</a><a href="#wissen"><b>Erst mal verstehen</b>Messen, Begriffe, Motor</a></div>
+<div class="big"><a href="#fehler"><b>Etwas ist kaputt</b>Fragen beantworten, Fehler finden</a><a href="#check"><b>Ganzen Roller prüfen</b>Kurze Tests, dann eine Liste mit Fehlern</a><a href="#plan"><b>Kabel verfolgen</b>Schaltplan zum Antippen</a><a href="#wissen"><b>Erst mal verstehen</b>Messen, Begriffe, Motor</a><a href="#heft"><b>Mein Heft</b>Wartung, Reparaturen, Sicherung</a></div>
 </section>
 <section data-v="start">
 <h2>Drei Stromkreise, eine Regel</h2>
@@ -108,11 +108,32 @@
 <table class="stack"><thead><tr><th>Pin und Kabel</th><th>Aufgabe</th></tr></thead><tbody id="pins"></tbody></table>
 <h3>Farben und ihre Kürzel im Piaggio-Plan</h3><ul class="leg" id="leg"></ul></section>
 <section data-v="werte"><h2>Technische Daten</h2><div class="dl" id="mech"></div></section>
-<section class="soft" data-v="werte"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div></section>
+<section class="soft" data-v="werte"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div><p style="margin-top:14px"><a class="btn" href="#heft">Was ist bei mir fällig?</a></p></section>
 <section data-v="werte"><h2>Quellen und Genauigkeit</h2>
 <p>Verkabelung und Farben: Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte, Technik und Wartung: Werkstatthandbuch LX 50 sowie Piaggio-Techniknotizen für 50er 2-Takter. Einbauorte und typische Ursachen: Bedienungsanleitung und Vespa-Foren. Batteriewerte im Ruhezustand sind allgemeine Richtwerte für 12-V-Bleibatterien.</p>
 <p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p>
 <p>Rollapp ist ein privates Projekt und stammt nicht von Piaggio.</p></section>
+
+<section class="sky" data-v="heft"><h2>Mein Kilometerstand</h2>
+<form id="km-form" class="km" novalidate><label for="km-ein">Was zeigt dein Tacho?</label><span><input id="km-ein" inputmode="numeric" autocomplete="off" placeholder="z. B. 12345"> km <button class="go">Speichern</button></span></form>
+<p id="km-txt" role="status" style="margin:8px auto 0"></p></section>
+<section data-v="heft"><h2>Wartung</h2>
+<p id="wa-immer"></p><div id="wa"></div>
+<p style="margin-top:14px">Die Abstände stehen unter <a href="#werte">Werte</a>. „Bald“ heißt: in höchstens 500 km oder 60 Tagen.</p></section>
+<section class="soft" data-v="heft" id="verlauf"><h2>Verlauf</h2>
+<div><button id="he-neu" class="go">Neuer Eintrag</button></div>
+<form id="he-form" hidden novalidate><h3 id="he-titel" tabindex="-1">Neuer Eintrag</h3>
+<div class="zwei"><div><label for="he-datum">Datum</label><input type="date" id="he-datum" min="2000-01-01"></div><div><label for="he-km">Kilometerstand</label><input id="he-km" inputmode="numeric" autocomplete="off" placeholder="z. B. 12345"></div></div>
+<label for="he-notiz">Notiz</label><textarea id="he-notiz" rows="4" placeholder="Was hast du gemacht? Welche Teile?"></textarea>
+<details id="he-arbeiten"><summary>Wartung erledigt? <span class="n" id="he-zahl"></span></summary><div id="he-wart"></div></details>
+<p id="he-fehler" class="m" role="alert"></p>
+<div class="tg"><button class="go">Speichern</button><button type="button" id="he-ab">Abbrechen</button></div></form>
+<p id="he-txt" role="status"></p><ul id="he-liste"></ul></section>
+<section data-v="heft"><h2>Sicherung</h2>
+<p>Deine Daten liegen nur auf diesem Gerät. Löschst du die App, sind sie weg. Speicher darum ab und zu eine Sicherung, zum Beispiel in deiner Cloud.</p>
+<div class="tg"><button id="si-ex">Sicherung speichern</button><button id="si-im">Sicherung einlesen</button></div>
+<input type="file" id="si-datei" accept=".json,application/json" hidden aria-label="Sicherung auswählen">
+<div id="si-frage" class="warn" tabindex="-1" hidden></div><p id="si-txt" role="status"></p></section>
 </main>
 <div id="neu" role="status" hidden><b>Neue Version verfügbar</b><span><button id="neu-ja" class="go">Jetzt laden</button><button id="neu-nein">Später</button></span></div>
 
@@ -125,6 +146,9 @@
 <script src="js/fehlersuche.js"></script>
 <script src="js/pruefen.js"></script>
 <script src="js/wissen.js"></script>
+<script src="js/wartung.js"></script>
+<script src="js/verlauf.js"></script>
+<script src="js/sicherung.js"></script>
 <script src="js/ansichten.js"></script>
 <script src="js/pwa.js"></script>
 </body></html>

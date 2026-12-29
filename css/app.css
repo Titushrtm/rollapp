@@ -209,7 +209,7 @@ button[aria-pressed='true'] {
   z-index: 5;
   background: var(--ink);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, auto);
 }
 #nav a {
   color: var(--bg);
@@ -345,7 +345,7 @@ button[aria-pressed='true'] {
 }
 @media (min-width: 860px) {
   .big {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
   }
   .hg {
     grid-template-columns: 1.35fr 1fr;
@@ -902,4 +902,138 @@ td b {
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
+}
+
+/* Heft: Kilometerstand, Wartung, Verlauf, Sicherung */
+@media (max-width: 359px) {
+  #nav a {
+    font-size: 15px;
+  }
+}
+.km label,
+#he-form label {
+  font-weight: 700;
+  display: block;
+}
+.km span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.km input,
+#he-form input:not([type='checkbox']),
+#he-form textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  font:
+    500 18px Jost,
+    'Century Gothic',
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  width: 100%;
+}
+.km input {
+  width: 120px;
+}
+#he-form {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 16px;
+}
+#he-form h3 {
+  margin-top: 0;
+}
+#he-form textarea {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  resize: vertical;
+}
+#he-form .zwei {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+#he-arbeiten {
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 14px;
+}
+#he-form #he-wart label {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+#he-wart input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--btn);
+}
+#he-fehler:empty,
+#he-txt:empty,
+#si-txt:empty,
+#km-txt:empty {
+  display: none;
+}
+#he-txt {
+  margin-top: 12px;
+}
+#wa ul,
+#he-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+}
+#wa li,
+#he-liste li {
+  max-width: none;
+  border-top: 1px solid var(--ink);
+  padding: 10px 0;
+  line-height: 1.35;
+}
+#wa li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+#wa b,
+#he-liste b {
+  font-size: 18px;
+}
+#wa small {
+  display: block;
+  font-size: 15px;
+}
+#wa .faellig small {
+  color: var(--red);
+  font-weight: 700;
+}
+#he-liste {
+  margin-top: 16px;
+}
+#he-liste p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+}
+#he-liste .tg {
+  margin: 8px 0 0;
+}
+#si-frage {
+  margin-top: 4px;
+}
+#si-frage .tg {
+  margin: 12px 0 0;
 }

@@ -19,7 +19,7 @@ function route(first) {
     setTimeout(() => {
       if (first) d.scrollIntoView();
     }, 250);
-  } else if (['start', 'fehler', 'check', 'plan', 'wissen', 'werte'].includes(h)) {
+  } else if (['start', 'fehler', 'check', 'plan', 'wissen', 'werte', 'heft'].includes(h)) {
     S.v = h;
     show(1);
   } else show(!first);
@@ -185,13 +185,8 @@ $('q').oninput = e => {
   filt();
 };
 
-/* Start */
-const boot = () => {
-  $('gas').value = S.gas;
-  $('q').value = S.q;
-  all();
-  wiz();
-  filt();
+/* Alles anzeigen, was gespeichert ist */
+const zeigDaten = () => {
   haken();
   stand();
   check();
@@ -199,6 +194,27 @@ const boot = () => {
     if ($('mv-' + i)) $('mv-' + i).value = S.mv[i] || '';
   });
   werte();
+  heft();
+};
+/* Ein zweiter Tab hat etwas gespeichert */
+addEventListener('storage', e => {
+  const k = SPEICHERN.find(k => schluessel(k) == e.key);
+  if (k)
+    try {
+      S[k] = JSON.parse(e.newValue) || {};
+    } catch (e) {}
+  ladeHeft();
+  zeigDaten();
+});
+
+/* Start */
+const boot = () => {
+  $('gas').value = S.gas;
+  $('q').value = S.q;
+  all();
+  wiz();
+  filt();
+  zeigDaten();
   mess();
   cap();
   engine();
