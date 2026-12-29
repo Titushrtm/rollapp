@@ -1,6 +1,6 @@
 /* Service Worker: speichert die ganze App, damit sie ohne Internet läuft.
    VERSION und DATEIEN schreibt werkzeug/version.py. Nicht von Hand ändern. */
-const VERSION = '9beef300';
+const VERSION = 'ea554b36';
 const DATEIEN = [
   "css/app.css",
   "fonts/jost-latin-400-normal.woff2",
@@ -20,6 +20,7 @@ const DATEIEN = [
   "js/schaltplan.js",
   "js/sicherung.js",
   "js/verlauf.js",
+  "js/version.js",
   "js/wartung.js",
   "js/wissen.js",
   "manifest.webmanifest",
@@ -61,7 +62,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(SPEICHER).then(s => s.match(pfad)).then(treffer => treffer || fetch(e.request)));
 });
 
-/* Eine neue Version wartet, bis auf "Jetzt laden" getippt wird. */
+/* Eine neue Version wartet, bis js/pwa.js einen passenden Moment meldet. */
 self.addEventListener('message', e => {
   if (e.data == 'uebernehmen') self.skipWaiting();
   if (e.data == 'version') e.ports[0].postMessage(VERSION);

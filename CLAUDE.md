@@ -10,6 +10,8 @@ Adresse: https://titushrtm.github.io/rollapp/ (GitHub Pages, Branch `main`, Ordn
 
 **Nach jeder Änderung an der App: `python3 werkzeug/version.py` ausführen.** Es schreibt Dateiliste und Version in `sw.js`. Sonst bekommen installierte Apps die Änderung nie.
 
+**Versionsnummer (Wunsch des Nutzers): Jede große Änderung bekommt eine neue Nummer.** Vorher in `js/version.js` oben eintragen: große Änderung nächste ganze Zahl (4, 5, 6), kleine Änderung Stelle dahinter (4.1). Dazu Datum und kurz in einfachen Worten, was neu ist. Die Nummer auch in den Titel des Pull Requests schreiben.
+
 Aufteilung: Alles zu einem Rollermodell liegt in `modelle/<modell>/`, die App selbst in `js/`. Normale Skripte mit gemeinsamen globalen Namen, keine Module, damit die Seite auch per Doppelklick läuft. Die Reihenfolge steht unten in `index.html`.
 
 - `index.html`: nur der Aufbau. Einige Texte (Überschriften, Regler, Quellen) sind dort noch auf die LX 50 bezogen.
@@ -30,15 +32,16 @@ Aufteilung: Alles zu einem Rollermodell liegt in `modelle/<modell>/`, die App se
 - `js/ansichten.js`: `route()`, alle Klicks, `boot()`
 - `fonts/`: Jost lokal eingebunden (SIL Open Font License)
 - `manifest.webmanifest`, `icons/`: Name und eigenes Icon. PNGs sind aus `icons/icon.svg` erzeugt. Kein Vespa-Logo verwenden.
-- `sw.js`: speichert alle Dateien. Eine neue Version wartet, bis der Nutzer „Jetzt laden“ tippt. Nie automatisch neu laden.
-- `js/pwa.js`: Anleitung zum Installieren, Offline-Status, Hinweis auf neue Version
+- `sw.js`: speichert alle Dateien. Eine neue Version wartet, bis `js/pwa.js` sie übernimmt.
+- `js/pwa.js`: Anleitung zum Installieren, Offline-Status, automatisches Update (Wunsch des Nutzers). Neu geladen wird nur direkt nach dem Öffnen oder im Hintergrund, nie bei offener Eingabe. Kommt ein neues Formular dazu, `eingabeOffen()` ergänzen.
+- `js/version.js`: `VERSIONEN` mit Nummer, Datum und Neuigkeiten
 - `werkzeug/version.py`: siehe oben
 - `tests/`: Prüfungen mit Playwright
 
 Wichtig zu wissen:
 - `live()` berechnet aus Schaltern und Defekt, welches Kabel Strom führt. `volt()` liefert die Messgerät-Anzeige.
 - `route()` steuert die Ansichten über den Hash (`#start`, `#fehler`, `#check`, `#plan`, `#wissen`, `#werte`, `#heft`, `#f-<id>`).
-- Speicherung in localStorage: `vespa-lx50-done`, `vespa-lx50-chk`, `vespa-lx50-mv`, `vespa-lx50-heft`, `vespa-lx50-km`. Schlüssel und IDs beibehalten oder umwandeln.
+- Speicherung in localStorage: `vespa-lx50-done`, `vespa-lx50-chk`, `vespa-lx50-mv`, `vespa-lx50-heft`, `vespa-lx50-km`. Dazu `rollapp-version` (zuletzt gesehene Version). Schlüssel und IDs beibehalten oder umwandeln.
   - `done` hängt an der Nummer des Schritts, `mv` an der Nummer in `WERTE`. Darum nichts umsortieren oder dazwischen einfügen, nur anhängen.
   - `heft`: Liste von `{id, datum: 'JJJJ-MM-TT', km: Zahl oder null, notiz, wart: [Kennungen aus WARTPLAN]}`. `km`: `{km, datum}`.
   - Sicherungsdatei: `{app, format, modell, erstellt, daten}`. Ändert sich der Aufbau, `FORMAT` erhöhen und alte Dateien weiter lesen.

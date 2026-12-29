@@ -40,6 +40,7 @@
 <details id="inst-ios"><summary>iPhone und iPad</summary><ol><li>Öffne diese Seite in <b>Safari</b>.</li><li>Tipp auf <b>Teilen</b>, das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, tipp zuerst auf die drei Punkte.</li><li>Scroll nach unten und tipp auf <b>Zum Home-Bildschirm</b>, dann auf <b>Hinzufügen</b>.</li><li>Öffne die App einmal mit Internet. Danach geht sie auch ohne.</li></ol><p><b>Wichtig:</b> Trag erst in der App etwas ein, nicht vorher in Safari. Die App hat einen eigenen Speicher.</p></details>
 <details id="inst-android"><summary>Android</summary><ol><li>Öffne diese Seite in <b>Chrome</b>.</li><li>Tipp oben rechts auf die drei Punkte.</li><li>Tipp auf <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.</li></ol></details></div>
 <p id="offl" role="status" style="margin-top:14px"></p>
+<details id="was-neu"><summary>Was ist neu?</summary><div id="versionen"></div></details>
 </section>
 
 <section class="sky" data-v="fehler">
@@ -135,7 +136,7 @@
 <input type="file" id="si-datei" accept=".json,application/json" hidden aria-label="Sicherung auswählen">
 <div id="si-frage" class="warn" tabindex="-1" hidden></div><p id="si-txt" role="status"></p></section>
 </main>
-<div id="neu" role="status" hidden><b>Neue Version verfügbar</b><span><button id="neu-ja" class="go">Jetzt laden</button><button id="neu-nein">Später</button></span></div>
+<div id="neu" role="status" hidden><div id="neu-text"></div><button id="neu-ok">OK</button></div>
 
 <!-- Reihenfolge wichtig: erst das Modell, dann die App -->
 <script src="modelle/vespa-lx50/inhalte.js"></script>
@@ -151,5 +152,6 @@
 <script src="js/verlauf.js"></script>
 <script src="js/sicherung.js"></script>
 <script src="js/ansichten.js"></script>
+<script src="js/version.js"></script>
 <script src="js/pwa.js"></script>
 </body></html>
