@@ -18,6 +18,7 @@ Aufteilung: Alles zu einem Rollermodell liegt in `modelle/<modell>/`, die App se
   - `inhalte.js`: `MODELL` (Kennung und Name), `FEHLER` Fehlerbilder, `BAUM` Fragenbaum, `MESS` Multimeter, `ERK` Systemerklärungen, `LEX`, `VOR`, `WERK`, `WART`, `WARTPLAN` (WART zum Rechnen, beide müssen zusammenpassen), `LADEN`, `PINS`, `MECH`
   - `diagnose.js`: `CHECK` + `diagnose()` Rundum-Check, `WERTE` + `bewerte()` Messwerte
   - `schaltplan.js`: `C` Farben, `P` Bauteile, `NET` Kabelbeschreibungen, `B` Zeichnung je System, `F` Defekte, `WEGE` Kabel im Rollerbild, `live()`, `volt()`
+  - `mehr.js`: `TEIL` eigene Namen für Stellen im Plan (z. B. Ladespule statt Stator), `MEHR` ausführliche Erklärungen für „Mehr dazu“. Jedes Teil und jedes Kabel braucht einen Eintrag. Zahlen nur, wenn sie schon in den anderen Dateien stehen.
 - `js/kern.js`: `S` (gesamter Zustand), Laden und Speichern
 - `js/schaltplan.js`: Zeichenhilfen, `plan()`, `bike()`, Info zu Kabeln und Teilen
 - `js/fehlersuche.js`: Fragen und Fehlerbilder
@@ -69,6 +70,7 @@ Hellblau, Dunkelblau, ein Rot als Akzent. Hell- und Dunkelmodus. Muss ab 320 px 
 pip install playwright && playwright install chromium
 python3 tests/test_seite.py      # Listen leer, "Haken True", keine Fehlermeldungen
 python3 tests/test_diagnose.py   # "Abweichungen 0"
+python3 tests/test_mehr.py       # "Fehlgeschlagen 0": Erklärungen zu Teilen und Kabeln
 python3 tests/test_heft.py       # "Fehlgeschlagen 0": Wartung, Verlauf, Sicherung
 python3 tests/test_pwa.py        # "Fehlgeschlagen 0": Installierbar, offline, Update
 ```

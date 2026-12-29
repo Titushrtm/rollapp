@@ -34,7 +34,7 @@ const tx = (x, y, t, a = 'middle', st = '') => {
 const g = (x, y, v) =>
   (O.s += `<path d="${!v && x < 100 ? `M${x + 6} ${y - 10 + Y}v20M${x + 1} ${y - 6 + Y}v12M${x - 4} ${y - 3 + Y}v6` : v ? `M${x - 10} ${y + Y}h20M${x - 6} ${y + 5 + Y}h12M${x - 3} ${y + 10 + Y}h6` : `M${x} ${y - 10 + Y}v20M${x + 5} ${y - 6 + Y}v12M${x + 10} ${y - 3 + Y}v6`}" stroke="var(--ink)" stroke-width="2.5"/>`);
 const cmp = (k, s, id) =>
-  (O.s += `<g class="cmp${F[S.f][2] == (id || k) ? ' bad' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="${P[k] ? P[k][0] : ''}">${s}</g>`);
+  (O.s += `<g class="cmp${F[S.f][2] == (id || k) ? ' bad' : ''}" data-k="${k}" data-i="${id || ''}" tabindex="0" role="button" aria-label="${(TEIL[id] || P[k])[0]}">${s}</g>`);
 const box = (k, x, y, a, b, t = '', id) =>
   cmp(
     k,
@@ -133,24 +133,38 @@ function bike() {
   $('parts').innerHTML = on
     .map(
       ([k, p], i) =>
-        `<li><button data-k="${k}"><i>${i + 1}</i><span><b>${p[0]}</b><small>${p[3]}</small>${S.part == k ? `<small class="more">${p[4]}</small>` : ''}</span></button></li>`,
+        `<li><button data-k="${k}"><i>${i + 1}</i><span><b>${p[0]}</b><small>${p[3]}</small></span></button>${S.part == k ? `<div class="more">${p[4]}${mehr(k)}</div>` : ''}</li>`,
     )
     .join('');
 }
 
 const erk = k =>
   `<p><b>${k == 'all' ? 'Überblick' : SYS[k]}:</b> ${ERK[k][0]}</p><div>${(k == 'all' ? [] : ERK[k][1]).map(i => `<a class="btn" href="#f-${i}">${FEHLER.find(x => x.id == i).t}</a>`).join('')}</div>`;
+/* Knopf „Mehr dazu“ und die ausführliche Erklärung aus MEHR */
+function mehr(id) {
+  const m = MEHR[id];
+  if (!m) return '';
+  const teil = (t, x) => (x ? `<p><b>${t}</b><br>${x}</p>` : '');
+  return (
+    `<button data-mehr aria-expanded="${!!S.mehr}">${S.mehr ? 'Weniger' : 'Mehr dazu'}</button>` +
+    (S.mehr
+      ? `<div class="lang">${teil('Was ist das?', m.w)}${teil('Wenn es kaputt ist', m.k)}${teil('So prüfst du es', m.p)}${m.m ? `<p><button data-mm="${m.m}">Wie messe ich das?</button></p>` : ''}${m.x ? teil('Wörter', m.x.map(x => `<b>${x}:</b> ${LEX.find(l => l[0] == x)[1]}`).join('<br>')) : ''}${m.f ? `<p><b>Anleitungen dazu</b></p><div class="tg">${m.f.map(f => `<a class="btn" href="#f-${f}">${titel(f)}</a>`).join('')}</div>` : ''}</div>`
+      : '')
+  );
+}
 function info() {
-  const e = $('info');
+  const e = $('info'),
+    oben = e.firstElementChild ? e.firstElementChild.scrollTop : 0;
   let h;
   if (S.net) {
     const c = [...new Set(W.filter(q => q[1] == S.net).map(q => q[0]))];
-    h = `<b class="h">${c.map(q => sw(q) + cn(q)).join(' ')}</b>${NET[S.net]}<span class="v">Messgerät zeigt jetzt: ${volt(S.net)}</span>`;
+    h = `<b class="h">${c.map(q => sw(q) + cn(q)).join(' ')}</b>${NET[S.net]}<span class="v">Messgerät zeigt jetzt: ${volt(S.net)}</span>${mehr('n-' + S.net)}`;
   } else if (S.part) {
-    const p = P[S.part];
-    h = `<b class="h">${p[0]}</b>${p[3]}. ${p[4]}`;
+    const [name, ort, text] = TEIL[S.teil] || [P[S.part][0], P[S.part][3], P[S.part][4]];
+    h = `<b class="h">${name}</b>${ort}. ${text}${mehr(MEHR[S.teil] ? S.teil : S.part)}`;
   } else h = 'Tipp auf ein Kabel oder ein Teil.';
-  e.innerHTML = h + (S.net || S.part ? '<button id="clr" aria-label="Auswahl aufheben">×</button>' : '');
+  e.innerHTML = `<div class="scr">${h}</div>` + (S.net || S.part ? '<button id="clr" aria-label="Auswahl aufheben">×</button>' : '');
+  if (S.mehr) e.firstElementChild.scrollTop = oben;
 }
 function ctl() {
   for (const c of ['chips1', 'chips2']) {

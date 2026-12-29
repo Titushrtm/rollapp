@@ -1,6 +1,6 @@
 /* Service Worker: speichert die ganze App, damit sie ohne Internet läuft.
    VERSION und DATEIEN schreibt werkzeug/version.py. Nicht von Hand ändern. */
-const VERSION = '902056f4';
+const VERSION = '9beef300';
 const DATEIEN = [
   "css/app.css",
   "fonts/jost-latin-400-normal.woff2",
@@ -25,6 +25,7 @@ const DATEIEN = [
   "manifest.webmanifest",
   "modelle/vespa-lx50/diagnose.js",
   "modelle/vespa-lx50/inhalte.js",
+  "modelle/vespa-lx50/mehr.js",
   "modelle/vespa-lx50/schaltplan.js"
 ];
 
