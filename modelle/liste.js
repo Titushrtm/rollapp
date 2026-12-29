@@ -27,6 +27,12 @@ const MODELLE = [
     titel: 'Vespa Primavera 50, 4&#8209;Takt',
     text: 'Dein Reparaturbuch für das Modell 2022 mit i-get-Motor, Einspritzung und Euro 5. Du brauchst kein Vorwissen.',
     art: 'roller',
-    dateien: ['vespa-primavera50-4t/inhalte.js', 'vespa-primavera50-4t/diagnose.js', 'vespa-primavera50-4t/bild.js'],
+    dateien: [
+      'vespa-primavera50-4t/inhalte.js',
+      'vespa-primavera50-4t/diagnose.js',
+      'vespa-primavera50-4t/schaltplan.js',
+      'vespa-primavera50-4t/bild.js',
+      'vespa-primavera50-4t/mehr.js',
+    ],
   },
 ];
