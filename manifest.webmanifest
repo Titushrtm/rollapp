@@ -1,0 +1,16 @@
+{
+  "name": "Rollapp",
+  "short_name": "Rollapp",
+  "description": "Reparaturbuch für den Roller, auch ohne Internet",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a9d2d8",
+  "theme_color": "#13222a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vespa LX 50 Schaltplan</title>
-<meta name="claude:search" content="Interaktives Reparaturbuch für die Vespa LX 50 2-Takt (Vergaser): geführte Fehlersuche mit Fragen, Rundum-Check mit Auswertung, 43 Fehlerbilder mit Schritten zum Abhaken, antippbarer Schaltplan in echten Kabelfarben mit einbaubaren Defekten, Multimeter-Anleitung, Begriffe, Messwerte mit Bewertung und Wartungsplan. Hellblaue Seite mit Leiste oben. Stromlaufplan, wiring diagram, repair guide.">
+<title>Rollapp: Reparaturbuch</title>
+<meta name="description" content="Reparaturbuch für die Vespa LX 50 2-Takt (Vergaser), auch ohne Internet.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13222a" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#eaf2f3" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Rollapp">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="fonts/jost.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191d);--ink:light-dark(#13222a,#eaf2f3);--sky:light-dark(#a9d2d8,#2c4d56);--soft:light-dark(#e6f1f3,#1b2b31);--red:light-dark(#c8141c,#ff7a78);--btn:#c8141c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#fff;--ink:#13222a;--sky:#a9d2d8;--soft:#e6f1f3;--red:#c8141c;--btn:#c8141c}
+@media(prefers-color-scheme:dark){:root{--bg:#10191d;--ink:#eaf2f3;--sky:#2c4d56;--soft:#1b2b31;--red:#ff7a78}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
 html{scroll-padding-top:68px}
@@ -20,6 +24,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.go{background:v
 .sw{display:inline-block;width:34px;height:14px;border:2px solid var(--ink);border-radius:7px;vertical-align:-1px;flex:none}
 .flow{stroke-dasharray:3 13;animation:f .8s linear infinite}.ac{animation:f .5s ease-in-out infinite alternate}
 @keyframes f{to{stroke-dashoffset:-16}}@keyframes bl{50%{opacity:.15}}.blk{animation:bl .8s steps(1) infinite}
+#neu{position:fixed;z-index:6;inset:auto 8px calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--bg);border:3px solid var(--ink);border-radius:14px;padding:10px 14px}#neu span{display:flex;gap:8px}
+#inst details:last-child{border-bottom:2px solid var(--ink)}#inst ol{padding-left:22px;margin:0 0 14px}#inst li{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -62,6 +68,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.go{background:v
 <div class="scroll" id="chips1" role="group" aria-label="System wählen"></div>
 <div class="erk" id="erk1"></div>
 <div class="hg"><svg id="bike" viewBox="0 0 340 232" role="img" aria-label="Roller von links mit den Teilen des gewählten Systems"></svg><ol id="parts"></ol></div>
+</section>
+<section data-v="start"><div id="inst">
+<h2>Als App speichern</h2>
+<p>Dann startet das Reparaturbuch vom Home-Bildschirm und läuft auch ohne Internet.</p>
+<button id="inst-knopf" class="go" hidden style="margin-bottom:14px">Jetzt installieren</button>
+<details id="inst-ios"><summary>iPhone und iPad</summary><ol><li>Öffne diese Seite in <b>Safari</b>.</li><li>Tipp auf <b>Teilen</b>, das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, tipp zuerst auf die drei Punkte.</li><li>Scroll nach unten und tipp auf <b>Zum Home-Bildschirm</b>, dann auf <b>Hinzufügen</b>.</li><li>Öffne die App einmal mit Internet. Danach geht sie auch ohne.</li></ol><p><b>Wichtig:</b> Trag erst in der App etwas ein, nicht vorher in Safari. Die App hat einen eigenen Speicher.</p></details>
+<details id="inst-android"><summary>Android</summary><ol><li>Öffne diese Seite in <b>Chrome</b>.</li><li>Tipp oben rechts auf die drei Punkte.</li><li>Tipp auf <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.</li></ol></details></div>
+<p id="offl" role="status" style="margin-top:14px"></p>
 </section>
 
 <style>
@@ -181,8 +195,10 @@ table{border-collapse:collapse;width:100%;max-width:1100px}td,th{text-align:left
 <section class="soft" data-v="werte"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div></section>
 <section data-v="werte"><h2>Quellen und Genauigkeit</h2>
 <p>Verkabelung und Farben: Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte, Technik und Wartung: Werkstatthandbuch LX 50 sowie Piaggio-Techniknotizen für 50er 2-Takter. Einbauorte und typische Ursachen: Bedienungsanleitung und Vespa-Foren. Batteriewerte im Ruhezustand sind allgemeine Richtwerte für 12-V-Bleibatterien.</p>
-<p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p></section>
+<p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p>
+<p>Rollapp ist ein privates Projekt und stammt nicht von Piaggio.</p></section>
 </main>
+<div id="neu" role="status" hidden><b>Neue Version verfügbar</b><span><button id="neu-ja" class="go">Jetzt laden</button><button id="neu-nein">Später</button></span></div>
 
 <script src="daten.js"></script>
 <script>
@@ -463,7 +479,8 @@ function cap(){const G=S.gas/100;$('engt').textContent=G<=.12?'Leerlauf: Der Rie
 function tick(t){const dt=Math.min(40,t-last);last=t;if(vis&&dt){const G=S.gas/100,v=(.0022+.0045*G)*dt;th+=v;if(engine())wa+=v*(15+15*G)/(34-13*G)}requestAnimationFrame(tick)}
 
 $('gas').oninput=e=>{S.gas=+e.target.value;cap();if(still)engine()};
-const boot=d=>{if(d&&d.sys)Object.assign(S,d);$('gas').value=S.gas;$('q').value=S.q;all();wiz();filt();haken();stand();check();WERTE.forEach((w,i)=>{if($('mv-'+i))$('mv-'+i).value=S.mv[i]||''});werte();mess();cap();engine();route(1);if(!still)requestAnimationFrame(tick)};
-window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+const boot=()=>{$('gas').value=S.gas;$('q').value=S.q;all();wiz();filt();haken();stand();check();WERTE.forEach((w,i)=>{if($('mv-'+i))$('mv-'+i).value=S.mv[i]||''});werte();mess();cap();engine();route(1);if(!still)requestAnimationFrame(tick)};
+boot();
 }
-</script></body></html>
+</script>
+<script src="js/pwa.js"></script></body></html>
