@@ -179,9 +179,22 @@ button[aria-pressed='true'] {
   border-radius: 14px;
   padding: 10px 14px;
 }
-#neu span {
-  display: flex;
-  gap: 8px;
+#neu-text {
+  flex: 1 1 200px;
+}
+#neu ul,
+#versionen ul {
+  margin: 2px 0 0;
+  padding-left: 20px;
+}
+#versionen p {
+  margin: 0;
+}
+#versionen ul {
+  margin-bottom: 14px;
+}
+#was-neu {
+  border-bottom: 2px solid var(--ink);
 }
 #inst details:last-child {
   border-bottom: 2px solid var(--ink);
@@ -267,7 +280,7 @@ button[aria-pressed='true'] {
   display: grid;
   gap: 2px;
 }
-#parts button {
+#parts [data-k] {
   all: unset;
   box-sizing: border-box;
   cursor: pointer;
@@ -280,7 +293,7 @@ button[aria-pressed='true'] {
   align-items: center;
   line-height: 1.25;
 }
-#parts button:focus-visible {
+#parts [data-k]:focus-visible {
   outline: 3px solid var(--red);
 }
 #parts i {
@@ -305,6 +318,8 @@ button[aria-pressed='true'] {
   padding: 8px 12px;
   background: var(--bg);
   border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.4;
 }
 .erk {
   background: var(--bg);
@@ -642,7 +657,7 @@ summary .n {
   margin-top: 6px;
   font-weight: 700;
 }
-.info button {
+#clr {
   position: absolute;
   top: 4px;
   right: 4px;
@@ -656,6 +671,31 @@ summary .n {
 }
 .info b.h {
   padding-right: 40px;
+}
+.info .scr {
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+[data-mehr] {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+}
+.lang {
+  margin-top: 12px;
+}
+.lang p {
+  margin: 0 0 12px;
+}
+.lang .tg {
+  margin: 0;
+}
+.lang .btn {
+  flex: 0 1 auto;
+  line-height: 1.2;
+  padding-block: 8px;
 }
 #eff {
   margin: 10px 0 0;

@@ -61,15 +61,24 @@ document.addEventListener('click', e => {
         all();
       }, 1600);
     $('tg').querySelector(`[data-t=${k}]`).focus({ preventScroll: true });
+  } else if ((t = q('[data-mehr]'))) {
+    const c = t.closest('#info,#parts');
+    S.mehr = +!S.mehr;
+    if (c.id == 'parts') bike();
+    info();
+    c.querySelector('[data-mehr]').focus({ preventScroll: true });
   } else if ((t = q('[data-w]'))) {
     S.net = W[t.dataset.w][1];
     S.part = '';
+    S.mehr = 0;
     plan();
     info();
   } else if ((t = q('[data-k]'))) {
     const hero = t.closest('#bike'),
       h = t.closest('#bike,#parts');
     S.part = h && S.part == t.dataset.k ? '' : t.dataset.k;
+    S.teil = t.dataset.i || '';
+    S.mehr = 0;
     S.net = '';
     plan();
     bike();
@@ -107,10 +116,12 @@ document.addEventListener('click', e => {
     go('plan');
   } else if ((t = q('[data-mm]'))) {
     S.mm = t.dataset.mm;
-    const d = t.closest('details');
+    const d = t.closest('details'),
+      m = t.closest('.lang');
     if (d) S.back = d.id.slice(2);
+    if (d || m) S.von = m ? S.v : '';
     mess();
-    if (d) go('wissen');
+    if (d || m) go('wissen');
     else $('mms').querySelector(`[data-mm=${S.mm}]`).focus({ preventScroll: true });
   } else if ((t = q('[data-w1]'))) {
     S.wz.push(t.dataset.w1);

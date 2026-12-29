@@ -83,11 +83,16 @@ const inhalt = d =>
     `${Object.keys(d.mv).length} Messwerte`,
   ].join(', ');
 
-$('si-im').onclick = () => $('si-datei').click();
+/* Solange die Dateiauswahl offen ist, darf kein Update die Seite neu laden */
+$('si-im').onclick = () => {
+  $('si-datei').dataset.offen = '1';
+  $('si-datei').click();
+};
+$('si-datei').addEventListener('cancel', () => delete $('si-datei').dataset.offen);
 $('si-datei').onchange = async e => {
   const datei = e.target.files[0];
   e.target.value = '';
-  if (!datei) return;
+  if (!datei) return void delete $('si-datei').dataset.offen;
   siText('');
   $('si-frage').hidden = true;
   let neu;
@@ -95,6 +100,8 @@ $('si-datei').onchange = async e => {
     neu = leseSicherung(await datei.text());
   } catch (f) {
     return siText(f.message + ' Es wurde nichts geändert.');
+  } finally {
+    delete $('si-datei').dataset.offen;
   }
   ladeHeft();
   $('si-frage').innerHTML =

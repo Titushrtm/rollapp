@@ -12,13 +12,16 @@ let S = {
   horn: 0,
   f: 'none',
   net: '',
-  part: '',
+  part: '', // angetipptes Bauteil aus P
+  teil: '', // genaue Stelle im Plan aus TEIL
+  mehr: 0, // „Mehr dazu“ offen?
   gas: 45,
   wz: ['a'],
   q: '',
   kat: '',
   mm: 'dc',
   back: '',
+  von: '', // Ansicht, aus der „Wie messe ich das?“ kam
   done: {},
   chk: {},
   mv: {},

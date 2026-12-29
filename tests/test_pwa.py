@@ -1,5 +1,5 @@
 """Prüft Installierbarkeit, Offline-Betrieb und Update unter /rollapp/ wie auf GitHub Pages."""
-import asyncio, functools, http.server, json, os, pathlib, shutil, subprocess, sys, tempfile, threading
+import asyncio, functools, http.server, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -34,7 +34,7 @@ async def main():
         pg.on('pageerror', lambda e: E.append(str(e)))
         pg.on('request', lambda r: extern.append(r.url) if not r.url.startswith((U, 'data:', 'blob:')) else None)
         await pg.goto(U)
-        await pg.wait_for_function("document.getElementById('offl').textContent.startsWith('Offline bereit')", timeout=15000)
+        await pg.wait_for_function("document.getElementById('offl').textContent.includes('Offline bereit')", timeout=15000)
         print('   ', await pg.inner_text('#offl'))
         pruefe('Kein Update-Hinweis beim ersten Besuch', await pg.is_hidden('#neu'))
         cdp = await c.new_cdp_session(pg)
@@ -61,8 +61,11 @@ async def main():
 
         # Kaputtes Update: eine Datei fehlt, die alte Version muss bleiben
         srv = Server(tmp, port)
-        f = app/'index.html'; f.write_text(f.read_text(encoding='utf-8').replace('<title>', '<title>NEU '), encoding='utf-8')
-        subprocess.run([sys.executable, str(app/'werkzeug/version.py')], check=True, capture_output=True)
+        def neue_version(n):
+            f = app/'index.html'; f.write_text(re.sub('<title>.*?</title>', f'<title>NEU {n}</title>', f.read_text(encoding='utf-8')), encoding='utf-8')
+            f = app/'js/version.js'; f.write_text(f.read_text(encoding='utf-8').replace('const VERSIONEN = [', f"const VERSIONEN = [{{ nr: '{n}', datum: '2030-01-01', neu: ['Neues {n}'] }},", 1), encoding='utf-8')
+            subprocess.run([sys.executable, str(app/'werkzeug/version.py')], check=True, capture_output=True)
+        neue_version(90)
         srv.sperre = 'jost-latin-800'
         pg = await c.new_page(); pg.on('pageerror', lambda e: E.append(str(e)))
         ladungen = []; pg.on('load', lambda _: ladungen.append(1))
@@ -72,23 +75,42 @@ async def main():
             while(!['redundant','installed'].includes(w.state))await new Promise(z=>setTimeout(z,50));return[w.state,await caches.keys(),r.active.state]}''')
         pruefe(f'Unvollständiges Update wird verworfen {x}', x[0] == 'redundant' and len(x[1]) == 1 and x[2] == 'activated' and await pg.is_hidden('#neu') and not (await pg.title()).startswith('NEU'))
 
-        # Richtiges Update: nur Hinweis, Neuladen erst nach dem Tippen
-        srv.sperre = None; await pg.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
-        await pg.wait_for_selector('#neu:not([hidden])', timeout=15000); await pg.wait_for_timeout(500)
-        pruefe('Hinweis da, kein automatisches Neuladen', len(ladungen) == 1 and not (await pg.title()).startswith('NEU'))
+        # Automatisches Update
+        SUCHE = 'navigator.serviceWorker.getRegistration().then(r=>r.update())'
+        FERTIG = "async()=>{const r=await navigator.serviceWorker.getRegistration();for(let i=0;i<200&&!r.waiting;i++)await new Promise(z=>setTimeout(z,50));await new Promise(z=>setTimeout(z,400));return !!r.waiting}"
+        async def sichtbar(s, ja):  # Wechsel in den Hintergrund nachstellen
+            await s.evaluate("ja=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>!ja});document.dispatchEvent(new Event('visibilitychange'))}", ja)
+        async def titel(s, n):
+            try: await s.wait_for_function('t=>document.title==t', arg=f'NEU {n}', timeout=10000); return True
+            except Exception: return False
+        srv.sperre = None; n = len(ladungen); await pg.evaluate(SUCHE)
+        pruefe('Unbenutzt: lädt von allein', await titel(pg, 90)); await pg.wait_for_timeout(500)
+        pruefe('Genau einmal neu geladen, gleiche Ansicht', len(ladungen) == n + 1 and pg.url.endswith('#werte'), )
+        pruefe('Hinweis nennt Version und Neues', 'Aktualisiert auf Version 90' in await pg.inner_text('#neu') and 'Neues 90' in await pg.inner_text('#neu'))
         await pg.screenshot(path=str(ROOT/'tests'/'pwa-update.png'))
-        await pg.click('#neu-nein'); pruefe('Später blendet aus', await pg.is_hidden('#neu'))
-        zwei = await c.new_page(); await zwei.goto(U); await zwei.wait_for_selector('#neu:not([hidden])')
-        pruefe('Hinweis kommt beim nächsten Öffnen wieder', True)
-        await pg.reload(); await pg.wait_for_selector('#neu:not([hidden])'); n = len(ladungen)
-        async with pg.expect_navigation(): await pg.click('#neu-ja')
-        await pg.wait_for_timeout(500)
-        pruefe('Nach dem Tippen läuft die neue Version', (await pg.title()).startswith('NEU') and len(ladungen) == n + 1 and pg.url.endswith('#werte'))
-        pruefe('Daten nach dem Update noch da', await pg.input_value('#mv-0') == '12,1')
-        pruefe('Alter Speicher gelöscht', len(await pg.evaluate('caches.keys()')) == 1)
-        pruefe('Zweiter Tab lädt nicht von allein neu', not (await zwei.title()).startswith('NEU'))
-        async with zwei.expect_navigation(): await zwei.click('#neu-ja')
-        pruefe('Zweiter Tab lädt nach dem Tippen', (await zwei.title()).startswith('NEU'))
+        pruefe('Daten nach dem Update noch da', await pg.input_value('#mv-0') == '12,1'); pruefe('Alter Speicher gelöscht', len(await pg.evaluate('caches.keys()')) == 1)
+        await pg.click('#neu-ok'); await pg.reload(); await pg.wait_for_timeout(300); pruefe('Hinweis kommt nur einmal', await pg.is_hidden('#neu'))
+
+        neue_version(91); await pg.click('h2 >> visible=true'); n = len(ladungen); await pg.evaluate(SUCHE)
+        pruefe('In Benutzung: wartet', await pg.evaluate(FERTIG) and len(ladungen) == n and await pg.title() == 'NEU 90')
+        await pg.goto(U + '#heft'); await pg.click('#he-neu'); await pg.fill('#he-notiz', 'halb getippt'); await sichtbar(pg, False); await pg.wait_for_timeout(600)
+        pruefe('Offenes Formular bleibt, auch im Hintergrund', await pg.title() == 'NEU 90' and await pg.input_value('#he-notiz') == 'halb getippt')
+        await sichtbar(pg, True); await pg.click('#he-form .go'); await pg.fill('#km-ein', '777'); await pg.evaluate('document.activeElement.blur()'); await sichtbar(pg, False); await pg.wait_for_timeout(600)
+        pruefe('Getippter Kilometerstand bleibt', await pg.title() == 'NEU 90'); await sichtbar(pg, True); await pg.click('#km-form button')
+        async with pg.expect_file_chooser() as w: await pg.click('#si-im')
+        await w.value; await sichtbar(pg, False); await pg.wait_for_timeout(600); pruefe('Offene Dateiauswahl bleibt', await pg.title() == 'NEU 90')
+        await pg.evaluate("document.getElementById('si-datei').dispatchEvent(new Event('cancel'))"); await sichtbar(pg, True); await pg.click('h2 >> visible=true')
+        await sichtbar(pg, False); pruefe('Im Hintergrund: lädt', await titel(pg, 91)); pruefe('Eintrag und km noch da', 'halb getippt' in await pg.inner_text('#he-liste') and await pg.input_value('#km-ein') == '777')
+
+        # Zwei Tabs: der benutzte darf nicht mitgerissen werden
+        zwei = await c.new_page(); zwei.on('pageerror', lambda e: E.append(str(e))); await zwei.goto(U + '#heft'); await zwei.click('#he-neu'); await zwei.fill('#he-notiz', 'Tab 2')
+        neue_version(92); await pg.reload(); await pg.evaluate(SUCHE); pruefe('Erster Tab lädt', await titel(pg, 92)); await zwei.wait_for_timeout(500)
+        pruefe('Zweiter Tab behält die Eingabe', await zwei.title() == 'NEU 91' and await zwei.input_value('#he-notiz') == 'Tab 2')
+        await zwei.click('#he-form .go'); await sichtbar(zwei, False); pruefe('Danach lädt auch er', await titel(zwei, 92))
+
+        # Update lag schon bereit, als die App geschlossen wurde
+        neue_version(93); await pg.click('h2 >> visible=true'); await zwei.close(); await pg.evaluate(SUCHE); await pg.evaluate(FERTIG); drei = await c.new_page(); drei.on('pageerror', lambda e: E.append(str(e))); await drei.goto(U)
+        pruefe('Beim nächsten Öffnen sofort aktuell', await titel(drei, 93)); pruefe('Startseite zeigt die Nummer', 'Version 93' in await drei.inner_text('#versionen') or 'Version 93' in await drei.text_content('#versionen'))
         pruefe(f'Nichts von fremden Servern {extern}', not extern); pruefe(f'Keine Fehlermeldungen {E}', not E)
         await b.close(); srv.aus()
     shutil.rmtree(tmp)

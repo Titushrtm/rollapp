@@ -23,7 +23,7 @@ function mess() {
  <circle cx="150" cy="154" r="38" fill="#13222a"/><path id="dial" d="M150 154V122" stroke="#fff" stroke-width="6" stroke-linecap="round" style="transform-origin:150px 154px;transform:rotate(${A}deg)"/>
  <circle cx="112" cy="226" r="9" fill="#13222a"/><circle cx="188" cy="226" r="9" fill="#c8141c" stroke="#13222a" stroke-width="2"/><text x="96" y="231" text-anchor="end" style="fill:#13222a">COM</text><text x="204" y="231" style="fill:#13222a">V/Ω</text>`;
   $('mmt').innerHTML =
-    `<h3 style="margin-top:0">${m[0]}</h3><p>Stell den Drehschalter auf <b>${m[1].replace(' ', '&nbsp;')}</b>.</p><ol>${m[3].map(x => `<li>${x}</li>`).join('')}</ol><table><tbody>${m[4].map(x => `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</tbody></table>${S.back ? `<p style="margin-top:14px"><a class="btn" href="#f-${S.back}">Zurück zur Anleitung</a></p>` : ''}`;
+    `<h3 style="margin-top:0">${m[0]}</h3><p>Stell den Drehschalter auf <b>${m[1].replace(' ', '&nbsp;')}</b>.</p><ol>${m[3].map(x => `<li>${x}</li>`).join('')}</ol><table><tbody>${m[4].map(x => `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</tbody></table>${S.von || S.back ? `<p style="margin-top:14px"><a class="btn" href="#${S.von || 'f-' + S.back}">${S.von == 'plan' ? 'Zurück zum Schaltplan' : S.von ? 'Zurück zu den Teilen' : 'Zurück zur Anleitung'}</a></p>` : ''}`;
 }
 $('laden').innerHTML = LADEN.map(x => `<li>${x}</li>`).join('');
 $('vor').innerHTML = VOR.map(x => `<li>${x}</li>`).join('');

@@ -1,0 +1,12 @@
+/* Versionen der App, die neueste zuerst. Große Änderung: nächste ganze Zahl (5). Kleine Änderung: Stelle dahinter (4.1).
+   Der erste Eintrag ist die aktuelle Version. Er steht auf der Startseite und nach einem Update im Hinweis. */
+const VERSIONEN = [
+  { nr: '4', datum: '2026-12-29', neu: ['Die App aktualisiert sich von allein.', 'Jede Version hat jetzt eine Nummer.'] },
+  {
+    nr: '3',
+    datum: '2026-12-29',
+    neu: ['„Mehr dazu“ bei allen Teilen und Kabeln.', 'Jede Spule und jede Lampe im Plan hat ihren eigenen Text.'],
+  },
+  { nr: '2', datum: '2026-12-29', neu: ['Heft mit Wartung, Reparaturverlauf und Sicherung.'] },
+  { nr: '1', datum: '2026-12-29', neu: ['Das Reparaturbuch als App, auch ohne Internet.'] },
+];

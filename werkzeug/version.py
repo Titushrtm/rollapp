@@ -34,4 +34,5 @@ if __name__ == '__main__':
         print('Version aktuell' if aktuell else 'sw.js ist veraltet: python3 werkzeug/version.py ausführen')
         sys.exit(not aktuell)
     (ROOT / 'sw.js').write_text(neu, encoding='utf-8', newline='\n')
-    print(re.search(r"VERSION = '(.*?)'", neu)[1])
+    nr = re.search(r"nr: '(.*?)'", (ROOT / 'js/version.js').read_text(encoding='utf-8'))[1]
+    print(re.search(r"VERSION = '(.*?)'", neu)[1], f'(Version {nr}. Neue Funktion? Dann zuerst js/version.js ergänzen.)')

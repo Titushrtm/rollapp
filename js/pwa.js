@@ -1,4 +1,4 @@
-/* Installieren, offline speichern und Hinweis auf eine neue Version. */
+/* Installieren, offline speichern und automatisch aktualisieren. */
 {
   const $ = id => document.getElementById(id);
   const status = text => {
@@ -32,26 +32,58 @@
     $('inst-knopf').hidden = true;
   };
 
-  /* Neue Version: nur melden. Neu geladen wird erst nach dem Tippen. */
-  let wartend,
-    gewollt = false;
+  /* Versionen anzeigen */
+  const NR = VERSIONEN[0].nr,
+    liste = v => `<ul>${v.neu.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  $('versionen').innerHTML = VERSIONEN.map(v => `<p><b>Version ${v.nr}</b> vom ${deTag(v.datum)}</p>${liste(v)}`).join('');
+  try {
+    const zuletzt = localStorage.getItem('rollapp-version');
+    if (zuletzt && zuletzt != NR) {
+      $('neu-text').innerHTML = `<b>Aktualisiert auf Version ${NR}</b>${liste(VERSIONEN[0])}`;
+      $('neu').hidden = false;
+    }
+    localStorage.setItem('rollapp-version', NR);
+  } catch (e) {}
+  $('neu-ok').onclick = () => {
+    $('neu').hidden = true;
+  };
+
+  /* Neue Version: von allein laden, aber nie mitten in der Benutzung.
+     Erlaubt ist es direkt nach dem Öffnen, solange nichts angetippt wurde, und sobald die App in den Hintergrund geht. */
+  let wartend = null, // fertig geladene neue Version
+    aktiv = false, // sie ist schon übernommen, nur diese Seite ist noch alt
+    benutzt = false,
+    laedt = false;
+  for (const art of ['pointerdown', 'keydown', 'wheel'])
+    addEventListener(
+      art,
+      () => {
+        benutzt = true;
+      },
+      { capture: true, passive: true },
+    );
+  /* Würde beim Neuladen etwas verloren gehen? */
+  const eingabeOffen = () =>
+    !$('he-form').hidden ||
+    !$('si-frage').hidden ||
+    !!$('si-datei').dataset.offen ||
+    $('km-ein').value != (S.km ? S.km.km : '') ||
+    !!document.activeElement?.matches('textarea,input:not([type=checkbox],[type=range])');
+  const aktualisiere = () => {
+    if (laedt || !(wartend || aktiv) || eingabeOffen() || (benutzt && !document.hidden)) return;
+    if (aktiv) {
+      laedt = true;
+      location.reload();
+    } else wartend.postMessage('uebernehmen');
+  };
   const melde = sw => {
     wartend = sw;
-    $('neu').hidden = false;
-  };
-  $('neu-ja').onclick = () => {
-    /* Schon aktiv, wenn in einem zweiten Tab getippt wurde. */
-    if (wartend.state == 'activated') return location.reload();
-    gewollt = true;
-    wartend.postMessage('uebernehmen');
-  };
-  $('neu-nein').onclick = () => {
-    $('neu').hidden = true;
+    aktualisiere();
   };
 
   const zeigVersion = () => {
     const kanal = new MessageChannel();
-    kanal.port1.onmessage = e => status(`Offline bereit. Version ${e.data}`);
+    kanal.port1.onmessage = e => status(`Version ${NR}. Offline bereit. (${e.data})`);
     navigator.serviceWorker.controller?.postMessage('version', [kanal.port2]);
   };
 
@@ -65,17 +97,28 @@
     if (reg.waiting && reg.active) melde(reg.waiting);
     if (reg.installing) pruefe(reg.installing);
     reg.addEventListener('updatefound', () => pruefe(reg.installing));
-    /* Eine installierte App bleibt oft tagelang offen. Darum beim Zurückkommen nachsehen. */
-    document.addEventListener('visibilitychange', () => {
+    /* Eine installierte App bleibt oft tagelang offen. Darum beim Zurückkommen und jede Stunde nachsehen. */
+    const nachsehen = () => {
       if (!document.hidden) reg.update().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', () => {
+      benutzt = false;
+      aktualisiere();
+      nachsehen();
     });
+    setInterval(nachsehen, 36e5);
   };
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     status('Wird für offline gespeichert …');
+    let erster = !navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (gewollt) location.reload();
-      else zeigVersion();
+      if (erster) {
+        erster = false;
+        return zeigVersion();
+      }
+      aktiv = true;
+      aktualisiere();
     });
     zeigVersion();
     navigator.serviceWorker
@@ -84,5 +127,5 @@
       .catch(() => {
         if (!navigator.serviceWorker.controller) status('Offline geht in diesem Browser gerade nicht.');
       });
-  } else status('Offline geht nur über die Internetadresse der App.');
+  } else status(`Version ${NR}. Offline geht nur über die Internetadresse der App.`);
 }
