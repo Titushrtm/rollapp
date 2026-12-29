@@ -2,6 +2,14 @@
    Der erste Eintrag ist die aktuelle Version. Er steht auf der Startseite und nach einem Update im Hinweis. */
 const VERSIONEN = [
   {
+    nr: '7',
+    datum: '2026-12-29',
+    neu: [
+      'Vespa Primavera 50: Schaltplan zum Ausprobieren, mit Kabeln, Schaltern und Defekten.',
+      'Vespa Primavera 50: genauer Wartungsplan, Stecker, Kabelfarben und neue Messwerte.',
+    ],
+  },
+  {
     nr: '6',
     datum: '2026-12-29',
     neu: [

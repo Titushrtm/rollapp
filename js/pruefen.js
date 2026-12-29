@@ -53,6 +53,9 @@ function bericht() {
 function bewerte(w, t) {
   t = t.trim();
   if (!t || w.length < 5) return null;
+  /* Viele Messgeräte zeigen „kein Durchgang“ als einzelne 1. Ist 1 Ω selbst ein guter Wert, muss man nachfragen. */
+  if (/^1\.?$/.test(t) && w[5] == 'Ω' && w[3] <= 1 && w[4] >= 1)
+    return [0, 'Steht nur eine 1 ganz links, heißt das: kein Durchgang. Sind es wirklich 1 Ω, schreib 1,0.'];
   const ol = /^(ol|1\.?|∞)$/i.test(t) && w[5] == 'Ω',
     v = ol ? Infinity : parseFloat(t.replace(',', '.'));
   if (isNaN(v)) return [0, 'Bitte eine Zahl eingeben.'];

@@ -46,7 +46,12 @@ const WERTE=[
 ['Batterie in Ruhe','Batteriepole im Trittbrett, Zündung aus','ab 12,6 V',12.6,13.2,'V','Laden, dann noch mal messen. Unter 12 V ist sie leer.','Gerade geladen oder gefahren? In ein paar Stunden noch mal messen.','leer'],
 ['Zündkerze','Abstand der Elektroden, NGK MR8BI-8, Motor kalt','0,7 bis 0,8 mm',0.7,0.8,'mm','Nicht biegen. Lieber eine neue Kerze einsetzen.','Kerze ist abgenutzt, ersetzen.','unruhig'],
 ['Reifendruck vorn','Reifen kalt','1,8 bar'],
-['Reifendruck hinten','Reifen kalt','2,0 bar, zu zweit 2,2 bar',2,2.2,'bar','Aufpumpen.','Etwas Luft ablassen.','reifen']];
+['Reifendruck hinten','Reifen kalt','2,0 bar, zu zweit 2,2 bar',2,2.2,'bar','Aufpumpen.','Etwas Luft ablassen.','reifen'],
+['Ladung','Batteriepole, Motor bei 5.000 U/min, Licht aus, Hinterrad frei','14 bis 15 V',14,15,'V','Die Batterie wird nicht richtig geladen. Lichtmaschine messen, dann Regler prüfen lassen.','Nicht weiterfahren. Regler prüfen lassen.','leer'],
+['Lichtmaschine','Je zwei gelbe Kabel am getrennten Stecker, Motor aus','0,2 bis 1 Ω',0.2,1,'Ω','Kurzschluss in der Spule. Werkstatt.','Spule gerissen oder Stecker schmutzig. Werkstatt.','leer'],
+['Lichtmaschine gegen Rahmen','Jedes gelbe Kabel gegen blankes Metall','kein Durchgang'],
+['Ruhestrom','Zündung aus. Messgerät in Reihe zwischen Batterie minus und schwarzem Kabel, nur für Geübte','höchstens 0,5 mA'],
+['Wicklung der Benzinpumpe','Nur Werkstatt','etwa 1,5 Ω']];
 
 Object.assign(BUCH,{CHECK,diagnose,WERTE});
 })();

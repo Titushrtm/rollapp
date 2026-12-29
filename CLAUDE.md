@@ -29,7 +29,7 @@ Ablauf: `modelle/liste.js` und `js/start.js` laufen zuerst. `start.js` bestimmt 
   - `schaltplan.js`: `C` Farben, `P` Bauteile, `NET` Kabelbeschreibungen, `B` Zeichnung je System, `F` Defekte, `SCHALTER` über dem Plan, `live()`, `volt()`
   - `bild.js`: `BILD` Rollerbild, `WEGE` Kabel darin
   - `mehr.js`: `TEIL` eigene Namen für Stellen im Plan (z. B. Ladespule statt Stator), `MEHR` ausführliche Erklärungen für „Mehr dazu“. Jedes Teil und jedes Kabel braucht einen Eintrag. Zahlen nur, wenn sie schon in den anderen Dateien stehen.
-- `modelle/vespa-primavera50-4t/`: `inhalte.js`, `diagnose.js`, `bild.js` (mit `SYS`, `P` und `MEHR`, weil es noch keinen Schaltplan gibt)
+- `modelle/vespa-primavera50-4t/`: dieselben Dateien wie bei der LX 50. Jede Sicherung ist in dem Teilplan gezeichnet, den sie versorgt, Sicherung 6 darum dreimal
 - `js/start.js`: `GARAGE`, `FZ`, `MODELL`, lädt alles Weitere
 - `js/buch.js`: Teile des Reparaturbuchs mit Vorgaben, `BEREICHE` und `hat()`
 - `js/kern.js`: `S` (gesamter Zustand), Laden und Speichern
@@ -79,10 +79,13 @@ Quellen (Vespa LX 50):
 - Techniknotizen: https://www.49ccscoot.com/manuals/Piaggio_Tech_Manual.pdf
 
 ## Fachliche Regeln zur Vespa Primavera 50 4T
-- Einzige Quelle: Bedienungsanleitung „Vespa Primavera - Sprint 50 4T 3V“, Ausgabe 09/2020, Code 1Q000839: https://www.manualslib.de/manual/810053/Vespa-Primavera-Sprint-50-4T-3V.html (Seiten über `?page=N`).
-- Offen: Schaltplan, Kabelfarben, elektrische Messwerte, die einzelnen Arbeiten im Wartungsplan (S. 84 bis 86, im Text ohne Spalten), Aufgabe von Sicherung 8, Lage der Kerzenklappe (links oder rechts), ob der Scheinwerfer ohne Motor leuchtet. Nicht raten.
-- Die Gruppen je Sicherung sind belegt, die Nummern folgen nur der Reihenfolge der Tabelle. Die Hupe steht bei Nr. 5 und Nr. 6.
-- Nicht verwenden: Handbücher zum 50 4T 4V und zur 125/150. Auf mopedscooter.net heißt das Handbuch der 125/150 fälschlich „Primavera 50“.
+- Quellen: Werkstatthandbuch „Vespa Primavera-Sprint 50 4T 3V i.e. E5“, Code 1Q000857, Februar 2021 (PDF vom Nutzer, nicht ins Repository legen) und Bedienungsanleitung 1Q000839, 09/2020: https://www.manualslib.de/manual/810053/Vespa-Primavera-Sprint-50-4T-3V.html (Seiten über `?page=N`).
+- Der Schaltplan ist aus den Steckerlisten (S. 80 bis 96) zusammengesetzt, einen Gesamtplan gibt es im Handbuch nicht. Geschlossen, nicht belegt: Startknopf hängt am Ausgang der Bremsschalter, Hupe an Sicherung 6 (weißes Kabel). Verzweigungen sind vereinfacht.
+- Widersprüche im Handbuch, in der App genannt: Blinkrelais Blau statt Weiß, Blinker hinten links Rot statt Rosa, Anlasserrelais Grün/Weiß und Steuergerät Violett/Weiß, Einspritzdüse Schwarz/Grün statt Schwarz/Violett.
+- S. 71 und S. 196 bis 208 stammen erkennbar von einer älteren Version (Hauptsicherung 20 A, andere Sicherungsnummern, Stecker mit 20 Pins). Nicht übernehmen. Es gelten 15 A und die Sicherungsliste S. 74 und 75. Benzindruck 2,5 bar und Pumpe etwa 1,5 Ω stehen nur dort.
+- Offen: Lage von Lichtrelais und Kerzenklappe (links oder rechts), Kabelwege im Rahmen, Messwerte der Sensoren, Belegung der Zündspule, wann das Lichtrelais schaltet, Drehmoment der Hinterradmutter (S. 7 und 16 widersprechen sich). Nicht raten.
+- Wartungsplan S. 38: Nach 30.000 km geht es mit der Durchsicht der 5.000 km weiter. Rollen neu und Kupplung sind darum bei 20.000 und 50.000 dran, das steht nur in `WART`.
+- Nicht verwenden: Handbücher zum 50 4T 4V und zur 125/150, auch nicht den Schaltplan „Primavera 125-150 i.e. 3Valvole (2013) USA“ und den der Liberty 50. Auf mopedscooter.net heißt das Handbuch der 125/150 fälschlich „Primavera 50“.
 - Kein Funkentest zum Selbermachen: Laut Handbuch nur durch Fachleute.
 
 ## Gestaltung
