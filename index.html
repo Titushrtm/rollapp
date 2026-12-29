@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vespa LX 50 Schaltplan</title>
+<meta name="claude:search" content="Interaktives Reparaturbuch für die Vespa LX 50 2-Takt (Vergaser): geführte Fehlersuche mit Fragen, Rundum-Check mit Auswertung, 43 Fehlerbilder mit Schritten zum Abhaken, antippbarer Schaltplan in echten Kabelfarben mit einbaubaren Defekten, Multimeter-Anleitung, Begriffe, Messwerte mit Bewertung und Wartungsplan. Hellblaue Seite mit Leiste oben. Stromlaufplan, wiring diagram, repair guide.">
+<link rel="stylesheet" href="fonts/jost.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191d);--ink:light-dark(#13222a,#eaf2f3);--sky:light-dark(#a9d2d8,#2c4d56);--soft:light-dark(#e6f1f3,#1b2b31);--red:light-dark(#c8141c,#ff7a78);--btn:#c8141c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+html{scroll-padding-top:68px}
+section{padding:30px 16px}section>*{max-width:1100px;margin-inline:auto}.sky{background:var(--sky)}.soft{background:var(--soft)}
+h1{font-size:clamp(36px,8vw,52px);line-height:1.02;font-weight:800;margin:0 auto 8px}h2{font-size:clamp(27px,5vw,36px);line-height:1.08;font-weight:800;margin:0 auto 10px}h3{font-size:21px;line-height:1.2;margin:26px auto 8px}
+p{margin:0 0 14px}p,li{max-width:68ch}section>p{max-width:1100px;margin-inline:auto}
+a{color:inherit}svg{display:block;width:100%;height:auto}svg text{font:500 14px Jost,"Century Gothic",sans-serif;fill:var(--ink)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:4px 0 10px;scrollbar-width:none}
+button,select,.btn,input[type=search]{font:500 16px Jost,"Century Gothic",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:22px;min-height:44px;padding:0 15px;cursor:pointer;flex:none;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.go{background:var(--btn);color:#fff;border-color:var(--btn)}
+:is(button,select,a,summary,input,[tabindex]):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sw{display:inline-block;width:34px;height:14px;border:2px solid var(--ink);border-radius:7px;vertical-align:-1px;flex:none}
+.flow{stroke-dasharray:3 13;animation:f .8s linear infinite}.ac{animation:f .5s ease-in-out infinite alternate}
+@keyframes f{to{stroke-dashoffset:-16}}@keyframes bl{50%{opacity:.15}}.blk{animation:bl .8s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#nav{position:sticky;top:0;z-index:5;background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr)}
+#nav a{color:var(--bg);text-decoration:none;text-align:center;font-weight:500;font-size:16px;line-height:50px;height:52px;border-bottom:4px solid transparent}
+#nav a[aria-current=page]{font-weight:800;border-color:var(--red)}
+@media(min-width:860px){#nav{padding-inline:max(16px,calc(50vw - 550px))}#nav a{font-size:18px}}
+</style>
+<nav id="nav" aria-label="Bereiche"><a href="#start">Start</a><a href="#fehler">Fehler</a><a href="#plan">Plan</a><a href="#wissen">Wissen</a><a href="#werte">Werte</a></nav>
+
+<style>
+.big{display:grid;gap:10px;margin:18px auto}.big a{display:block;background:var(--bg);border-radius:14px;padding:12px 16px;text-decoration:none;line-height:1.3}.big b{display:block;font-size:20px}.big a:first-child{background:var(--btn);color:#fff}
+.hg{display:grid;gap:18px}#parts{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+#parts button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:32px 1fr;gap:10px;width:100%;min-height:44px;padding:5px 0;align-items:center;line-height:1.25}
+#parts button:focus-visible{outline:3px solid var(--red)}
+#parts i{font-style:normal;font-weight:700;background:var(--ink);color:var(--sky);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+#parts small{display:block;font-size:15px}#parts .more{font-weight:500;margin-top:4px;padding:8px 12px;background:var(--bg);border-radius:10px}
+.erk{background:var(--bg);border-radius:14px;padding:12px 16px;margin:4px auto 14px}.erk p{margin:0 0 8px}.erk div{display:flex;flex-wrap:wrap;gap:8px}.erk .btn,.wz .btn,#fix .btn{flex:0 1 auto;line-height:1.2;padding-block:8px}
+.kreis th:not(:first-child),.kreis td:not(:first-child){text-align:center;padding-right:0}.kreis td,.kreis th{padding-right:6px}.kreis th{font-size:15px}.kreis .no{color:var(--red);font-weight:700}
+@media(min-width:860px){.big{grid-template-columns:repeat(4,1fr)}.hg{grid-template-columns:1.35fr 1fr;align-items:start}}
+</style>
+<main>
+<section class="sky" data-v="start">
+<h1>Vespa LX 50, 2&#8209;Takt</h1>
+<p>Dein Reparaturbuch für das Vergaser-Modell, Baujahr 2005 bis 2009. Du brauchst kein Vorwissen.</p>
+<div id="weiter"></div>
+<div class="big"><a href="#fehler"><b>Etwas ist kaputt</b>Fragen beantworten, Fehler finden</a><a href="#check"><b>Ganzen Roller prüfen</b>Kurze Tests, dann eine Liste mit Fehlern</a><a href="#plan"><b>Kabel verfolgen</b>Schaltplan zum Antippen</a><a href="#wissen"><b>Erst mal verstehen</b>Messen, Begriffe, Motor</a></div>
+</section>
+<section data-v="start">
+<h2>Drei Stromkreise, eine Regel</h2>
+<p>Fast jeder Elektrikfehler lässt sich damit eingrenzen: Schau zuerst, <b>was noch geht</b>. Fällt eine ganze Gruppe aus, liegt der Fehler am Anfang dieser Gruppe.</p>
+<table class="kreis"><thead><tr><th>Geht das auch …</th><th>Zündung</th><th>Fahrlicht</th><th>Batterie&shy;netz</th></tr></thead><tbody>
+<tr><td>bei leerer Batterie?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>ohne Sicherung?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>bei stehendem Motor?</td><td class="no">nein</td><td class="no">nein</td><td>ja</td></tr></tbody></table>
+<p style="margin-top:12px">Zum Batterienetz gehören Anlasser, Bremslicht, Blinker, Hupe, Tankuhr und Öllampe.</p>
+</section>
+<section class="sky" data-v="start">
+<h2>Wo sitzt was?</h2>
+<p>System wählen, dann auf eine Nummer tippen.</p>
+<div class="scroll" id="chips1" role="group" aria-label="System wählen"></div>
+<div class="erk" id="erk1"></div>
+<div class="hg"><svg id="bike" viewBox="0 0 340 232" role="img" aria-label="Roller von links mit den Teilen des gewählten Systems"></svg><ol id="parts"></ol></div>
+</section>
+
+<style>
+.wz{background:var(--bg);border-radius:16px;padding:18px}.wz h3{margin:0 0 4px;font-size:24px}.wz .a{display:grid;gap:8px;margin-top:12px}.wz .a button{border-radius:12px;width:100%;text-align:left;min-height:50px;font-size:18px;line-height:1.2;padding-block:8px}
+.wz .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.wz .path{font-size:15px;margin:0 0 8px}
+#q{width:100%;border-radius:12px;cursor:text}
+#fl h3{margin-top:26px}
+details{border-top:2px solid var(--ink)}#fl>div>details:last-child,#mm+details{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;font-size:18px;line-height:1.25;padding:12px 34px 12px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:5px;font-size:28px;font-weight:500}details[open]>summary::after{content:"–"}
+.stop{display:inline-block;background:var(--btn);color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px;vertical-align:1px}
+.st{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:2px}.st label{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;cursor:pointer;line-height:1.4;max-width:70ch}
+.st input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--btn)}.st input:checked+span{opacity:.55;text-decoration:line-through}
+.m{font-weight:700;color:var(--red)}summary .n{font-size:15px;font-weight:500}.st button,.how{min-height:44px;font-size:15px;margin:4px 0 6px 38px}
+.urs{margin:0 0 14px}.urs td{hyphens:auto;overflow-wrap:anywhere}.urs td:last-child{white-space:nowrap;padding-right:0}@media(max-width:350px){.urs{font-size:14px}.urs td b{font-size:14px!important}}.lv{font-size:14px;font-weight:700}.lv3{color:var(--red)}
+.warn{border:3px solid var(--red);border-radius:14px;padding:12px 16px;margin-bottom:20px}.warn p{max-width:none;margin:0}
+@media(min-width:860px){.wz .a{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sky" data-v="fehler">
+<h2>Finde den Fehler mit ein paar Fragen</h2>
+<div class="wz" id="wz" aria-live="polite"></div>
+<p style="margin:14px auto 0"><a class="btn" href="#check">Ich weiß es nicht: ganzen Roller prüfen</a></p>
+</section>
+<section data-v="fehler">
+<div class="warn"><p><b>Sicherheit:</b> Zündkabel und grünes Kabel bei laufendem Motor nie anfassen, dort liegt hohe Spannung an. Motor nur draußen laufen lassen. Kein Funke und keine Flamme neben Benzin. Sicherung nie größer als 7,5 A. Bei Bremse und Lenkung im Zweifel Werkstatt.</p></div>
+<h2>Alle Fehlerbilder</h2>
+<p>Die Schritte gehen von einfach nach schwer. Hak ab, was du geprüft hast. „Selbst“ schafft jeder, „Geübt“ braucht Zeit und Werkzeug, „Werkstatt“ braucht Spezialwerkzeug oder Erfahrung.</p>
+<div><label for="q" style="display:block"><b>Suchen</b></label><input type="search" id="q" placeholder="z. B. Blinker, ruckelt, Öl" autocomplete="off"></div>
+<div class="scroll" id="kats" role="group" aria-label="Bereich wählen" style="margin-top:8px"></div>
+<div id="fl"></div><p id="leer" hidden>Nichts gefunden. Versuch ein kürzeres Wort oder nutze die Fragen oben.</p>
+</section>
+
+<style>
+.ck{list-style:none;padding:0;margin:0}.ck li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--ink);max-width:none;line-height:1.3}
+.ck small{display:block;font-size:15px}.ck .jn{display:flex;gap:6px}.ck button{padding:0 13px;min-width:52px;justify-content:center}.ck button[data-j="0"][aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.bar{height:14px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px auto 6px}.bar i{display:block;height:100%;background:var(--btn)}
+#erg ol{list-style:none;padding:0;margin:0 0 16px}#erg li{border-top:2px solid var(--ink);padding:12px 0;max-width:none}#erg b{font-size:19px;display:block;line-height:1.2}#erg .btn{margin-top:8px;flex:0 1 auto}
+#rep{width:100%;min-height:190px;font:15px/1.4 Jost,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px;margin-top:10px}
+</style>
+<section class="sky" data-v="check">
+<h2>Rundum-Check</h2>
+<p>Teste der Reihe nach. „Ja“ heißt: in Ordnung. Du kannst Fragen auslassen. Aus der Kombination ergibt sich, wo der Fehler sitzt.</p>
+<div class="bar" aria-hidden="true"><i id="ckb"></i></div><p id="ckn" style="margin:0 auto"></p>
+</section>
+<section data-v="check"><div id="ck"></div></section>
+<section class="soft" data-v="check" id="ergs"><h2>Ergebnis</h2><div id="erg" aria-live="polite"></div>
+<div class="tg"><button id="bk">Bericht kopieren</button><button id="ckr">Check neu beginnen</button></div><p id="bkt" aria-live="polite" style="margin:0 auto"></p><textarea id="rep" hidden readonly aria-label="Bericht"></textarea>
+<p style="margin-top:12px">Der Bericht enthält Check, Messwerte und abgehakte Schritte. Praktisch, wenn du jemanden fragst oder in die Werkstatt gehst.</p></section>
+
+<style>
+.pg{display:grid;gap:16px}.pbox{background:var(--sky);border-radius:14px;padding:6px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#fault{width:100%;border-radius:12px}
+.info{position:sticky;bottom:8px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;z-index:3;font-size:16px;line-height:1.4}
+.info b.h{font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.info .sw{border-color:var(--bg)}.info .v{display:block;margin-top:6px;font-weight:700}
+.info button{position:absolute;top:4px;right:4px;width:44px;padding:0;justify-content:center;font-size:26px;border:0;background:none;color:var(--bg)}.info b.h{padding-right:40px}
+#eff{margin:10px 0 0;font-weight:500}.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}.cmp{cursor:pointer}
+.bad>rect:first-of-type,.bad>circle,.bad>path:first-child{stroke:var(--red)!important;stroke-width:5!important}
+[data-v=plan] .erk{background:var(--soft);margin-top:14px;order:3}.side{display:contents}.dia{order:2}@media(max-width:859px){#tg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}}
+@media(min-width:860px){.pg{grid-template-columns:minmax(0,520px) 1fr;gap:32px}.side{display:block!important;order:2!important;}.dia{order:1}.side{position:sticky;top:68px;align-self:start}.pbox{padding:14px}}
+</style>
+<section data-v="plan">
+<h2>Schaltplan zum Antippen</h2>
+<div class="scroll" id="chips2" role="group" aria-label="System wählen"></div>
+<details id="lesen"><summary>So liest du den Plan</summary><p>Jede farbige Linie ist ein Kabel in seiner echten Farbe. Wandernde Striche heißen: Es führt gerade Strom. Ein schwarzer Punkt verbindet Kabel. Kreuzen sie sich ohne Punkt, haben sie nichts miteinander zu tun. Die drei Balken am Ende sind Masse, also der Rahmen. Nummern im Kreis sind die Pins am Stecker. „ge/sw“ heißt gelbes Kabel mit schwarzem Streifen.</p><p>Tipp ein Kabel an: Dann siehst du, wohin es geht und was ein Messgerät dort jetzt anzeigen würde.</p></details>
+<div class="pg" style="margin-top:14px">
+<div class="side"><div class="ctl"><p style="margin-bottom:6px"><b>Schalter am Roller</b></p><div class="tg" id="tg" role="group" aria-label="Schalter am Roller"></div>
+<label for="fault"><b>Defekt einbauen</b> und sehen, was ausfällt</label>
+<select id="fault"></select><p id="eff" aria-live="polite"></p><p id="fix" style="margin:8px 0 0"></p></div><div class="erk" id="erk2"></div></div>
+<div class="dia"><div class="pbox"><svg id="sch" role="group" aria-label="Schaltplan"></svg></div>
+<div class="info" id="info" aria-live="polite"></div></div>
+</div>
+</section>
+
+<style>
+.mm{display:grid;gap:18px}#mmt ol{margin:0 0 12px;padding-left:22px}#mmt li{margin-bottom:6px}#dial{transition:transform .35s}
+.lex{display:grid;gap:0 40px;margin:0 auto}.lex div,.dl div{padding:9px 0;border-top:1px solid var(--ink);line-height:1.4}.lex b{display:block}
+.mg{display:grid;gap:28px}.mg figure{margin:0}figcaption{margin-top:8px;font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--btn)}
+.two{display:grid;gap:28px 48px}.two ul,.two ol{padding-left:22px;margin:0}.two li{margin-bottom:6px}
+@media(min-width:860px){.mm{grid-template-columns:320px 1fr;gap:40px}.lex{grid-template-columns:1fr 1fr}.mg,.two{grid-template-columns:1fr 1fr;gap:0 48px}}
+</style>
+<section class="sky" data-v="wissen" id="messen">
+<h2>Messen mit dem Multimeter</h2>
+<p>Du brauchst nur fünf Messungen. Wähl eine, dann stellt sich das Messgerät richtig ein.</p>
+<div class="scroll" id="mms" role="group" aria-label="Messung wählen"></div>
+<div class="mm"><svg id="mm" viewBox="0 0 300 250" role="img" aria-label="Multimeter mit eingestelltem Drehschalter"></svg><div id="mmt"></div></div>
+</section>
+<section data-v="wissen">
+<div class="two"><div><h2>Bevor du anfängst</h2><ol id="vor"></ol></div><div><h2>Das brauchst du</h2><ul id="werk"></ul></div></div>
+</section>
+<section data-v="wissen" style="padding-top:0"><h2>Batterie richtig laden</h2><ol id="laden" style="padding-left:22px;margin-top:0"></ol></section>
+<section class="soft" data-v="wissen">
+<h2>So fährt der Roller</h2>
+<div class="mg">
+<figure><svg id="eng" viewBox="0 60 340 230" role="img" aria-label="Zweitaktmotor mit Variomatik in Bewegung"></svg>
+<label for="gas"><b>Gas geben</b></label><input type="range" id="gas" min="0" max="100" value="45"><figcaption><span id="engt"></span> Vereinfacht: Zwischen Kupplung und Rad sitzt noch das Getriebe.</figcaption>
+<p style="margin-top:12px"><b>Zwei Takte:</b> Der Kolben geht hoch. Oben wird das Gemisch zusammengedrückt, unten strömt neues ins Kurbelgehäuse. Der Funke zündet, der Kolben wird nach unten gedrückt. Dabei gehen die Abgase raus und frisches Gemisch strömt nach.</p></figure>
+<figure><svg id="fuel" viewBox="0 0 340 322" role="img" aria-label="Weg von Benzin, Öl und Luft zum Motor"></svg>
+<figcaption>Der Benzinhahn öffnet nur, wenn der Motor dreht und Unterdruck zieht. Tropft er im Stand, ist er defekt. Das 2-Takt-Öl mischt die Pumpe selbst dazu, du tankst also normales Benzin.</figcaption></figure>
+</div></section>
+<section data-v="wissen"><h2>Begriffe kurz erklärt</h2><div class="lex" id="lex"></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;max-width:1100px}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--ink);vertical-align:top;line-height:1.3}th{font-weight:700;border-bottom-width:3px}td b{font-size:18px}.urs td b{font-size:16px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--ink)}.stack td{display:block;border:0;padding:1px 0}}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;list-style:none;margin:12px auto}.leg li{display:flex;gap:8px;align-items:center}
+.dl{display:grid;gap:0 40px;margin:0 auto}@media(min-width:860px){.dl{grid-template-columns:1fr 1fr}}.dl div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+</style>
+<section data-v="werte"><h2>Messwerte prüfen</h2><p>Trag ein, was dein Messgerät zeigt. Die Seite sagt dir, ob es passt. Bei keinem Durchgang schreib OL.</p>
+<div id="mw"></div>
+<style>#mw>div{display:grid;gap:2px 20px;padding:12px 0;border-top:1px solid var(--ink);line-height:1.35}#mw b{font-size:18px}#mw .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}#mw input{width:110px;height:44px;font:500 17px Jost,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:0 10px}#mw .u{font-weight:700}#mw .u.no{color:var(--red)}@media(min-width:860px){#mw>div{grid-template-columns:1fr 1fr;align-items:center}}</style></section>
+<section class="sky" data-v="werte"><h2>Reglerstecker und Kabelfarben</h2>
+<p>Der Regler sitzt vorne hinter der Hupenabdeckung. Er ist Laderegler, Lichtregler und Blinkrelais in einem.</p>
+<table class="stack"><thead><tr><th>Pin und Kabel</th><th>Aufgabe</th></tr></thead><tbody id="pins"></tbody></table>
+<h3>Farben und ihre Kürzel im Piaggio-Plan</h3><ul class="leg" id="leg"></ul></section>
+<section data-v="werte"><h2>Technische Daten</h2><div class="dl" id="mech"></div></section>
+<section class="soft" data-v="werte"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div></section>
+<section data-v="werte"><h2>Quellen und Genauigkeit</h2>
+<p>Verkabelung und Farben: Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte, Technik und Wartung: Werkstatthandbuch LX 50 sowie Piaggio-Techniknotizen für 50er 2-Takter. Einbauorte und typische Ursachen: Bedienungsanleitung und Vespa-Foren. Batteriewerte im Ruhezustand sind allgemeine Richtwerte für 12-V-Bleibatterien.</p>
+<p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p></section>
+</main>
+
+<script src="daten.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const C={rs:['rot','#d8232a','rt','Rs'],ne:['schwarz','#141414','sw','Ne'],bi:['weiß','#ffffff','ws','Bi'],gi:['gelb','#ffd21f','ge','Gi'],bl:['blau','#1f62c9','bl','Bl'],ve:['grün','#1f9a4a','gn','Ve'],gr:['grau','#9aa3a6','gr','Gr'],ma:['braun','#8a5428','br','Ma'],vi:['violett','#8b46b8','vi','Vi'],ar:['orange','#ff8a1f','or','Ar'],az:['hellblau','#6cc6ee','hb','Az'],ro:['rosa','#ff9db8','rs','Ro']};
+const cn=c=>c.split('-').map(x=>C[x][0]).join('/'),cs=c=>c.split('-').map(x=>C[x][2]).join('/');
+const sw=c=>{const[a,b]=c.split('-');return `<span class="sw" style="background:${b?`linear-gradient(${C[a][1]} 33%,${C[b][1]} 33% 67%,${C[a][1]} 67%)`:C[a][1]}"></span>`};
+const SYS={all:'Alles',ign:'Zündung',pwr:'Strom und Laden',start:'Anlasser und Bremslicht',light:'Licht',blink:'Blinker',horn:'Hupe und Tank',oil:'Öllampe',choke:'Choke'};
+const SHOW={all:['ign','pwr','oil','start','blink','horn','light','choke'],ign:['ign'],pwr:['pwr'],start:['pwr','oil','start'],light:['light'],blink:['pwr','oil','blink'],horn:['pwr','horn'],oil:['pwr','oil'],choke:['pwr','oil','light','choke']};
+/* Teile: Name, Systeme, Position im Rollerbild, Lage, Aufgabe/Prüfung */
+const P={
+reg:['Regler','pwr light blink oil choke',[99,92],'Vorne hinter der Hupenabdeckung','Regelt Licht und Ladung und enthält das Blinkrelais. Bei hoher Drehzahl nie mehr als 16 V.'],
+key:['Zündschloss','ign pwr start blink horn choke',[116,84],'Vorne, innen am Beinschild','Gibt 12 V auf Weiß. In Stellung AUS legt es Grün an Masse, dann stirbt die Zündung ab.'],
+hd:['Scheinwerfer','light',[80,46],'Im Lenkerkopf','Birne 12 V 35/35 W. Leuchtet nur bei laufendem Motor, ohne Sicherung.'],
+ls:['Lichtschalter','light',[104,40],'Am Lenker','Schaltet Gelb/Schwarz auf Braun (Abblendlicht) oder Violett (Fernlicht).'],
+bs:['Blinkerschalter','blink',[104,40],'Am Lenker','Verteilt den Blinktakt auf Rosa (links) oder Weiß/Blau (rechts).'],
+sb:['Startknopf','start',[104,40],'Am Lenker','Bekommt nur Strom, wenn eine Bremse gezogen ist.'],
+br:['Bremslichtschalter','start',[88,52],'An den beiden Bremshebeln','Zwei Schalter parallel. Einer reicht für Bremslicht und Start.'],
+hb:['Hupenknopf','horn',[104,40],'Am Lenker','Schaltet 12 V von Weiß auf Grau/Schwarz.'],
+ho:['Hupe','horn',[88,104],'Vorne hinter der Hupenabdeckung','Arbeitet mit Gleichstrom aus der Batterie.'],
+ta:['Tacho und Kontrollen','light oil blink horn',[92,29],'Im Lenkerkopf','Drei Beleuchtungsbirnen plus Kontrolllampen und Tankuhr.'],
+bat:['Batterie 12 V','pwr start blink horn oil choke',[186,113],'Unter der Sitzbank im Batteriefach','Ruhespannung geladen etwa 12,6 V oder mehr. Beim Abklemmen immer Minus zuerst.'],
+fu:['Sicherung 7,5 A','pwr start blink horn',[172,128],'Links neben dem Batteriefach','Schützt Blinker, Hupe, Bremslicht, Startknopf und Ladung. Zündung und Fahrlicht laufen ohne sie.'],
+rel:['Anlasserrelais','start',[206,124],'Neben der Batterie','Pins: 30 Batterie, 87 Anlasser, 86 Startknopf, 85 Masse. Muss beim Starten klicken.'],
+cdi:['CDI mit Zündspule','ign',[196,140],'Unter dem Helmfach, nahe Vergaser','Zündkabel zur Kerze verfolgen, dann findest du sie. Erst Stator und Kabel messen, dann tauschen.'],
+sp:['Zündkerze','ign',[176,158],'Hinter der mittleren Klappe','Champion RN2C, Abstand 0,6 bis 0,7 mm, 25 bis 30 Nm, alle 5.000 km neu.'],
+st:['Lichtmaschine (Stator)','ign pwr light',[222,170],'Im Motor hinter Polrad und Lüfter','Hat drei Spulengruppen: Zündung, Licht, Laden. Alles am 6-poligen Motorstecker messbar.'],
+pl:['Motorstecker 6-polig','ign pwr light',[206,190],'Unten am Motor nahe Hauptständer','Grau, Gelb, Rot, Grün, Weiß, Blau. Hier misst du den Stator ohne den Motor zu öffnen.'],
+sm:['Anlasser','start',[238,154],'Am Motorgehäuse','Bekommt über das Relais direkt Batteriestrom, ohne Sicherung.'],
+ec:['E-Choke','choke',[218,138],'Am Vergaser','Kalt etwa 35 Ω. Bekommt nur bei laufendem Motor Strom und schließt durch Wärme.'],
+hz:['Vergaserheizung','choke',[232,130],'Am Vergaser','Wärmt den Vergaser bei Kälte. Ein eigenes Steuergerät schaltet sie.'],
+tg:['Tankgeber','horn',[262,112],'Oben auf dem Tank unter der Sitzbank','Schwarz ist Masse, Weiß/Grün geht zur Uhr, Gelb/Grün zur Reservelampe.'],
+ol:['Ölstandgeber','oil start blink choke',[280,124],'Im Öltank','Achtung: Durch seinen Stecker läuft der Strom für Bremslicht, Startknopf und Blinker.'],
+rl:['Rücklicht und Bremslicht','light start',[303,118],'Hinten','Eine Birne 12 V 5/21 W: 5 W Rücklicht, 21 W Bremslicht.'],
+bv:['Blinker vorn','blink',[70,96],'Vorne links und rechts','Je 12 V 10 W.'],
+bh:['Blinker hinten','blink',[298,136],'Hinten links und rechts','Je 12 V 10 W.']};
+
+/* Defekte: Name, Auswirkung, markiertes Teil, passendes Fehlerbild */
+const FG={Strom:['fuse','batt','gnd','keyb','oil','reg','chg','low'],Starten:['brk','sbk','rel','smd','cdi','kill','sup','pu','plug','ec','nokill'],Licht:['stat','lsw','hdb','bsw','bulb'],Sonstiges:['hod','tgd']};
+const F={none:['Kein Defekt','Alles arbeitet normal.'],
+fuse:['Sicherung durch','Blinker, Hupe, Bremslicht, Tankuhr und Startknopf sind tot. Zündung und Fahrlicht gehen, der Kickstarter auch. Bei laufendem Motor kann die Ladespule das Batterienetz noch kurz zucken lassen. So nicht fahren.','fu','alles'],
+batt:['Batterie leer','Anlasser dreht nicht. Der Kickstarter geht, weil die Zündung ihren Strom selbst erzeugt. Läuft der Motor, versorgt die Ladespule den Rest nur schwach.','bat','leer'],
+gnd:['Massekabel der Batterie locker','Wirkt wie eine leere Batterie, obwohl sie voll ist. Zündung und Fahrlicht gehen.','','alles'],
+keyb:['Zündschloss gibt keinen Strom weiter','Alles im Batterienetz ist tot, obwohl Batterie und Sicherung gut sind. Der Motor läuft per Kickstarter.','key2','alles'],
+oil:['Stecker am Ölstandgeber ab','Bremslicht, Startknopf, Blinker und Vergaserheizung fallen zusammen aus. Hupe und Tankuhr gehen noch.','ol','estart'],
+reg:['Regler defekt','Hier gezeigt: kein Fahrlicht, keine Blinker, Batterie lädt nicht. Ein Regler kann auch nur teilweise ausfallen oder zu viel Spannung liefern.','reg','blinker'],
+chg:['Ladespule defekt','Erst merkst du nichts. Nach einigen Fahrten ist die Batterie leer.','st2','leer'],
+low:['2-Takt-Öl fast leer','Die Öllampe leuchtet dauerhaft. Sofort Öl nachfüllen, sonst frisst der Kolben.','ol','oel'],
+brk:['Bremsschalter vorn defekt','Vorn: kein Bremslicht und kein E-Start. Stell die Bremse auf „hinten“, dann geht beides wieder.','br1','brems'],
+sbk:['Startknopf defekt','Bremslicht leuchtet, aber das Relais klickt nicht.','sb','estart'],
+rel:['Anlasserrelais defekt','Bremslicht leuchtet, das Relais bekommt Strom, aber der Anlasser bleibt still.','rel','estart'],
+smd:['Anlasser defekt','Das Relais klickt und 12 V kommen am Anlasser an, aber er dreht nicht.','sm','klick'],
+cdi:['CDI defekt','Kein Funke, der Motor geht aus. Speisespule und Pickup liefern noch.','cdi','nostart'],
+kill:['Grün hat Masseschluss','Kein Funke, obwohl CDI und Stator gut sind. Zündschloss oder Kabel prüfen.','key1','nostart'],
+sup:['Speisespule im Stator defekt','Die CDI bekommt keinen Strom, also kein Funke.','st1','nostart'],
+pu:['Pickup defekt','Die CDI hat Strom, weiß aber nicht, wann sie zünden soll. Kein Funke.','st1','unterwegs'],
+plug:['Zündkerze oder Kerzenstecker defekt','Die CDI schickt Hochspannung, aber an der Kerze springt kein Funke.','sp','nostart'],
+ec:['E-Choke bekommt keinen Kontakt','Er wird nicht warm und bleibt offen. Der warme Motor läuft zu fett und stottert.','ec','warmlauf'],
+nokill:['Stoppleitung unterbrochen','Der Motor läuft weiter, auch wenn du die Zündung ausschaltest. Probier es aus.','key1','nichtaus'],
+stat:['Lichtspule im Stator defekt','Kein Fahrlicht und kein Strom am Choke. Blinker, Hupe und Zündung gehen.','st3','fahrlicht'],
+lsw:['Lichtschalter defekt','Abblendlicht und Fernlicht sind aus. Rücklicht, Standlicht und Tacho leuchten.','ls','fahrlicht'],
+hdb:['Abblendlicht durchgebrannt','Nur das Abblendlicht fehlt. Schalt auf Fernlicht: Das geht noch.','hd1','birne'],
+bsw:['Blinkerschalter defekt','Der Blinktakt kommt am Schalter an, aber keine Seite leuchtet.','bs','blinker'],
+bulb:['Blinkerbirne vorn links durch','Nur diese eine Lampe bleibt dunkel. Der Rest der Seite blinkt weiter.','bl1','einseitig'],
+hod:['Hupe defekt','Am Kabel kommen beim Drücken 12 V an, aber die Hupe bleibt still.','ho','hupe'],
+tgd:['Tankgeber defekt','Die Tankuhr bleibt unten, auch bei vollem Tank.','tg','tankuhr']};
+let S={v:'start',sys:'all',key:1,run:1,brake:0,start:0,bl:1,hi:0,horn:0,f:'none',net:'',part:'',gas:45,wz:['a'],q:'',kat:'',mm:'dc',back:'',done:{},chk:{},mv:{}};
+for(const k of['done','chk','mv'])try{S[k]=JSON.parse(localStorage.getItem('vespa-lx50-'+k))||{}}catch(e){}
+
+function live(){const f=S.f,L={},on=S.key||f=='nokill',can=on&&!['cdi','kill','sup','pu','plug'].includes(f);if(!can)S.run=0;
+ L.rs=f!='batt'&&f!='gnd';L.ch=S.run&&!['reg','fuse','chg','gnd'].includes(f);L.rsbl=f!='fuse'&&(L.rs||L.ch);L.bi=L.rsbl&&S.key&&f!='keyb';L.gi=L.bi&&f!='oil';
+ L.bine=L.gi&&(S.brake==1&&f!='brk'||S.brake==2);L.vene=L.bine&&S.start&&f!='sbk';L.sm=L.vene&&L.rs&&f!='rel';L.mot=L.sm&&f!='smd';L.turn=S.run||L.mot;
+ L.ign=L.turn&&f!='kill'&&f!='sup';L.pu=L.turn&&f!='pu';L.hv=L.turn&&(can||f=='plug')&&on;L.sp=L.hv&&f!='plug';L.kill=(!S.key&&f!='nokill'||f=='kill')&&L.turn;
+ L.grbl=S.run&&f!='stat';L.gine=L.grbl&&f!='reg';L.lo=L.gine&&!S.hi&&f!='lsw';L.hi=L.gine&&S.hi&&f!='lsw';
+ L.blne=L.gi&&f!='reg'&&S.bl;L.ro=L.blne&&S.bl==1&&f!='bsw';L.bibl=L.blne&&S.bl==2&&f!='bsw';L.grne=L.bi&&S.horn;L.hup=L.grne&&f!='hod';L.ar=L.bi&&f=='low';L.h=L.gine&&L.gi;L.tank=L.bi&&f!='tgd';return L}
+/* Was zeigt ein Messgerät gegen den Rahmen? */
+function volt(n){const d=L.ch&&L.rs?'13 bis 14,5 V':L.rs?'etwa 12 V':'nur schwache, schwankende Spannung',dc=x=>x?d:'0 V',ac=x=>x?'Wechselspannung für 12-V-Lampen (Messgerät auf V~)':'0 V';
+ switch(n){case'm':return'0 V, so soll es sein';case'rs':return S.f=='batt'?'unter 11 V, Batterie leer':S.f=='gnd'?'0 V gegen den Rahmen, aber 12 V gegen Batterie minus':d;
+ case'rsbl':if(S.f=='batt'&&!L.ch)return'unter 11 V, Batterie leer';case'bi':case'gi':case'bine':case'vene':case'grne':case'sm':return dc(L[n]);case'ar':return dc(L.ar);
+ case'blne':case'ro':case'bibl':return L[n]?'springt im Takt zwischen 0 und 12 V':'0 V';case'lo':case'hi':case'gine':return ac(L[n]);
+ case'grbl':return L.grbl?'Wechselspannung. Genau messen nur bei abgezogenem Regler: 25 bis 30 V':'0 V';
+ case'ch':return'Blau wie die Batterie. Gelb nur nach Anleitung messen: „Batterie ist immer wieder leer“';
+ case'ign':case'kill':return S.f!='kill'&&L.ign?'bis etwa 200 V. Nicht messen!':'0 V';case'hv':return L.hv?'Hochspannung. Nicht messen!':'0 V';
+ case'give':case'bive':return L.bi?'je nach Füllstand zwischen 0 und 12 V':'0 V';default:return''}}
+
+/* Zeichenhilfen */
+let L,O,W,Y;
+const NET={rs:'Batterie + zu Sicherung und Anlasserrelais (Pin 30). Hat immer 12 V, auch bei Zündung aus.',rsbl:'Von der Sicherung zum Zündschloss. Immer 12 V. Hier kommt auch der Ladestrom vom Stator (Blau) an.',bi:'Geschaltetes Plus vom Zündschloss zu Hupe, Tankuhr, Reservelampe und Ölstandgeber. 12 V bei Zündung an.',gi:'Plus hinter dem Ölstandgeber zu Bremsschaltern, Regler Pin 5 und Vergaserheizung. 12 V bei Zündung an.',bine:'Von den Bremsschaltern zum Bremslicht und zum Startknopf. 12 V nur bei gezogener Bremse.',vene:'Vom Startknopf zum Relais, Pin 86. 12 V, wenn Bremse und Startknopf gedrückt sind.',sm:'Vom Relais, Pin 87, zum Anlasser. Dickes Kabel mit hohem Strom.',ign:'Speisespule zur CDI und zum Zündschloss. Bei laufendem Motor etwa 150 bis 200 V, nicht anfassen.',kill:'Zündschloss legt Grün an Masse, so geht der Motor aus.',ig2:'Masse der Zündung zwischen Stator und CDI.',ig3:'Zündimpuls vom Pickup zur CDI. Sagt der CDI, wann gezündet wird.',hv:'Zündkabel von der CDI zur Kerze. Hochspannung!',grbl:'Wechselstrom der Lichtspule zum Regler, Pin 2. Am Stator grau, im Kabelbaum grau/blau.',gine:'Geregelter Wechselstrom vom Regler, Pin 1, zu Fahrlicht, Tachobeleuchtung und Choke. Nur bei laufendem Motor.',ch:'Ladestrom zwischen Stator, Regler (Pin 8, gelb) und Bordnetz (blau).',lo:'Vom Lichtschalter zum Abblendlicht.',hi:'Vom Lichtschalter zum Fernlicht und zur blauen Kontrolle im Tacho.',blne:'Blinktakt vom Regler, Pin 7, zum Blinkerschalter.',ro:'Blinker links vorn, hinten und Kontrolle.',bibl:'Blinker rechts vorn, hinten und Kontrolle.',grne:'Vom Hupenknopf zur Hupe.',ar:'Öllampe. Regler Pin 4 lässt sie beim Einschalten etwa 5 Sekunden zur Probe leuchten.',give:'Reservelampe zum Tankgeber. Der Geber schaltet bei wenig Sprit nach Masse.',bive:'Tankuhr zum Tankgeber. Der Widerstand ändert sich mit dem Füllstand.',h1:'Vom Steuergerät zur Vergaserheizung.',h2:'Zweite Leitung der Vergaserheizung.',m:'Masse. Alle schwarzen Kabel enden am Rahmen oder an Batterie minus. Schlechte Masse macht die seltsamsten Fehler.'};
+const w=(c,p,net,on,o={})=>{const i=W.push([c,net])-1,a=p.split(' ').map(Number);let d='';for(let k=0;k<a.length;k+=2)d+=(k?'L':'M')+a[k]+' '+(a[k+1]+Y);
+ const[m,s]=c.split('-'),dim=S.net&&S.net!=net?.22:1,t=o.w||4;
+ O.w+=`<g opacity="${dim}" fill="none" stroke-linejoin="round"><path d="${d}" stroke="var(--ink)" stroke-width="${t+3}"/><path d="${d}" stroke="${C[m][1]}" stroke-width="${t}"/>${s?`<path d="${d}" stroke="${C[s][1]}" stroke-width="1.6"/>`:''}${on?`<path d="${d}" class="flow${o.ac?' ac':''}" stroke="${m=='rs'||s=='ne'||m=='bl'||m=='ne'||m=='ve'?'#fff':'#c8141c'}" stroke-width="3.4" stroke-linecap="round"/>`:''}</g>`;
+ if(o.l)O.t+=`<text x="${o.l[0]}" y="${o.l[1]+Y}" text-anchor="middle" style="font-size:13px" opacity="${dim}">${cs(c)}</text>`;
+ O.h+=`<path class="hit" data-w="${i}" d="${d}"/>`};
+const dot=(x,y)=>O.s+=`<circle cx="${x}" cy="${y+Y}" r="4.5" fill="var(--ink)"/>`;
+const tx=(x,y,t,a='middle',st='')=>{t.split('|').forEach((q,i)=>O.t+=`<text x="${x}" y="${y+Y+i*15}" text-anchor="${a}" style="${st}">${q}</text>`)};
+const g=(x,y,v)=>O.s+=`<path d="${!v&&x<100?`M${x+6} ${y-10+Y}v20M${x+1} ${y-6+Y}v12M${x-4} ${y-3+Y}v6`:v?`M${x-10} ${y+Y}h20M${x-6} ${y+5+Y}h12M${x-3} ${y+10+Y}h6`:`M${x} ${y-10+Y}v20M${x+5} ${y-6+Y}v12M${x+10} ${y-3+Y}v6`}" stroke="var(--ink)" stroke-width="2.5"/>`;
+const cmp=(k,s,id)=>O.s+=`<g class="cmp${F[S.f][2]==(id||k)?' bad':''}" data-k="${k}" tabindex="0" role="button" aria-label="${P[k]?P[k][0]:''}">${s}</g>`;
+const box=(k,x,y,a,b,t='',id)=>cmp(k,`<rect x="${x}" y="${y+Y}" width="${a}" height="${b}" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>${t.split('|').map((q,i,r)=>`<text x="${x+a/2}" y="${y+Y+b/2+5+(i-(r.length-1)/2)*15}" text-anchor="middle" style="font-weight:700">${q}</text>`).join('')}`,id);
+const lamp=(k,x,y,on,blk,r=13,id)=>cmp(k,`${on?`<circle class="${blk?'blk':''}" cx="${x}" cy="${y+Y}" r="${r+8}" fill="#ffe45c" opacity=".75"/>`:''}<circle cx="${x}" cy="${y+Y}" r="${r}" fill="${on?'#fff3a6':'var(--bg)'}" stroke="var(--ink)" stroke-width="2.5"/><path d="M${x-r*.7} ${y+Y-r*.7}L${x+r*.7} ${y+Y+r*.7}M${x+r*.7} ${y+Y-r*.7}L${x-r*.7} ${y+Y+r*.7}" stroke="${on?'#13222a':'var(--ink)'}" stroke-width="2"/>`,id);
+const swi=(k,x,y,on,id)=>cmp(k,`<rect x="${x-17}" y="${y+Y-19}" width="34" height="34" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${x-11}" cy="${y+Y}" r="3" fill="var(--ink)"/><circle cx="${x+11}" cy="${y+Y}" r="3" fill="var(--ink)"/><path d="M${x-11} ${y+Y}L${x+10} ${y+Y-(on?1:13)}" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/>`,id);
+const pin=(x,y,n)=>O.s+=`<g pointer-events="none"><circle cx="${x}" cy="${y+Y}" r="10" fill="var(--ink)"/><text x="${x}" y="${y+Y+5}" text-anchor="middle" style="fill:var(--bg);font-weight:700">${n}</text></g>`;
+
+const B={
+ign:[280,()=>{box('st',62,40,66,136,'','st1');tx(95,64,'Speise-|spule');tx(95,112,'Masse');tx(95,154,'Pickup');box('cdi',236,44,68,128,'CDI');
+ w('ve','128 64 236 64','ign',L.ign,{ac:1,l:[158,56]});w('bi','128 108 236 108','ig2',L.ign,{l:[158,100]});w('rs','128 150 236 150','ig3',L.pu,{l:[158,142]});
+ dot(196,64);w('ve','196 64 196 218 151 218','ign',L.kill,{l:[212,212]});swi('key',134,218,(!S.key&&S.f!='nokill')||S.f=='kill','key1');w('ne','117 218 76 218','m',L.kill);g(70,218);
+ w('ne','270 172 270 204','hv',L.hv,{w:7});cmp('sp',`<rect x="260" y="${204+Y}" width="20" height="26" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>${L.sp?`<path class="blk" d="M270 ${230+Y}l-6 9h8l-5 10" fill="none" stroke="var(--red)" stroke-width="3.5"/>`:''}`);g(270,250,1);
+ tx(134,252,'Zündschloss|(Stopp-Kontakt)');tx(290,222,'Kerze','start')}],
+pwr:[232,()=>{tx(82,38,'Batterie');tx(164,38,'Sicherung');tx(282,38,'Zündschloss');box('bat',58,46,48,32,'+  –');w('ne','70 78 70 92','m',L.bi||L.ch);g(70,94,1);if(S.f=='gnd')O.s+=`<path d="M61 ${76+Y}l18 18m0-18l-18 18" stroke="var(--red)" stroke-width="5"/>`;
+ w('rs','106 62 144 62','rs',(L.rs&&L.bi)||L.ch);dot(124,62);w('rs','124 62 124 94','rs',L.sm);tx(124,110,'zum Relais');box('fu',144,48,42,28,'7,5 A');
+ w('rs-bl','186 62 266 62','rsbl',L.bi,{l:[242,54]});dot(212,62);swi('key',283,62,S.key&&S.f!='keyb','key2');w('bi','300 62 328 62 328 216 12 216','bi',L.bi,{l:[312,54]});
+ w('bl','212 62 212 142','ch',L.ch,{l:[224,112]});box('st',172,142,80,34,'Ladespule','st2');w('gi','172 159 132 159','ch',L.ch,{l:[152,151]});box('reg',54,138,70,42,'Regler');pin(124,159,8);tx(258,164,'im Stator','start')}],
+oil:[142,()=>{dot(12,62);w('bi','12 62 118 62','bi',L.bi,{l:[84,54]});box('ol',118,44,66,68,'');w('gi','118 94 26 94','gi',L.gi,{l:[84,86]});O.s+=`<path d="M122 ${62+Y}L142 ${78+Y}L122 ${94+Y}" fill="none" stroke="${S.f=='oil'?'none':'var(--red)'}" stroke-width="3" pointer-events="none"/><path d="M180 ${62+Y}L164 ${78+Y}L180 ${94+Y}" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none"/>`;tx(151,38,'Ölstandgeber');
+ w('ar','184 62 234 62','ar',L.ar,{l:[208,54]});lamp('ta',248,62,L.ar);w('ne','262 62 312 62','m',L.ar);g(314,62);tx(262,38,'Öllampe');w('ar','184 94 246 94','ar',0,{l:[212,113]});box('reg',246,84,74,34,'Regler');pin(246,94,4)}],
+start:[322,()=>{dot(26,70);w('gi','26 70 94 70','gi',L.bine,{l:[60,62]});dot(76,70);w('gi','76 70 76 122 94 122','gi',L.bine&&S.brake==2);swi('br',111,70,S.brake==1&&S.f!='brk','br1');swi('br',111,122,S.brake==2,'br2');tx(111,46,'Bremse vorn');tx(111,154,'Bremse hinten');
+ w('bi-ne','128 70 256 70','bine',L.bine,{l:[208,62]});w('bi-ne','128 122 172 122 172 70','bine',L.bine&&(S.brake==2||L.vene));dot(172,70);dot(172,122);lamp('rl',270,70,L.bine);w('ne','284 70 312 70','m',L.bine);g(314,70);tx(270,104,'Bremslicht');
+ w('bi-ne','172 122 172 190 128 190','bine',L.vene,{l:[198,162]});swi('sb',111,190,S.start&&S.f!='sbk');tx(182,196,'Startknopf','start');w('ve-ne','94 190 66 190 66 244 104 244','vene',L.vene,{l:[88,221]});
+ box('rel',104,228,70,76,'Relais');pin(104,244,86);pin(104,288,85);pin(174,244,87);pin(174,288,30);w('ne','94 288 70 288','m',L.vene);g(64,288);
+ w('rs','184 244 238 244','sm',L.sm,{l:[210,236],w:6});cmp('sm',`<circle cx="256" cy="${244+Y}" r="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="256" y="${249+Y}" text-anchor="middle" style="font-weight:800">${L.mot?"dreht":"M"}</text>`);w('ne','274 244 312 244','m',L.mot);g(314,244);tx(256,218,'Anlasser');w('rs','184 288 222 288','rs',L.sm,{w:6});tx(228,293,'von Batterie +','start')}],
+blink:[354,()=>{dot(26,64);w('gi-rs','26 64 98 64','gi',L.blne,{l:[66,56]});box('reg',98,46,72,40,'Regler');pin(98,64,5);pin(170,64,7);w('bl-ne','180 64 252 64 252 88','blne',L.blne,{l:[214,56]});
+ cmp('bs',`<rect x="218" y="${88+Y}" width="68" height="36" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M252 ${92+Y}L${S.bl==1?236:S.bl==2?268:252} ${118+Y}" stroke="var(--red)" stroke-width="3.5"/>`);tx(294,60,'Blinker-|schalter');
+ w('ro','236 124 236 146 76 146','ro',L.ro,{l:[111,139]});w('bi-bl','268 124 268 258 76 258','bibl',L.bibl,{l:[111,251]});
+ [[76,'links|vorn','bv'],[146,'links|hinten','bh'],[216,'Kontrolle|links','ta']].forEach(([x,t,k])=>{const o=L.ro&&!(S.f=='bulb'&&t=='links|vorn');w('ro',`${x} 146 ${x} 158`,'ro',o);lamp(k,x,171,o,1,13,t=='links|vorn'?'bl1':'');g(x,186,1);tx(x,212,t)});
+ [[76,'rechts|vorn','bv'],[146,'rechts|hinten','bh'],[216,'Kontrolle|rechts','ta']].forEach(([x,t,k])=>{w('bi-bl',`${x} 258 ${x} 270`,'bibl',L.bibl);lamp(k,x,283,L.bibl,1);g(x,298,1);tx(x,324,t)})}],
+horn:[258,()=>{dot(12,62);w('bi','12 62 94 62','bi',L.hup,{l:[70,54]});swi('hb',111,62,S.horn);w('gr-ne','128 62 226 62','grne',L.hup,{l:[176,54]});cmp('ho',`<path d="M226 ${50+Y}h12l16-12v48l-16-12h-12z" fill="${L.hup?'#ffe45c':'var(--bg)'}" stroke="var(--ink)" stroke-width="2.5"/>`);w('ne','256 62 312 62','m',L.hup);g(314,62);tx(111,96,'Hupenknopf');tx(240,104,'Hupe');
+ dot(12,134);w('bi','12 134 97 134','bi',0,{l:[70,126]});lamp('ta',111,134,0);w('gi-ve','125 134 222 134','give',0,{l:[172,126]});tx(111,164,'Reservelampe');
+ dot(12,190);w('bi','12 190 97 190','bi',L.bi,{l:[70,182]});cmp('ta',`<circle cx="111" cy="${190+Y}" r="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M111 ${194+Y}l${L.tank?'8 -12':'-9 -6'}" stroke="var(--red)" stroke-width="3"/>`);w('bi-ve','125 190 222 190','bive',L.tank,{l:[172,182]});g(111,208,1);tx(111,238,'Tankuhr');
+ box('tg',222,120,68,88,'Tank-|geber');w('ne','290 164 312 164','m',L.tank);g(314,164)}],
+light:[402,()=>{box('st',58,46,78,34,'Lichtspule','st3');w('gr-bl','136 63 198 63','grbl',L.grbl,{ac:1,l:[163,55]});box('reg',198,46,74,62,'Regler');pin(198,63,2);pin(198,92,1);pin(272,77,6);w('ne','282 77 312 77','m',L.grbl);g(314,77);w('gi-ne','188 92 40 92','gine',L.gine,{ac:1,l:[110,106]});
+ dot(40,132);w('gi-ne','40 132 298 132','gine',L.gine,{ac:1});[[78,'Rücklicht','rl'],[150,'Standlicht','hd'],[224,'Tacho 3×','ta'],[298,'Kontrolle','ta']].forEach(([x,t,k])=>{w('gi-ne',`${x} 132 ${x} 144`,'gine',L.gine,{ac:1});lamp(k,x,157,L.gine);g(x,172,1);tx(x,200,t)});
+ dot(40,262);w('gi-ne','40 262 88 262','gine',L.gine,{ac:1,l:[66,254]});box('ls',88,228,74,92,'Licht-|schalter');w('ma','162 246 236 246','lo',L.lo&&S.f!='hdb',{ac:1,l:[200,238]});lamp('hd',250,246,L.lo&&S.f!='hdb',0,13,'hd1');w('ne','264 246 312 246','m',L.lo&&S.f!='hdb');g(314,246);tx(250,278,'Abblendlicht');
+ w('vi','162 306 236 306','hi',L.hi,{ac:1,l:[182,298]});dot(204,306);lamp('hd',250,306,L.hi);w('ne','264 306 312 306','m',L.hi);g(314,306);tx(250,338,'Fernlicht');w('vi','204 306 204 364 239 364','hi',L.hi,{ac:1});lamp('ta',250,364,L.hi,0,10);w('ne','261 364 312 364','m',L.hi);g(314,364);tx(196,391,'Fernlichtkontrolle')}],
+choke:[232,()=>{dot(40,62);w('gi-ne','40 62 108 62','gine',L.gine&&S.f!='ec',{ac:1,l:[76,54]});box('ec',108,46,76,32,'E-Choke');w('ne','184 62 312 62','m',L.gine&&S.f!='ec');g(314,62);tx(143,112,'Steuergerät');box('hz',100,120,86,78,'Heizung');
+ dot(26,136);w('gi','26 136 90 136','gi',L.gi,{l:[66,128]});dot(40,160);w('gi-ne','40 160 90 160','gine',L.gine,{ac:1});w('ne','90 184 74 184','m',L.h);g(66,184);pin(100,136,1);pin(100,160,6);pin(100,184,2);pin(186,136,3);pin(186,184,4);
+ w('az','196 136 270 136 270 146','h1',L.h,{l:[232,128]});box('hz',252,146,36,28,'≋');w('ar-ne','270 174 270 184 196 184','h2',L.h,{l:[232,202]});tx(258,222,'Vergaserheizung')}]};
+
+function plan(){L=live();O={w:'',s:'',t:'',h:''};W=[];const sh=SHOW[S.sys];let y=0,at={},bg='';
+ sh.forEach((k,i)=>{at[k]=y;y+=B[k][0]});
+ const rail=(x,c,n,from,to,on,ac)=>{const e=to.filter(q=>q[0] in at).map(q=>at[q[0]]+q[1]);if(from[0] in at&&e.length){Y=0;w(c,`${x} ${at[from[0]]+from[1]} ${x} ${Math.max(...e)}`,n,on,{ac})}};
+ rail(12,'bi','bi',['pwr',216],[['oil',62],['horn',190]],L.bi);rail(26,'gi','gi',['oil',94],[['start',70],['blink',64],['choke',136]],L.gi);rail(40,'gi-ne','gine',['light',92],[['light',262],['choke',160]],L.gine,1);
+ sh.forEach((k,i)=>{Y=at[k];if(i)bg+=`<path d="M56 ${Y-2}H340" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 5"/>`;O.t+=`<text x="56" y="${Y+18}" style="font-size:16px;font-weight:800">${SYS[k]}</text>`;B[k][1]()});
+ /* Treffer der Kabel liegen unter den Bauteilen */
+ $('sch').setAttribute('viewBox',`0 0 340 ${y}`);$('sch').innerHTML=bg+O.w+O.h+O.s+`<g pointer-events="none">${O.t}</g>`}
+
+function bike(){const n=S.sys,on=Object.entries(P).filter(([k,p])=>n=='all'?!['ls','sb','hb','bs','br','hz','ta','bv','bh','ho','ec'].includes(k):p[1].split(' ').includes(n));
+ const seen=[];const f=S.run?'flow':'';
+ const H={ign:[['ve','222 170 206 190 186 172 196 140'],['rs','222 176 206 194 182 176 192 140'],['ve','196 140 164 164 122 164 116 84'],['ne','196 140 176 158']],pwr:[['rs','186 113 172 128'],['rs-bl','172 128 158 160 124 160 116 84'],['bl','222 170 172 128'],['gi','222 174 160 168 118 168 99 92']],start:[['gi','280 124 210 150 158 164 122 164 88 52'],['ve-ne','104 40 126 158 160 158 206 124'],['rs','186 113 206 124 238 154']],light:[['gr-bl','222 170 160 168 118 168 99 92'],['gi-ne','99 92 104 40 80 46'],['gi-ne','99 92 122 163 210 160 303 118']],blink:[['gi-rs','280 124 210 152 122 164 99 92'],['bl-ne','99 92 104 40'],['ro','104 40 70 96'],['bi-bl','104 40 126 160 210 158 298 136']],horn:[['bi','116 84 104 40'],['gr-ne','104 40 88 104'],['bi-ve','262 112 210 150 126 160 92 29']],oil:[['bi','116 84 126 160 210 152 280 124'],['ar','280 124 210 158 122 166 92 29']],choke:[['gi-ne','99 92 122 164 180 160 218 138']]};
+ const hs=n=='all'?['light','start','ign']:[n];
+ const ph=(c,p)=>{const a=p.split(' ');let d='M'+a[0]+' '+a[1];for(let i=2;i<a.length;i+=2)d+='L'+a[i]+' '+a[i+1];const[m,s]=c.split('-');return `<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="var(--ink)" stroke-width="5.4"/><path d="${d}" stroke="${C[m][1]}" stroke-width="3"/>${s?`<path d="${d}" stroke="${C[s][1]}" stroke-width="1.1"/>`:''}</g>`};
+ const wheel=(x,y)=>`<circle cx="${x}" cy="${y}" r="29" fill="var(--ink)"/><circle cx="${x}" cy="${y}" r="16" fill="var(--sky)" stroke="var(--bg)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/>`;
+ $('bike').innerHTML=`<path d="M16 222H330" stroke="var(--ink)" stroke-width="3"/>${wheel(62,190)}${wheel(262,190)}
+ <path d="M96 60L74 186" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M28 178C30 150 58 142 80 152C94 160 98 174 98 184C80 168 50 166 28 178Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+ <path d="M84 60C80 96 92 140 106 172L196 178C204 196 226 200 236 186C244 170 262 158 296 164C312 150 314 124 304 106L292 98H178C168 118 176 146 160 158H130C120 128 118 90 108 58Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M168 98C168 82 188 82 206 86C234 92 262 84 286 88C300 90 300 100 292 101H176C170 101 168 100 168 98Z" fill="var(--ink)"/>
+ <path d="M66 44C68 28 88 22 106 28C116 32 116 50 108 58H82C72 58 66 52 66 44Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M108 36L130 30" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M70 34C62 38 62 52 70 56" fill="${L.gine?'#ffe45c':'var(--sky)'}" stroke="var(--ink)" stroke-width="3"/>
+ <path d="M178 152h34v-14h34v14l14 10v28l-20 12h-44l-8-22h-10z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M242 104h44v28h-44z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M302 110h8v18h-6z" fill="var(--btn)" stroke="var(--ink)" stroke-width="2"/>
+ ${hs.flatMap(h=>H[h]).map(a=>ph(...a)).join('')}
+ ${on.map(([k,p],i)=>{let[x,y]=p[2];while(seen.some(q=>Math.hypot(q[0]-x,q[1]-y)<17)){x+=5;y+=y<80?-9:7}seen.push([x,y]);return `<g class="cmp" data-k="${k}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="10.5" fill="${S.part==k?'var(--btn)':'var(--ink)'}" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y+4.8}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:${S.part==k?'#fff':'var(--bg)'}">${i+1}</text></g>`}).join('')}`;
+ $('parts').innerHTML=on.map(([k,p],i)=>`<li><button data-k="${k}"><i>${i+1}</i><span><b>${p[0]}</b><small>${p[3]}</small>${S.part==k?`<small class="more">${p[4]}</small>`:''}</span></button></li>`).join('')}
+
+
+const erk=k=>`<p><b>${k=='all'?'Überblick':SYS[k]}:</b> ${ERK[k][0]}</p><div>${(k=='all'?[]:ERK[k][1]).map(i=>`<a class="btn" href="#f-${i}">${FEHLER.find(x=>x.id==i).t}</a>`).join('')}</div>`;
+function info(){const e=$('info');let h;if(S.net){const c=[...new Set(W.filter(q=>q[1]==S.net).map(q=>q[0]))];h=`<b class="h">${c.map(q=>sw(q)+cn(q)).join(' ')}</b>${NET[S.net]}<span class="v">Messgerät zeigt jetzt: ${volt(S.net)}</span>`}else if(S.part){const p=P[S.part];h=`<b class="h">${p[0]}</b>${p[3]}. ${p[4]}`}else h='Tipp auf ein Kabel oder ein Teil.';
+ e.innerHTML=h+(S.net||S.part?'<button id="clr" aria-label="Auswahl aufheben">×</button>':'')}
+function ctl(){for(const c of['chips1','chips2']){const x=$(c).scrollLeft;$(c).innerHTML=Object.entries(SYS).map(([k,v])=>`<button data-s="${k}" aria-pressed="${S.sys==k}">${v}</button>`).join('');$(c).scrollLeft=x}
+ $('erk1').innerHTML=erk(S.sys)+`<div style="margin-top:8px"><a class="btn" href="#plan"><b>Im Schaltplan ansehen</b></a></div>`;$('erk2').innerHTML=erk(S.sys);
+ $('tg').innerHTML=[['key','Zündung'],['run','Motor läuft'],['start','Startknopf'],['horn','Hupe'],['hi','Fernlicht']].map(([k,v])=>`<button data-t="${k}" aria-pressed="${!!S[k]}">${v}</button>`).join('')+`<button data-t="brake" aria-pressed="${!!S.brake}">Bremse: ${['los','vorn','hinten'][S.brake]}</button><button data-t="bl" aria-pressed="${!!S.bl}">Blinker: ${['aus','links','rechts'][S.bl]}</button>`;
+ $('fault').value=S.f;$('eff').textContent=F[S.f][1];{const b=S.back||F[S.f][3];$('fix').innerHTML=b?`<a class="btn" href="#f-${b}">${S.back?'Zurück zur Anleitung':'Anleitung zur Reparatur'}</a>`:''}}
+function all(){plan();bike();ctl();info()}
+
+/* Fragen */
+function wiz(){const n=S.wz.at(-1),b=S.wz.length>1?'<button data-wb>Zurück</button><button data-wr>Von vorn</button>':'';let h='';
+ if(n[0]=='!'){const[i,t]=n.slice(1).split('|'),f=FEHLER.find(x=>x.id==i);h=`<h3>Wahrscheinlich: ${t}</h3><p>Schritt für Schritt geht es weiter in der Anleitung „${f.t}“.</p>${f.stop?'<p class="m">Bis das repariert ist, nicht fahren.</p>':''}<div class="b"><a class="btn go" href="#f-${i}">Anleitung öffnen</a>${b}</div>`}
+ else{const[q,p,a]=BAUM[n];h=`<h3>${q}</h3>${p?`<p style="margin:0">${p}</p>`:''}<div class="a">${a.map(([t,z])=>`<button data-w1="${z}">${t}</button>`).join('')}</div>${b?`<div class="b">${b}</div>`:''}`}
+ $('wz').innerHTML=h}
+
+/* Fehlerbilder */
+const LV=['','Selbst','Geübt','Werkstatt'];
+$('fl').innerHTML=Object.entries(KAT).map(([k,n])=>`<div data-c="${k}"><h3>${n}</h3>${FEHLER.filter(f=>f.c==k).map(f=>`<details id="f-${f.id}"><summary>${f.t}${f.stop?' <span class="stop">Nicht fahren</span>':''} <span class="n"></span></summary><p>${f.w}</p><ol class="st">${f.s.map((s,i)=>{const m=Array.isArray(s);return `<li><label for="c-${f.id}-${i}"><input type="checkbox" id="c-${f.id}-${i}"><span><b>${i+1}.</b> ${m?'<span class="m">Messen:</span> '+s[1]:s}</span></label>${m?`<button class="how" data-mm="${s[0]}">Wie messe ich das?</button>`:''}</li>`}).join('')}</ol><table class="urs"><thead><tr><th>Mögliche Ursache</th><th>Abhilfe</th><th>Wer</th></tr></thead><tbody>${f.u.map(u=>`<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td class="lv lv${u[2]}">${LV[u[2]]}</td></tr>`).join('')}</tbody></table><div class="tg">${f.go?`<button data-go="${f.go}">Im Schaltplan zeigen</button>`:''}<button data-un="${f.id}">Häkchen löschen</button></div></details>`).join('')}</div>`).join('');
+const txt=Object.fromEntries(FEHLER.map(f=>[f.id,(f.t+' '+KAT[f.c]+' '+f.w+' '+f.u.map(u=>u[0]).join(' ')+' '+f.s.flat().join(' ')).toLowerCase()]));
+function filt(){const q=S.q.toLowerCase().trim();let n=0;for(const f of FEHLER){const h=f.t.toLowerCase().includes(q)||txt[f.id].includes(q),o=(!S.kat||S.kat==f.c)&&h;$('f-'+f.id).hidden=!o;n+=o}
+ for(const d of $('fl').children)d.hidden=![...d.querySelectorAll('details')].some(x=>!x.hidden);$('leer').hidden=!!n;
+ const x=$('kats').scrollLeft;$('kats').innerHTML=[['','Alle'],...Object.entries(KAT)].map(([k,v])=>`<button data-c1="${k}" aria-pressed="${S.kat==k}">${v}</button>`).join('');$('kats').scrollLeft=x}
+function haken(){for(const e of document.querySelectorAll('.st input'))e.checked=!!S.done[e.id]}
+const merk=()=>{for(const k of['done','chk','mv'])try{localStorage.setItem('vespa-lx50-'+k,JSON.stringify(S[k]))}catch(e){}stand()};
+/* Fortschritt je Anleitung und Einstieg auf der Startseite */
+const zahl=f=>f.s.filter((_,i)=>S.done[`c-${f.id}-${i}`]).length;
+function stand(){let h='';for(const f of FEHLER){const n=zahl(f);$('f-'+f.id).querySelector('.n').textContent=n?`${n} von ${f.s.length}`:'';if(n&&n<f.s.length)h+=`<a class="btn" href="#f-${f.id}">${f.t}: ${n} von ${f.s.length}</a>`}
+ const c=Object.keys(S.chk).length;if(c)h+=`<a class="btn" href="#check">Rundum-Check: ${c} von ${CN}</a>`;$('weiter').innerHTML=h?`<p style="margin:14px 0 6px"><b>Weitermachen</b></p><div class="tg">${h}</div>`:''}
+
+/* Rundum-Check */
+const CN=CHECK.reduce((a,g)=>a+g[2].length,0);
+$('ck').innerHTML=CHECK.map(([g,h,l])=>`<h3>${g}</h3><p style="margin-bottom:8px">${h}</p><ul class="ck">${l.map(([k,f,t])=>`<li><span id="k-${k}">${f}${t?`<small>${t}</small>`:''}</span><span class="jn" role="group" aria-labelledby="k-${k}"><button data-k1="${k}" data-j="1">Ja</button><button data-k1="${k}" data-j="0">Nein</button></span></li>`).join('')}</ul>`).join('');
+const titel=i=>FEHLER.find(f=>f.id==i).t;
+function check(){for(const b of $('ck').querySelectorAll('button'))b.setAttribute('aria-pressed',S.chk[b.dataset.k1]===+b.dataset.j);const n=Object.keys(S.chk).length,r=diagnose(S.chk);
+ $('ckb').style.width=n/CN*100+'%';$('ckn').textContent=`${n} von ${CN} geprüft`+(r.length?`, ${r.length==1?'1 Verdacht':r.length+' Verdachtsfälle'}`:'');
+ $('erg').innerHTML=r.length?`<p>${r.length>1?'Fang oben an. Oft verschwinden andere Fehler danach von allein.':'Hier würde ich ansetzen:'}</p><ol>${r.map(x=>`<li><b>${x[1]}</b>${x[2]}<br><a class="btn" href="#f-${x[0]}">Anleitung: ${titel(x[0])}</a></li>`).join('')}</ol>`:n?n<CN?'<p>Bisher ist alles in Ordnung. Mach die restlichen Tests noch.</p>':'<p><b>Alles in Ordnung.</b> Zeigt sich der Fehler nur beim Fahren, nutze die Fragen unter „Fehler“. Ob die Batterie geladen wird, zeigt nur eine Messung: Bordspannung unter „Werte“.</p>':'<p>Beantworte oben die ersten Tests, dann erscheint hier das Ergebnis.</p>'}
+function bericht(){const z=['Vespa LX 50 2-Takt, Bericht vom '+new Date().toLocaleDateString('de-DE')],all=CHECK.flatMap(g=>g[2]),no=all.filter(x=>S.chk[x[0]]===0),r=diagnose(S.chk);
+ z.push('',`Rundum-Check: ${Object.keys(S.chk).length} von ${CN} geprüft`);no.length?no.forEach(x=>z.push('- Nein: '+x[1])):z.push('- nichts Auffälliges');if(r.length){z.push('','Verdacht:');r.forEach(x=>z.push('- '+x[1]))}
+ const m=WERTE.map((w,i)=>[w,S.mv[i]]).filter(x=>x[1]&&bewerte(...x));if(m.length){z.push('','Messwerte:');m.forEach(([w,v])=>z.push(`- ${w[0]}: ${v}${/ol/i.test(v)?'':' '+w[5]} (Soll ${w[2]}). ${bewerte(w,v)[1]}`))}
+ const d=FEHLER.filter(zahl);if(d.length){z.push('','Schon geprüft:');d.forEach(f=>{z.push(`${f.t}:`);f.s.forEach((s,i)=>S.done[`c-${f.id}-${i}`]&&z.push('- '+[s].flat().at(-1)))})}return z.join('\n')}
+
+/* Messwerte */
+$('mw').innerHTML=WERTE.map((w,i)=>`<div><span><b>${w[0]}</b><br>${w[1]}<br>Soll: <strong>${w[2]}</strong></span>${w.length>4?`<span><span class="in"><input id="mv-${i}" inputmode="text" autocomplete="off" aria-label="${w[0]} in ${w[5]}"> ${w[5]}</span><span class="u" id="mu-${i}" aria-live="polite"></span></span>`:''}</div>`).join('');
+function werte(){WERTE.forEach((w,i)=>{if(w.length<5)return;const b=bewerte(w,S.mv[i]||''),u=$('mu-'+i);u.className='u'+(b&&!b[0]?' no':'');u.innerHTML=b?b[1]+(!b[0]&&b[1]!='Bitte eine Zahl eingeben.'&&!b[1].includes('kein Defekt')?` <a href="#f-${w[8]}">Zur Anleitung</a>`:''):''})}
+
+/* Multimeter */
+function mess(){const m=MESS[S.mm],A={dc:-60,volt:-60,ac:-110,ohm:60,cont:110}[S.mm],lab=[[-110,'V~ 200'],[-60,'V⎓ 20'],[0,'AUS'],[60,'Ω 2000'],[110,'·)))']];
+ $('mms').innerHTML=Object.entries(MESS).map(([k,v])=>`<button data-mm="${k}" aria-pressed="${S.mm==k}">${v[0]}</button>`).join('');
+ $('mm').innerHTML=`<rect x="40" y="4" width="220" height="242" rx="18" fill="#ffd21f" stroke="var(--ink)" stroke-width="3"/><rect x="60" y="18" width="180" height="52" rx="6" fill="#dfe8d8" stroke="#13222a" stroke-width="3"/><text x="230" y="56" text-anchor="end" style="font-size:36px;font-weight:700;fill:#13222a">${m[2].replace('.',',')}</text>
+ ${lab.map(([a,t])=>{const q=(a-90)*Math.PI/180;return `<text x="${150+74*Math.cos(q)}" y="${154+58*Math.sin(q)+5}" text-anchor="middle" style="fill:#13222a;font-weight:${a==A?800:500}">${t}</text>`}).join('')}
+ <circle cx="150" cy="154" r="38" fill="#13222a"/><path id="dial" d="M150 154V122" stroke="#fff" stroke-width="6" stroke-linecap="round" style="transform-origin:150px 154px;transform:rotate(${A}deg)"/>
+ <circle cx="112" cy="226" r="9" fill="#13222a"/><circle cx="188" cy="226" r="9" fill="#c8141c" stroke="#13222a" stroke-width="2"/><text x="96" y="231" text-anchor="end" style="fill:#13222a">COM</text><text x="204" y="231" style="fill:#13222a">V/Ω</text>`;
+ $('mmt').innerHTML=`<h3 style="margin-top:0">${m[0]}</h3><p>Stell den Drehschalter auf <b>${m[1].replace(' ','&nbsp;')}</b>.</p><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol><table><tbody>${m[4].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</tbody></table>${S.back?`<p style="margin-top:14px"><a class="btn" href="#f-${S.back}">Zurück zur Anleitung</a></p>`:''}`}
+$('laden').innerHTML=LADEN.map(x=>`<li>${x}</li>`).join('');$('vor').innerHTML=VOR.map(x=>`<li>${x}</li>`).join('');$('werk').innerHTML=WERK.map(x=>`<li>${x}</li>`).join('');
+$('lex').innerHTML=LEX.sort((a,b)=>a[0].localeCompare(b[0],'de')).map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');$('wart').innerHTML=WART.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+
+/* Ansichten */
+function show(top){for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=S.v;for(const a of $('nav').children)a.hash=='#'+(S.v=='check'?'fehler':S.v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(top)scrollTo(0,0)}
+function route(first){const h=location.hash.slice(1);if(h.startsWith('f-')&&$(h)){S.v='fehler';S.q=$('q').value='';S.kat='';filt();show();const d=$(h);d.open=true;requestAnimationFrame(()=>d.scrollIntoView());setTimeout(()=>{if(first)d.scrollIntoView()},250)}
+ else if(['start','fehler','check','plan','wissen','werte'].includes(h)){S.v=h;show(1)}else show(!first)}
+addEventListener('hashchange',()=>route());try{history.scrollRestoration='manual'}catch(e){}
+const go=h=>{if(location.hash=='#'+h)route();else location.hash=h};
+
+let tm;
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let t;
+ if(t=q('a[href^="#"]')){if(t.hash==location.hash){e.preventDefault();route()}}
+ else if(t=q('[data-s]')){const c=t.parentNode.id;S.sys=t.dataset.s;S.net=S.part='';all();$(c).querySelector(`[data-s=${S.sys}]`).focus({preventScroll:true})}
+ else if(t=q('[data-t]')){const k=t.dataset.t;S[k]=k=='bl'||k=='brake'?(S[k]+1)%3:+!S[k];if(k=='run'&&S.run)S.key=1;clearTimeout(tm);all();if(L.mot&&!S.run&&L.sp)tm=setTimeout(()=>{S.run=1;S.start=0;all()},1600);$('tg').querySelector(`[data-t=${k}]`).focus({preventScroll:true})}
+ else if(t=q('[data-w]')){S.net=W[t.dataset.w][1];S.part='';plan();info()}
+ else if(t=q('[data-k]')){const hero=t.closest('#bike'),h=t.closest('#bike,#parts');S.part=h&&S.part==t.dataset.k?'':t.dataset.k;S.net='';plan();bike();info();const b=$('parts').querySelector(`[data-k="${S.part}"]`);if(h&&b){if(hero)b.scrollIntoView({block:'nearest'});else b.focus({preventScroll:true})}}
+ else if(q('#clr')){S.net=S.part='';plan();bike();info()}
+ else if(t=q('[data-go]')){S.back=t.closest('details').id.slice(2);const[s,f]=t.dataset.go.split(',');Object.assign(S,{sys:s,f,net:'',part:'',key:1,run:1,bl:1,brake:s=='start'?1:0,horn:+(s=='horn'),start:+(s=='start'&&f!='brk'),hi:0});if(s=='start')S.run=0;if(s=='ign'&&!['none','nokill'].includes(f))Object.assign(S,{brake:1,start:1,run:0});if(f=='nokill')S.key=0;all();go('plan')}
+ else if(t=q('[data-mm]')){S.mm=t.dataset.mm;const d=t.closest('details');if(d)S.back=d.id.slice(2);mess();if(d)go('wissen');else $('mms').querySelector(`[data-mm=${S.mm}]`).focus({preventScroll:true})}
+ else if(t=q('[data-w1]')){S.wz.push(t.dataset.w1);wiz();$('wz').querySelector('button,a').focus({preventScroll:true})}
+ else if(q('[data-wb]')){S.wz.pop();wiz()}else if(q('[data-wr]')){S.wz=['a'];wiz()}
+ else if(t=q('[data-k1]')){const k=t.dataset.k1,j=+t.dataset.j;if(S.chk[k]===j)delete S.chk[k];else S.chk[k]=j;check();merk()}
+ else if(q('#ckr')){S.chk={};check();merk();$('rep').hidden=true;$('bkt').textContent='';scrollTo(0,0)}
+ else if(q('#bk')){const x=bericht(),zeig=()=>{$('rep').value=x;$('rep').hidden=false;$('bkt').textContent='Markier den Text und kopier ihn.'};try{navigator.clipboard.writeText(x).then(()=>$('bkt').textContent='Kopiert. Du kannst ihn jetzt einfügen.',zeig)}catch(e){zeig()}}
+ else if(t=q('[data-c1]')){S.kat=t.dataset.c1;filt()}
+ else if(t=q('[data-un]')){for(const k in S.done)if(k.startsWith('c-'+t.dataset.un+'-'))delete S.done[k];haken();merk()}});
+document.addEventListener('change',e=>{if(e.target.matches('.st input')){if(e.target.checked)S.done[e.target.id]=1;else delete S.done[e.target.id];merk()}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i.startsWith('mv-')){const v=e.target.value;if(v)S.mv[i.slice(3)]=v;else delete S.mv[i.slice(3)];werte();merk()}});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('g.cmp')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('q').oninput=e=>{S.q=e.target.value;filt()};
+$('fault').innerHTML='<option value="none">Kein Defekt</option>'+Object.entries(FG).map(([g,a])=>`<optgroup label="${g}">${a.map(k=>`<option value="${k}">${F[k][0]}</option>`).join('')}</optgroup>`).join('');
+$('fault').onchange=e=>{const o=S.f;S.f=e.target.value;S.back='';if(['cdi','kill','sup','pu','plug'].includes(o)||S.f=='none')S.run=S.key;all()};
+
+$('pins').innerHTML=[['1','gi-ne','Ausgang Wechselstrom für Fahrlicht, Tachobeleuchtung und Choke'],['2','gr-bl','Eingang von der Lichtspule'],['3','','Nicht belegt'],['4','ar','Lampentest der Öllampe, etwa 5 Sekunden'],['5','gi-rs','12 V bei Zündung an, versorgt den Blinktakt'],['6','ne','Masse'],['7','bl-ne','Blinktakt zum Blinkerschalter'],['8','gi','Ladespule, regelt den Ladestrom']].map(([n,c,t])=>`<tr><td><b>${n}</b> &nbsp;${c?sw(c)+' '+cn(c):'leer'}</td><td>${t}</td></tr>`).join('');
+$('leg').innerHTML=Object.keys(C).map(k=>`<li>${sw(k)}<span>${C[k][0]} (${C[k][3]})</span></li>`).join('');
+$('mech').innerHTML=[['Motor','49,4 cm³, 40 × 39,3 mm, Verdichtung 10,3:1, Gebläsekühlung'],['Vergaser','Dell’Orto PHVA 17,5, Hauptdüse 53, Leerlaufdüse 32, Chokedüse 50'],['Leerlauf','1800 bis 2000 U/min'],['Tank','etwa 8,5 l, davon 2 l Reserve, mindestens 95 Oktan'],['2-Takt-Öl','etwa 1,2 l im eigenen Öltank, die Pumpe mischt selbst'],['Getriebeöl','SAE 80W-90, etwa 85 ml'],['Riemen','mindestens 17,5 mm breit'],['Reifen vorn','110/70-11, 1,6 bar'],['Reifen hinten','120/70-10, 2,0 bar, zu zweit 2,2 bar'],['Bremse vorn','Scheibe 200 mm, hydraulisch, DOT 4'],['Bremse hinten','Trommel 110 mm, Seilzug'],['Sekundärluft','Filter hinter der rechten Seitenverkleidung, bläst Frischluft in den Auspuff'],['Fahrwerk','Vorn Schwinge mit 70 mm Federweg, hinten ein Federbein']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+
+/* Spritweg */
+{const b=(x,y,a,t)=>`<rect x="${x}" y="${y}" width="${a}" height="38" rx="6" fill="var(--sky)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x+a/2}" y="${y+24}" text-anchor="middle" style="font-weight:700">${t}</text>`,p=(d,c,x='')=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="8"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5"/><path d="${d}" fill="none" class="flow" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+$('fuel').innerHTML=p('M56 40V82','#e0a800')+p('M56 110V172H90','#e0a800')+p('M160 40V82','#8a5428')+p('M160 110V160','#8a5428')+p('M280 40V172H240','#4aa3d8')+p('M170 190V228','#e0a800')+p('M124 258V292','#e0a800')+p('M160 298H232','#7d8689')+
+`<path d="M80 242H22V116" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 5"/><path d="M16 122l6-9 6 9" fill="none" stroke="var(--red)" stroke-width="3"/>`+b(8,6,98,'Tank')+b(116,6,96,'Öltank')+b(226,6,106,'Luftfilter')+b(8,78,98,'Benzinhahn')+b(116,78,96,'Ölpumpe')+b(86,152,162,'Vergaser')+b(80,222,176,'Stutzen + Membran')+b(80,280,88,'Motor')+b(226,280,106,'Auspuff')+`<text x="6" y="266" style="fill:var(--red)">Unterdruck</text><text x="288" y="100">Luft</text>`}
+
+/* Motor-Animation */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let th=.9,wa=0,vis=1,last=0;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('eng'));
+function engine(t){const G=S.gas/100,cx=88,cy=226,r=26,l=78,s=-Math.sin(th),c=Math.cos(th),py=cy-(r*c+Math.sqrt(l*l-r*r*s*s)),top=py-14,d=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI),down=d<Math.PI,burn=d<1.5,ex=top>140;
+ const r1=15+15*G,r2=34-13*G,X1=206,X2=288,yy=200,al=Math.asin((r2-r1)/(X2-X1)),ca=Math.cos(al),sa=Math.sin(al),drive=G>.12;
+ const pt=(X,R,k)=>`${X-R*sa} ${yy+k*R*ca}`,sp=(X,R,a,n=5)=>Array.from({length:n},(_,i)=>{const q=a+i*2*Math.PI/n;return `M${X} ${yy}L${X+R*Math.cos(q)} ${yy+R*Math.sin(q)}`}).join('');
+ $('eng').innerHTML=`<circle cx="${cx}" cy="${cy}" r="42" fill="#cfe6ee" stroke="var(--ink)" stroke-width="3"/><rect x="58" y="98" width="60" height="100" fill="#cfe6ee"/><rect x="58" y="98" width="60" height="${Math.max(0,top-98)}" fill="${burn?'#ff9a3c':ex?'#b9c3c6':'#9fd0de'}"/>
+ <path d="M58 200V96H118V138M118 156V200" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M118 138H152M118 156H152" stroke="var(--ink)" stroke-width="4"/>${ex?`<path d="M122 147H156" class="flow" stroke="var(--red)" stroke-width="4"/>`:''}
+ <path d="M54 246L14 262M50 232L10 246" stroke="var(--ink)" stroke-width="4"/>${!down?`<path d="M14 254L50 240" class="flow" stroke="#1f62c9" stroke-width="4"/>`:''}
+ ${[104,116,128,164,176].map(y=>`<path d="M44 ${y}H56" stroke="var(--ink)" stroke-width="4"/>`).join('')}
+ <rect x="80" y="70" width="16" height="26" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>${d<.5||d>5.95?'<circle cx="88" cy="104" r="9" fill="#ffe45c"/>':''}
+ <path d="M${cx} ${py}L${cx+r*s} ${cy-r*c}" stroke="#13222a" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#13222a"/><path d="M${cx} ${cy}L${cx+r*s} ${cy-r*c}" stroke="#13222a" stroke-width="6"/><rect x="61" y="${top}" width="54" height="30" rx="3" fill="#eef2f3" stroke="#13222a" stroke-width="3"/><path d="M61 ${top+8}H115" stroke="#13222a" stroke-width="2"/>
+ <circle cx="${X2}" cy="${yy}" r="44" fill="none" stroke="var(--ink)" stroke-width="9"/><path d="${sp(X2,41,-wa,3)}" stroke="var(--ink)" stroke-width="3"/>
+ <circle cx="${X1}" cy="${yy}" r="${r1}" fill="var(--sky)"/><circle cx="${X2}" cy="${yy}" r="${r2}" fill="var(--sky)"/><path d="${sp(X1,r1,-th)}${sp(X2,r2,-wa)}" stroke="var(--ink)" stroke-width="1.6"/>
+ <path d="M${pt(X1,r1,-1)}L${pt(X2,r2,-1)}A${r2} ${r2} 0 ${r2>r1?1:0} 1 ${pt(X2,r2,1)}L${pt(X1,r1,1)}A${r1} ${r1} 0 ${r2>r1?0:1} 1 ${pt(X1,r1,-1)}Z" fill="none" stroke="var(--red)" stroke-width="5"/>
+ <text x="104" y="84">Zündkerze</text><text x="126" y="132">Auslass</text><text x="2" y="284">Gemisch</text><text x="124" y="284" text-anchor="middle">Kurbelwelle</text><text x="206" y="156" text-anchor="middle">Variator</text><text x="292" y="136" text-anchor="middle">Kupplung</text><text x="292" y="270" text-anchor="middle">Hinterrad</text>`;
+ return drive}
+function cap(){const G=S.gas/100;$('engt').textContent=G<=.12?'Leerlauf: Der Riemen dreht, aber die Fliehkraftkupplung ist offen. Das Rad steht.':G<.6?'Die Kupplung greift. Kleiner Kreis vorn, großer hinten ist wie ein kleiner Gang.':'Die Rollen drücken den Variator zusammen. Der Riemen läuft vorn außen, das ist der lange Gang.'}
+function tick(t){const dt=Math.min(40,t-last);last=t;if(vis&&dt){const G=S.gas/100,v=(.0022+.0045*G)*dt;th+=v;if(engine())wa+=v*(15+15*G)/(34-13*G)}requestAnimationFrame(tick)}
+
+$('gas').oninput=e=>{S.gas=+e.target.value;cap();if(still)engine()};
+const boot=d=>{if(d&&d.sys)Object.assign(S,d);$('gas').value=S.gas;$('q').value=S.q;all();wiz();filt();haken();stand();check();WERTE.forEach((w,i)=>{if($('mv-'+i))$('mv-'+i).value=S.mv[i]||''});werte();mess();cap();engine();route(1);if(!still)requestAnimationFrame(tick)};
+window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
