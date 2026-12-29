@@ -1,0 +1,55 @@
+/* Service Worker: speichert die ganze App, damit sie ohne Internet läuft.
+   VERSION und DATEIEN schreibt werkzeug/version.py. Nicht von Hand ändern. */
+const VERSION = 'b2cde0f0';
+const DATEIEN = [
+  "daten.js",
+  "fonts/jost-latin-400-normal.woff2",
+  "fonts/jost-latin-500-normal.woff2",
+  "fonts/jost-latin-700-normal.woff2",
+  "fonts/jost-latin-800-normal.woff2",
+  "fonts/jost.css",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "index.html",
+  "js/pwa.js",
+  "manifest.webmanifest"
+];
+
+/* Der Name beginnt mit "rollapp-", weil sich alle Seiten unter titushrtm.github.io denselben Speicher teilen. */
+const SPEICHER = 'rollapp-' + VERSION;
+
+/* Erst wenn wirklich jede Datei da ist, gilt die Version als installiert.
+   "?v=" sorgt dafür, dass kein Zwischenspeicher eine alte Datei liefert. */
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const speicher = await caches.open(SPEICHER);
+  try {
+    await Promise.all(DATEIEN.map(async datei => {
+      const antwort = await fetch(`${datei}?v=${VERSION}`, { cache: 'reload' });
+      if (!antwort.ok) throw new Error(`${datei}: ${antwort.status}`);
+      await speicher.put(datei, antwort);
+    }));
+  } catch (fehler) {
+    await caches.delete(SPEICHER);
+    throw fehler;
+  }
+})()));
+
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const name of await caches.keys()) if (name.startsWith('rollapp-') && name != SPEICHER) await caches.delete(name);
+  await self.clients.claim();
+})()));
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method != 'GET' || !url.href.startsWith(self.registration.scope)) return;
+  const pfad = url.href.slice(self.registration.scope.length).split(/[?#]/)[0] || 'index.html';
+  if (!DATEIEN.includes(pfad)) return;
+  e.respondWith(caches.open(SPEICHER).then(s => s.match(pfad)).then(treffer => treffer || fetch(e.request)));
+});
+
+/* Eine neue Version wartet, bis auf "Jetzt laden" getippt wird. */
+self.addEventListener('message', e => {
+  if (e.data == 'uebernehmen') self.skipWaiting();
+  if (e.data == 'version') e.ports[0].postMessage(VERSION);
+});

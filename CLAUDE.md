@@ -1,11 +1,14 @@
-# Vespa LX 50 Reparaturbuch
+# Rollapp (Reparaturbuch Vespa LX 50)
 
 Interaktives Reparaturbuch für die Vespa LX 50, 2-Takt, Vergaser, Baujahr 2005 bis 2009, original.
-Ziel: Daraus eine richtige Webapp bauen. Zielgruppe sind Anfänger ohne Vorwissen, die mit dem Handy am Roller stehen.
+Installierbare Webapp (PWA), läuft offline. Nur für den privaten Gebrauch des Nutzers, später sollen weitere Modelle dazukommen. Zielgruppe sind Anfänger ohne Vorwissen, die mit dem Handy am Roller stehen.
 Antworten an den Nutzer: Deutsch und sehr kurz.
 
 ## Stand
-Reine statische Seite ohne Build und ohne Abhängigkeiten. `index.html` im Browser öffnen genügt.
+Reine statische Seite ohne Build und ohne Abhängigkeiten. `index.html` im Browser öffnen genügt, nur Offline und Installieren brauchen http(s).
+Adresse: https://titushrtm.github.io/rollapp/ (GitHub Pages, Branch `main`, Ordner `/`). Darum nur relative Pfade.
+
+**Nach jeder Änderung an der App: `python3 werkzeug/version.py` ausführen.** Es schreibt Dateiliste und Version in `sw.js`. Sonst bekommen installierte Apps die Änderung nie.
 
 - `index.html`: Aufbau, CSS und Logik (ein Skript in einem Block, alles eigene Funktionen)
 - `daten.js`: alle Inhalte als globale Konstanten
@@ -13,6 +16,10 @@ Reine statische Seite ohne Build und ohne Abhängigkeiten. `index.html` im Brows
   - `WERTE` + `bewerte()` Messwerte, `MESS` Multimeter, `ERK` Systemerklärungen
   - `LEX`, `VOR`, `WERK`, `WART`, `LADEN` Begriffe, Vorbereitung, Werkzeug, Wartung, Laden
 - `fonts/`: Jost lokal eingebunden (SIL Open Font License)
+- `manifest.webmanifest`, `icons/`: Name und eigenes Icon. PNGs sind aus `icons/icon.svg` erzeugt. Kein Vespa-Logo verwenden.
+- `sw.js`: speichert alle Dateien. Eine neue Version wartet, bis der Nutzer „Jetzt laden“ tippt. Nie automatisch neu laden.
+- `js/pwa.js`: Anleitung zum Installieren, Offline-Status, Hinweis auf neue Version
+- `werkzeug/version.py`: siehe oben
 - `tests/`: Prüfungen mit Playwright
 
 Wichtige Stellen in `index.html`:
@@ -20,7 +27,6 @@ Wichtige Stellen in `index.html`:
 - `live()` berechnet aus Schaltern und Defekt, welches Kabel Strom führt. `volt()` liefert die Messgerät-Anzeige.
 - `S` ist der gesamte Zustand. `route()` steuert die Ansichten über den Hash (`#start`, `#fehler`, `#check`, `#plan`, `#wissen`, `#werte`, `#f-<id>`).
 - Speicherung in localStorage: `vespa-lx50-done`, `vespa-lx50-chk`, `vespa-lx50-mv`. Schlüssel und IDs beibehalten oder umwandeln.
-- `window.claude?.hot` stammt aus der Artefakt-Umgebung und kann entfernt werden, `boot()` muss dann direkt aufgerufen werden.
 
 ## Fachliche Regeln, nicht versehentlich ändern
 - Kabelwege und Farben stammen aus dem Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte größtenteils aus dem Werkstatthandbuch.
@@ -46,12 +52,15 @@ Hellblau, Dunkelblau, ein Rot als Akzent. Hell- und Dunkelmodus. Muss ab 320 px 
 pip install playwright && playwright install chromium
 python3 tests/test_seite.py      # Listen leer, "Haken True", keine Fehlermeldungen
 python3 tests/test_diagnose.py   # "Abweichungen 0"
+python3 tests/test_pwa.py        # "Fehlgeschlagen 0": Installierbar, offline, Update
 ```
 `BREITE ... plan` ist harmlos, das ist die seitlich scrollbare Schalterleiste.
 Ein anderer Browser geht mit der Umgebungsvariable `CHROME=/pfad/zu/chrome`.
 
-## Ideen für die Webapp
-1. Installierbar und offline nutzbar (Manifest, Service Worker, Icon). In der Garage gibt es oft kein Netz.
-2. Code aufteilen (Schaltplan, Diagnose, Inhalte), Inhalte als JSON oder TypeScript mit Prüfung.
-3. Mehrere Roller, Notizen und Fotos, Reparaturverlauf, Wartung nach Kilometerstand.
-4. Vor einer Veröffentlichung klären: Impressum und Datenschutz, eigener Name und eigenes Logo (Vespa ist eine Marke), Haftungshinweis.
+## Nicht getestet
+Echtes Safari, iPhone, iPad und Android-Geräte. Geprüft wurde nur in Chromium.
+
+## Ideen
+1. Weitere Modelle mit eigenem Schaltplan und eigenen Quellen.
+2. Fotos zu Reparaturen.
+3. Vor einer Weitergabe an andere klären: Impressum, Datenschutz, Haftungshinweis.
