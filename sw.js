@@ -1,6 +1,6 @@
 /* Service Worker: speichert die ganze App, damit sie ohne Internet läuft.
    VERSION und DATEIEN schreibt werkzeug/version.py. Nicht von Hand ändern. */
-const VERSION = 'ea554b36';
+const VERSION = 'eaebfa7e';
 const DATEIEN = [
   "css/app.css",
   "fonts/jost-latin-400-normal.woff2",
@@ -13,17 +13,23 @@ const DATEIEN = [
   "icons/icon-512.png",
   "index.html",
   "js/ansichten.js",
+  "js/buch.js",
   "js/fehlersuche.js",
+  "js/garage.js",
   "js/kern.js",
   "js/pruefen.js",
   "js/pwa.js",
   "js/schaltplan.js",
   "js/sicherung.js",
+  "js/start.js",
   "js/verlauf.js",
   "js/version.js",
   "js/wartung.js",
   "js/wissen.js",
   "manifest.webmanifest",
+  "modelle/gemeinsam/motor-2takt-vario.js",
+  "modelle/liste.js",
+  "modelle/vespa-lx50/bild.js",
   "modelle/vespa-lx50/diagnose.js",
   "modelle/vespa-lx50/inhalte.js",
   "modelle/vespa-lx50/mehr.js",
@@ -41,6 +47,8 @@ self.addEventListener('install', e => e.waitUntil((async () => {
     await Promise.all(DATEIEN.map(async datei => {
       const antwort = await fetch(`${datei}?v=${VERSION}`, { cache: 'reload' });
       if (!antwort.ok) throw new Error(`${datei}: ${antwort.status}`);
+      /* Direkt nach dem Veröffentlichen kann der Server noch die alte Seite liefern. Dann beim nächsten Mal. */
+      if (datei == 'index.html' && !(await antwort.clone().text()).includes(`data-version="${VERSION}"`)) throw new Error('alte Seite');
       await speicher.put(datei, antwort);
     }));
   } catch (fehler) {

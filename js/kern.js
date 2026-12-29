@@ -1,15 +1,8 @@
 /* Gemeinsamer Zustand und Speicher. S ist der gesamte Zustand der App. */
 const $ = i => document.getElementById(i);
 let S = {
-  v: 'start',
+  v: 'garage',
   sys: 'all',
-  key: 1,
-  run: 1,
-  brake: 0,
-  start: 0,
-  bl: 1,
-  hi: 0,
-  horn: 0,
   f: 'none',
   net: '',
   part: '', // angetipptes Bauteil aus P
@@ -19,7 +12,7 @@ let S = {
   wz: ['a'],
   q: '',
   kat: '',
-  mm: 'dc',
+  mm: Object.keys(MESS)[0],
   back: '',
   von: '', // Ansicht, aus der „Wie messe ich das?“ kam
   done: {},
@@ -27,26 +20,33 @@ let S = {
   mv: {},
   heft: [],
   km: null,
+  ...SCHALTER.anfang, // Stellung der Schalter über dem Plan
 };
 const SPEICHERN = ['done', 'chk', 'mv'],
-  schluessel = k => MODELL.id + '-' + k;
-for (const k of SPEICHERN)
-  try {
-    S[k] = JSON.parse(localStorage.getItem(schluessel(k))) || {};
-  } catch (e) {}
-/* Heft: S.heft sind die Einträge im Verlauf, S.km ist {km, datum}. Vor jeder Änderung neu laden,
-   damit ein zweiter Tab nichts überschreibt. */
-const ladeHeft = () => {
-  try {
-    const h = JSON.parse(localStorage.getItem(schluessel('heft')));
-    S.heft = Array.isArray(h) ? h.filter(e => e && typeof e == 'object' && e.id && e.datum) : [];
-  } catch (e) {}
-  try {
-    const k = JSON.parse(localStorage.getItem(schluessel('km')));
-    S.km = k && Number.isInteger(k.km) ? k : null;
-  } catch (e) {}
+  schluessel = (k, id = FZ && FZ.id) => id + '-' + k;
+/* Alles, was zu einem Fahrzeug gespeichert ist. Unlesbares gilt als leer.
+   heft sind die Einträge im Verlauf, km ist {km, datum}. */
+const leseSpeicher = id => {
+  const lies = k => {
+      try {
+        return JSON.parse(localStorage.getItem(schluessel(k, id)));
+      } catch (e) {}
+    },
+    d = {};
+  for (const k of SPEICHERN) d[k] = lies(k) || {};
+  const h = lies('heft'),
+    k = lies('km');
+  d.heft = Array.isArray(h) ? h.filter(e => e && typeof e == 'object' && e.id && e.datum) : [];
+  d.km = k && Number.isInteger(k.km) ? k : null;
+  return d;
 };
-ladeHeft();
+if (FZ) Object.assign(S, leseSpeicher(FZ.id));
+/* Vor jeder Änderung am Heft neu laden, damit ein zweiter Tab nichts überschreibt */
+const ladeHeft = () => {
+  if (!FZ) return;
+  const { heft, km } = leseSpeicher(FZ.id);
+  Object.assign(S, { heft, km });
+};
 /* Speichert Verlauf und Kilometerstand. Meldet false, wenn es nicht geklappt hat. */
 const merkHeft = () => {
   try {

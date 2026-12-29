@@ -16,7 +16,9 @@ function check() {
     : n
       ? n < CN
         ? '<p>Bisher ist alles in Ordnung. Mach die restlichen Tests noch.</p>'
-        : '<p><b>Alles in Ordnung.</b> Zeigt sich der Fehler nur beim Fahren, nutze die Fragen unter „Fehler“. Ob die Batterie geladen wird, zeigt nur eine Messung: Bordspannung unter „Werte“.</p>'
+        : '<p><b>Alles in Ordnung.</b> Zeigt sich der Fehler nur beim Fahren, nutze die Fragen unter „Fehler“. ' +
+          (TEXTE.checkGut || '') +
+          '</p>'
       : '<p>Beantworte oben die ersten Tests, dann erscheint hier das Ergebnis.</p>';
 }
 function bericht() {
@@ -47,6 +49,23 @@ function bericht() {
 }
 
 /* Messwerte */
+/* Bewertet eine Eingabe wie 12,4 oder OL */
+function bewerte(w, t) {
+  t = t.trim();
+  if (!t || w.length < 5) return null;
+  const ol = /^(ol|1\.?|∞)$/i.test(t) && w[5] == 'Ω',
+    v = ol ? Infinity : parseFloat(t.replace(',', '.'));
+  if (isNaN(v)) return [0, 'Bitte eine Zahl eingeben.'];
+  if (v >= w[3] && v <= w[4]) return [1, 'Passt.'];
+  const lo = v < w[3],
+    g = lo ? w[3] : w[4],
+    nah = Math.abs(v - g) <= g * 0.08 && w[5] == 'Ω';
+  return [
+    0,
+    (nah ? 'Knapp daneben. Stecker reinigen und noch mal messen. ' : lo ? 'Zu niedrig. ' : ol ? 'Kein Durchgang. ' : 'Zu hoch. ') +
+      (nah ? '' : lo ? w[6] : w[7]),
+  ];
+}
 $('mw').innerHTML = WERTE.map(
   (w, i) =>
     `<div><span><b>${w[0]}</b><br>${w[1]}<br>Soll: <strong>${w[2]}</strong></span>${w.length > 4 ? `<span><span class="in"><input id="mv-${i}" inputmode="text" autocomplete="off" aria-label="${w[0]} in ${w[5]}"> ${w[5]}</span><span class="u" id="mu-${i}" aria-live="polite"></span></span>` : ''}</div>`,

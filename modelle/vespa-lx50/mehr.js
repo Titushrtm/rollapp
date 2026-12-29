@@ -1,3 +1,4 @@
+(()=>{
 /* „Mehr dazu“ im Schaltplan und bei „Wo sitzt was?“. Für Leute ohne Vorwissen.
    Zahlen nur übernehmen, wenn sie schon in inhalte.js, diagnose.js oder schaltplan.js stehen. Das prüft tests/test_mehr.py. */
 
@@ -102,3 +103,6 @@ bh:{w:'Zwei Lampen hinten, links und rechts. Sie hängen am selben Kabel wie die
 'n-h1':{w:'Bringt den Strom vom Steuergerät zur Heizung am Vergaser.',k:'Der Vergaser wird bei Kälte nicht gewärmt. Sonst merkst du nichts.',p:'Beide Stecker auf festen Sitz und Rost ansehen.'},
 'n-h2':{w:'Der zweite Anschluss der Heizung. Strom braucht immer einen Hin- und einen Rückweg.',k:'Der Vergaser wird bei Kälte nicht gewärmt. Sonst merkst du nichts.',p:'Beide Stecker auf festen Sitz und Rost ansehen.'},
 'n-m':{w:'Strom fließt immer im Kreis: von Plus zur Lampe und wieder zurück. Für den Rückweg nimmt man den Metallrahmen, das spart Kabel. Das nennt man Masse.',k:'Ist eine Masse locker oder rostig, findet der Strom Umwege. Dann leuchten falsche Lampen, etwas ist schwach oder flackert.',p:'Schraube und Kontakt blank machen und festziehen. Zum Prüfen Zündung aus und Batterie ab: Schwarz gegen den Rahmen muss piepen.',m:'cont',x:['Masse'],f:['alles','flackert']}};
+
+Object.assign(BUCH,{TEIL,MEHR});
+})();

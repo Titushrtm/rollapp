@@ -1,9 +1,10 @@
+(()=>{
 /* Schaltplan der Vespa LX 50 2T: Kabel, Teile, Defekte und welches Kabel wann Strom führt.
    Quelle: Piaggio-Schaltplan. Kabelwege, Farben und live() nur mit Beleg ändern.
    Gezeichnet wird in js/schaltplan.js, dort stehen auch die Zeichenhilfen w, box, lamp, swi, pin, dot, tx, g. */
 
-/* Kabelfarben: Name, Farbwert, Kürzel, Kürzel im Piaggio-Plan */
-const C={rs:['rot','#d8232a','rt','Rs'],ne:['schwarz','#141414','sw','Ne'],bi:['weiß','#ffffff','ws','Bi'],gi:['gelb','#ffd21f','ge','Gi'],bl:['blau','#1f62c9','bl','Bl'],ve:['grün','#1f9a4a','gn','Ve'],gr:['grau','#9aa3a6','gr','Gr'],ma:['braun','#8a5428','br','Ma'],vi:['violett','#8b46b8','vi','Vi'],ar:['orange','#ff8a1f','or','Ar'],az:['hellblau','#6cc6ee','hb','Az'],ro:['rosa','#ff9db8','rs','Ro']};
+/* Kabelfarben: Name, Farbwert, Kürzel, Kürzel im Piaggio-Plan, 1 = dunkel, 2 = schwarz (dann sind die Stromstriche weiß) */
+const C={rs:['rot','#d8232a','rt','Rs',1],ne:['schwarz','#141414','sw','Ne',2],bi:['weiß','#ffffff','ws','Bi'],gi:['gelb','#ffd21f','ge','Gi'],bl:['blau','#1f62c9','bl','Bl',1],ve:['grün','#1f9a4a','gn','Ve',1],gr:['grau','#9aa3a6','gr','Gr'],ma:['braun','#8a5428','br','Ma'],vi:['violett','#8b46b8','vi','Vi'],ar:['orange','#ff8a1f','or','Ar'],az:['hellblau','#6cc6ee','hb','Az'],ro:['rosa','#ff9db8','rs','Ro']};
 /* Systeme und welche Teilpläne sie zeigen */
 const SYS={all:'Alles',ign:'Zündung',pwr:'Strom und Laden',start:'Anlasser und Bremslicht',light:'Licht',blink:'Blinker',horn:'Hupe und Tank',oil:'Öllampe',choke:'Choke'};
 const SHOW={all:['ign','pwr','oil','start','blink','horn','light','choke'],ign:['ign'],pwr:['pwr'],start:['pwr','oil','start'],light:['light'],blink:['pwr','oil','blink'],horn:['pwr','horn'],oil:['pwr','oil'],choke:['pwr','oil','light','choke']};
@@ -123,6 +124,20 @@ choke:[232,()=>{dot(40,62);w('gi-ne','40 62 108 62','gine',L.gine&&S.f!='ec',{ac
 /* Leitungen am linken Rand, die mehrere Teilpläne verbinden */
 const schienen=rail=>{rail(12,'bi','bi',['pwr',216],[['oil',62],['horn',190]],L.bi);rail(26,'gi','gi',['oil',94],[['start',70],['blink',64],['choke',136]],L.gi);rail(40,'gi-ne','gine',['light',92],[['light',262],['choke',160]],L.gine,1);};
 
-/* Kabel im Rollerbild je System. Die Übersicht zeigt nur die wichtigsten Systeme und lässt Teile weg. */
-const WEGE={ign:[['ve','222 170 206 190 186 172 196 140'],['rs','222 176 206 194 182 176 192 140'],['ve','196 140 164 164 122 164 116 84'],['ne','196 140 176 158']],pwr:[['rs','186 113 172 128'],['rs-bl','172 128 158 160 124 160 116 84'],['bl','222 170 172 128'],['gi','222 174 160 168 118 168 99 92']],start:[['gi','280 124 210 150 158 164 122 164 88 52'],['ve-ne','104 40 126 158 160 158 206 124'],['rs','186 113 206 124 238 154']],light:[['gr-bl','222 170 160 168 118 168 99 92'],['gi-ne','99 92 104 40 80 46'],['gi-ne','99 92 122 163 210 160 303 118']],blink:[['gi-rs','280 124 210 152 122 164 99 92'],['bl-ne','99 92 104 40'],['ro','104 40 70 96'],['bi-bl','104 40 126 160 210 158 298 136']],horn:[['bi','116 84 104 40'],['gr-ne','104 40 88 104'],['bi-ve','262 112 210 150 126 160 92 29']],oil:[['bi','116 84 126 160 210 152 280 124'],['ar','280 124 210 158 122 166 92 29']],choke:[['gi-ne','99 92 122 164 180 160 218 138']]};
-const UEBERSICHT={wege:['light','start','ign'],ohne:['ls','sb','hb','bs','br','hz','ta','bv','bh','ho','ec']};
+/* Schalter über dem Plan: [Kennung in S, Name, Stellungen]. Ohne Stellungen ist es ein einfacher An/Aus-Schalter. */
+const SCHALTER={
+liste:[['key','Zündung'],['run','Motor läuft'],['start','Startknopf'],['horn','Hupe'],['hi','Fernlicht'],['brake','Bremse',['los','vorn','hinten']],['bl','Blinker',['aus','links','rechts']]],
+anfang:{key:1,run:1,brake:0,start:0,bl:1,hi:0,horn:0},
+/* Nach dem Umlegen: Läuft der Motor, ist auch die Zündung an. */
+umgelegt(k){if(k=='run'&&S.run)S.key=1},
+/* Springt der Motor gerade an? Dann gilt nach 1,6 Sekunden „danach“. */
+startet:()=>L.mot&&!S.run&&L.sp,
+danach:{run:1,start:0},
+/* „Im Schaltplan zeigen“: passende Stellung zu System s und Defekt f */
+zeige(s,f){const z={key:1,run:1,bl:1,brake:s=='start'?1:0,horn:+(s=='horn'),start:+(s=='start'&&f!='brk'),hi:0};
+ if(s=='start')z.run=0;if(s=='ign'&&!['none','nokill'].includes(f))Object.assign(z,{brake:1,start:1,run:0});if(f=='nokill')z.key=0;return z},
+/* Defekt gewechselt: Nach einem Zündungsdefekt läuft der Motor wieder. */
+defekt(alt){if(['cdi','kill','sup','pu','plug'].includes(alt)||S.f=='none')S.run=S.key}};
+
+Object.assign(BUCH,{C,SYS,SHOW,P,FG,F,NET,live,volt,B,schienen,SCHALTER});
+})();

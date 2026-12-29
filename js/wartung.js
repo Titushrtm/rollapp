@@ -1,19 +1,32 @@
 /* Wartung nach Kilometerstand und Datum. Die Abstände stehen in WARTPLAN im Modell-Ordner. */
 
-/* Ab wann „bald“ gilt. Das ist nur eine Anzeige der App, keine Angabe von Piaggio. */
+/* Ab wann „bald“ gilt. Das ist nur eine Anzeige der App, keine Angabe des Herstellers. */
 const BALD_KM = 500,
   BALD_TAGE = 60;
 
 /* Was ist mit einer Arbeit? status: faellig, unbekannt, bald, spaeter oder ohnekm. rest: km oder Tage bis zum Termin.
    Zählt ab dem letzten Eintrag. Ohne Eintrag wird nicht geraten, sondern „unbekannt“ gemeldet. */
 function faelligkeit(p, eintraege, km, tag) {
+  /* „Alle 10.000 km oder 1 Jahr“: beides rechnen, das Dringendere zählt */
+  if (p.alle && p.jahre) {
+    const a = faelligkeit({ ...p, jahre: 0 }, eintraege, km, tag),
+      b = faelligkeit({ ...p, alle: 0 }, eintraege, km, tag),
+      rang = ['faellig', 'unbekannt', 'bald', 'spaeter', 'ohnekm'],
+      [v, z] = rang.indexOf(b.status) < rang.indexOf(a.status) ? [b, a] : [a, b];
+    return { ...v, text: v.status == 'unbekannt' || !z.text || z.status == 'unbekannt' ? v.text : `${v.text} Außerdem: ${z.text}` };
+  }
   const e = eintraege.filter(x => (x.wart || []).includes(p.id));
   if (p.jahre) {
     const letzte = e
       .map(x => x.datum)
       .sort()
       .at(-1);
-    if (!letzte) return { status: 'unbekannt', rest: 0, text: `Nicht eingetragen. Laut Plan alle ${p.jahre} Jahre.` };
+    if (!letzte)
+      return {
+        status: 'unbekannt',
+        rest: 0,
+        text: `Nicht eingetragen. Laut Plan ${p.jahre == 1 ? 'jedes Jahr' : `alle ${p.jahre} Jahre`}.`,
+      };
     const [j, m, t] = letzte.split('-'),
       termin = isoTag(new Date(+j + p.jahre, m - 1, +t)),
       rest = Math.round((Date.parse(termin) - Date.parse(tag)) / 864e5);
@@ -43,7 +56,7 @@ function zeigWartung() {
         ? `<h3>${name}</h3>${hilfe && `<p>${hilfe}</p>`}<ul class="${status}">${l.map(x => `<li><span><b>${x.t}</b><small>${x.text}</small></span><button data-erledigt="${x.id}" aria-label="${x.t}: erledigt">Erledigt</button></li>`).join('')}</ul>`
         : '';
     };
-  $('wa-immer').innerHTML = `<b>${WART[0][0]}:</b> ${WART[0][1]}`;
+  if (WART.length) $('wa-immer').innerHTML = `<b>${WART[0][0]}:</b> ${WART[0][1]}`;
   $('wa').innerHTML =
     (S.km ? '' : '<p><b>Trag oben deinen Kilometerstand ein.</b> Dann siehst du, was fällig ist.</p>') +
     gruppe('faellig', 'Jetzt fällig') +

@@ -53,6 +53,7 @@
   let wartend = null, // fertig geladene neue Version
     aktiv = false, // sie ist schon übernommen, nur diese Seite ist noch alt
     benutzt = false,
+    ruhig = false, // Seite ist fertig geladen
     laedt = false;
   for (const art of ['pointerdown', 'keydown', 'wheel'])
     addEventListener(
@@ -65,17 +66,27 @@
   /* Würde beim Neuladen etwas verloren gehen? */
   const eingabeOffen = () =>
     !$('he-form').hidden ||
+    !$('ga-form').hidden ||
     !$('si-frage').hidden ||
     !!$('si-datei').dataset.offen ||
     $('km-ein').value != (S.km ? S.km.km : '') ||
     !!document.activeElement?.matches('textarea,input:not([type=checkbox],[type=range])');
   const aktualisiere = () => {
-    if (laedt || !(wartend || aktiv) || eingabeOffen() || (benutzt && !document.hidden)) return;
+    if (laedt || !ruhig || !(wartend || aktiv) || eingabeOffen() || (benutzt && !document.hidden)) return;
     if (aktiv) {
       laedt = true;
       location.reload();
     } else wartend.postMessage('uebernehmen');
   };
+  /* Übernimmt die neue Version, während die alte noch Dateien ausliefert, hängt Chromium: Die Übernahme bleibt aus
+     und neue Tabs bleiben leer. Darum erst kurz nach dem Laden. */
+  const nachLaden = () =>
+    setTimeout(() => {
+      ruhig = true;
+      aktualisiere();
+    }, 1500);
+  if (document.readyState == 'complete') nachLaden();
+  else addEventListener('load', nachLaden);
   const melde = sw => {
     wartend = sw;
     aktualisiere();
@@ -83,7 +94,20 @@
 
   const zeigVersion = () => {
     const kanal = new MessageChannel();
-    kanal.port1.onmessage = e => status(`Version ${NR}. Offline bereit. (${e.data})`);
+    kanal.port1.onmessage = e => {
+      status(`Version ${NR}. Offline bereit. (${e.data})`);
+      /* Hat die neue Version übernommen, während diese Seite noch lud? Dann ist sie veraltet.
+         Je Version höchstens einmal neu laden, damit nie eine Schleife entsteht. */
+      if (e.data == document.documentElement.dataset.version) return;
+      try {
+        if (sessionStorage.getItem('rollapp-geholt') == e.data) return;
+        sessionStorage.setItem('rollapp-geholt', e.data);
+      } catch (e) {
+        return;
+      }
+      aktiv = true;
+      aktualisiere();
+    };
     navigator.serviceWorker.controller?.postMessage('version', [kanal.port2]);
   };
 

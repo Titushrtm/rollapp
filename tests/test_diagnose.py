@@ -35,7 +35,7 @@ async def main():
         await ev("location.hash='werte'");await pg.wait_for_timeout(150);await pg.fill('#mv-0','12,1');await pg.fill('#mv-2','960');await pg.fill('#mv-3','OL');await pg.screenshot(path=str(ROOT/'tests'/'n2.png'))
         await ev("location.hash='f-estart'");await pg.wait_for_timeout(150);await pg.check('#c-estart-0');await pg.check('#c-estart-1')
         await ev("location.hash='check'");await pg.wait_for_timeout(100);await pg.click('#bk');await pg.wait_for_timeout(200);print(await pg.inner_text('#bkt'));print(await ev("navigator.clipboard.readText()"))
-        await pg.goto(U);await pg.reload();await pg.wait_for_timeout(250);await pg.screenshot(path=str(ROOT/'tests'/'n3.png'));await pg.goto(U+'#plan');await pg.reload();await pg.wait_for_timeout(250);await pg.screenshot(path=str(ROOT/'tests'/'n4.png'))
+        await pg.goto(U+'#start');await pg.reload();await pg.wait_for_timeout(250);await pg.screenshot(path=str(ROOT/'tests'/'n3.png'));await pg.goto(U+'#plan');await pg.reload();await pg.wait_for_timeout(250);await pg.screenshot(path=str(ROOT/'tests'/'n4.png'))
         await ev("document.querySelector('#chips2 [data-s=blink]').click()");await pg.screenshot(path=str(ROOT/'tests'/'n5.png'),full_page=True)
         await pg.goto(U+'#werte');await pg.reload();print('Werte bleiben',await pg.input_value('#mv-0'))
         await pg.goto(U+'#check');await pg.click('#ckr');print('neu',await pg.inner_text('#ckn'))

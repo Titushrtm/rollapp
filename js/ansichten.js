@@ -1,13 +1,18 @@
-/* Ansichten */
+/* Ansichten. Ein Abschnitt mit data-b erscheint nur, wenn das Reparaturbuch diesen Bereich hat. */
+const ANSICHTEN = ['garage', 'start', 'fehler', 'check', 'plan', 'wissen', 'werte', 'heft'];
 function show(top) {
-  for (const e of document.querySelectorAll('[data-v]')) e.hidden = e.dataset.v != S.v;
+  for (const e of document.querySelectorAll('[data-v]')) e.hidden = e.dataset.v != S.v || !hat(e.dataset.b);
+  $('kopf').hidden = $('nav').hidden = S.v == 'garage';
   for (const a of $('nav').children)
     a.hash == '#' + (S.v == 'check' ? 'fehler' : S.v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   if (top) scrollTo(0, 0);
 }
 function route(first) {
   const h = location.hash.slice(1);
-  if (h.startsWith('f-') && $(h)) {
+  if (!FZ || !h) {
+    S.v = 'garage';
+    show(1);
+  } else if (h.startsWith('f-') && $(h)) {
     S.v = 'fehler';
     S.q = $('q').value = '';
     S.kat = '';
@@ -19,7 +24,7 @@ function route(first) {
     setTimeout(() => {
       if (first) d.scrollIntoView();
     }, 250);
-  } else if (['start', 'fehler', 'check', 'plan', 'wissen', 'werte', 'heft'].includes(h)) {
+  } else if (ANSICHTEN.includes(h)) {
     S.v = h;
     show(1);
   } else show(!first);
@@ -37,6 +42,7 @@ let tm;
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s);
   let t;
+  if (q('[data-fz]')) return; // js/garage.js
   if ((t = q('a[href^="#"]'))) {
     if (t.hash == location.hash) {
       e.preventDefault();
@@ -50,14 +56,14 @@ document.addEventListener('click', e => {
     $(c).querySelector(`[data-s=${S.sys}]`).focus({ preventScroll: true });
   } else if ((t = q('[data-t]'))) {
     const k = t.dataset.t;
-    S[k] = k == 'bl' || k == 'brake' ? (S[k] + 1) % 3 : +!S[k];
-    if (k == 'run' && S.run) S.key = 1;
+    const stellungen = SCHALTER.liste.find(x => x[0] == k)[2];
+    S[k] = stellungen ? (S[k] + 1) % stellungen.length : +!S[k];
+    SCHALTER.umgelegt?.(k);
     clearTimeout(tm);
     all();
-    if (L.mot && !S.run && L.sp)
+    if (SCHALTER.startet?.())
       tm = setTimeout(() => {
-        S.run = 1;
-        S.start = 0;
+        Object.assign(S, SCHALTER.danach);
         all();
       }, 1600);
     $('tg').querySelector(`[data-t=${k}]`).focus({ preventScroll: true });
@@ -96,22 +102,7 @@ document.addEventListener('click', e => {
   } else if ((t = q('[data-go]'))) {
     S.back = t.closest('details').id.slice(2);
     const [s, f] = t.dataset.go.split(',');
-    Object.assign(S, {
-      sys: s,
-      f,
-      net: '',
-      part: '',
-      key: 1,
-      run: 1,
-      bl: 1,
-      brake: s == 'start' ? 1 : 0,
-      horn: +(s == 'horn'),
-      start: +(s == 'start' && f != 'brk'),
-      hi: 0,
-    });
-    if (s == 'start') S.run = 0;
-    if (s == 'ign' && !['none', 'nokill'].includes(f)) Object.assign(S, { brake: 1, start: 1, run: 0 });
-    if (f == 'nokill') S.key = 0;
+    Object.assign(S, { sys: s, f, net: '', part: '' }, SCHALTER.zeige(s, f));
     all();
     go('plan');
   } else if ((t = q('[data-mm]'))) {
@@ -209,6 +200,7 @@ const zeigDaten = () => {
 };
 /* Ein zweiter Tab hat etwas gespeichert */
 addEventListener('storage', e => {
+  if (!FZ) return;
   const k = SPEICHERN.find(k => schluessel(k) == e.key);
   if (k)
     try {
@@ -216,20 +208,51 @@ addEventListener('storage', e => {
     } catch (e) {}
   ladeHeft();
   zeigDaten();
+  zeigGarage();
 });
+
+/* Texte aus dem Reparaturbuch und Hinweise auf das, was noch fehlt */
+function fuelle() {
+  if (FZ) {
+    $('fz-titel').innerHTML = MODELL ? MODELL.titel : esc(FZ.name);
+    $('fz-text').textContent = MODELL
+      ? MODELL.text
+      : 'Für dieses Fahrzeug gibt es noch kein Reparaturbuch. Kilometerstand und Reparaturen kannst du schon ins Heft eintragen.';
+  }
+  for (const e of document.querySelectorAll('[data-text]')) e.innerHTML = TEXTE[e.dataset.text] || '';
+  for (const e of document.querySelectorAll('[data-nur]')) e.hidden = !hat(e.dataset.nur);
+  for (const e of document.querySelectorAll('[data-wort]')) {
+    const w = WORT[+(e.dataset.wort != 'am')];
+    e.textContent = e.dataset.wort == 'Ganz' ? w[0].toUpperCase() + w.slice(1) : w;
+  }
+  const entfaellt = (MODELL && MODELL.entfaellt) || [];
+  for (const v of ANSICHTEN) {
+    const teile = [...document.querySelectorAll(`[data-v=${v}][data-b]`)],
+      fehlt = [...new Set(teile.map(e => e.dataset.b))].filter(b => !hat(b) && !entfaellt.includes(b));
+    if (!fehlt.length || (v == 'start' && !MODELL)) continue;
+    const s = document.createElement('section');
+    s.dataset.v = v;
+    s.className = 'fehlt';
+    s.innerHTML = `<h2>Fehlt noch</h2><p>Dafür fehlen noch geprüfte Angaben zu diesem Fahrzeug: <b>${fehlt.map(b => BEREICHE[b][0]).join(', ')}</b>.</p>`;
+    teile.at(-1).after(s);
+  }
+}
 
 /* Start */
 const boot = () => {
-  $('gas').value = S.gas;
   $('q').value = S.q;
+  fuelle();
   all();
   wiz();
   filt();
   zeigDaten();
   mess();
-  cap();
-  engine();
+  zeigGarage();
+  try {
+    gaText(sessionStorage.getItem('rollapp-meldung') || '');
+    sessionStorage.removeItem('rollapp-meldung');
+  } catch (e) {}
+  document.querySelector('main').hidden = false;
   route(1);
-  if (!still) requestAnimationFrame(tick);
 };
 boot();
