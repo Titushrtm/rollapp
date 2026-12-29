@@ -1,6 +1,6 @@
 # Rollapp (Reparaturbuch für Fahrzeuge)
 
-Interaktives Reparaturbuch mit Garage für mehrere Fahrzeuge. Bisher ein Reparaturbuch: Vespa LX 50, 2-Takt, Vergaser, Baujahr 2005 bis 2009, original.
+Interaktives Reparaturbuch mit Garage für mehrere Fahrzeuge. Zwei Reparaturbücher: Vespa LX 50 (2-Takt, Vergaser, 2005 bis 2009, original) und Vespa Primavera 50 (4-Takt, 3 Ventile, i-get, Euro 5, Modell 2022).
 Installierbare Webapp (PWA), läuft offline. Nur für den privaten Gebrauch des Nutzers. Zielgruppe sind Anfänger ohne Vorwissen, die mit dem Handy am Fahrzeug stehen.
 Antworten an den Nutzer: Deutsch und sehr kurz.
 
@@ -29,6 +29,7 @@ Ablauf: `modelle/liste.js` und `js/start.js` laufen zuerst. `start.js` bestimmt 
   - `schaltplan.js`: `C` Farben, `P` Bauteile, `NET` Kabelbeschreibungen, `B` Zeichnung je System, `F` Defekte, `SCHALTER` über dem Plan, `live()`, `volt()`
   - `bild.js`: `BILD` Rollerbild, `WEGE` Kabel darin
   - `mehr.js`: `TEIL` eigene Namen für Stellen im Plan (z. B. Ladespule statt Stator), `MEHR` ausführliche Erklärungen für „Mehr dazu“. Jedes Teil und jedes Kabel braucht einen Eintrag. Zahlen nur, wenn sie schon in den anderen Dateien stehen.
+- `modelle/vespa-primavera50-4t/`: `inhalte.js`, `diagnose.js`, `bild.js` (mit `SYS`, `P` und `MEHR`, weil es noch keinen Schaltplan gibt)
 - `js/start.js`: `GARAGE`, `FZ`, `MODELL`, lädt alles Weitere
 - `js/buch.js`: Teile des Reparaturbuchs mit Vorgaben, `BEREICHE` und `hat()`
 - `js/kern.js`: `S` (gesamter Zustand), Laden und Speichern
@@ -77,6 +78,13 @@ Quellen (Vespa LX 50):
 - Werkstatthandbuch: https://www.vespaonline.de/wsc/attachment/86395-piaggio-lx50-1343404-de-pdf/
 - Techniknotizen: https://www.49ccscoot.com/manuals/Piaggio_Tech_Manual.pdf
 
+## Fachliche Regeln zur Vespa Primavera 50 4T
+- Einzige Quelle: Bedienungsanleitung „Vespa Primavera - Sprint 50 4T 3V“, Ausgabe 09/2020, Code 1Q000839: https://www.manualslib.de/manual/810053/Vespa-Primavera-Sprint-50-4T-3V.html (Seiten über `?page=N`).
+- Offen: Schaltplan, Kabelfarben, elektrische Messwerte, die einzelnen Arbeiten im Wartungsplan (S. 84 bis 86, im Text ohne Spalten), Aufgabe von Sicherung 8, Lage der Kerzenklappe (links oder rechts), ob der Scheinwerfer ohne Motor leuchtet. Nicht raten.
+- Die Gruppen je Sicherung sind belegt, die Nummern folgen nur der Reihenfolge der Tabelle. Die Hupe steht bei Nr. 5 und Nr. 6.
+- Nicht verwenden: Handbücher zum 50 4T 4V und zur 125/150. Auf mopedscooter.net heißt das Handbuch der 125/150 fälschlich „Primavera 50“.
+- Kein Funkentest zum Selbermachen: Laut Handbuch nur durch Fachleute.
+
 ## Gestaltung
 Hellblau, Dunkelblau, ein Rot als Akzent. Hell- und Dunkelmodus. Muss ab 320 px Breite funktionieren, Tippflächen mindestens 44 px. Text kurz, einfache Wörter, keine Fachbegriffe ohne Erklärung.
 
@@ -88,6 +96,7 @@ python3 tests/test_diagnose.py   # "Abweichungen 0"
 python3 tests/test_mehr.py       # "Fehlgeschlagen 0": Erklärungen zu Teilen und Kabeln
 python3 tests/test_heft.py       # "Fehlgeschlagen 0": Wartung, Verlauf, Sicherung
 python3 tests/test_modelle.py    # "Fehlgeschlagen 0": jedes Fahrzeug und die Vorlage, zeigt auch, was noch fehlt
+python3 tests/test_primavera.py  # "Fehlgeschlagen 0": Diagnose und Werte der Primavera
 python3 tests/test_garage.py     # "Fehlgeschlagen 0": mehrere Fahrzeuge, Umstieg, Sicherung
 python3 tests/test_pwa.py        # "Fehlgeschlagen 0": Installierbar, offline, Update
 ```

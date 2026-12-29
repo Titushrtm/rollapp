@@ -1,6 +1,6 @@
 /* Service Worker: speichert die ganze App, damit sie ohne Internet läuft.
    VERSION und DATEIEN schreibt werkzeug/version.py. Nicht von Hand ändern. */
-const VERSION = 'eaebfa7e';
+const VERSION = 'a1360a95';
 const DATEIEN = [
   "css/app.css",
   "fonts/jost-latin-400-normal.woff2",
@@ -33,7 +33,10 @@ const DATEIEN = [
   "modelle/vespa-lx50/diagnose.js",
   "modelle/vespa-lx50/inhalte.js",
   "modelle/vespa-lx50/mehr.js",
-  "modelle/vespa-lx50/schaltplan.js"
+  "modelle/vespa-lx50/schaltplan.js",
+  "modelle/vespa-primavera50-4t/bild.js",
+  "modelle/vespa-primavera50-4t/diagnose.js",
+  "modelle/vespa-primavera50-4t/inhalte.js"
 ];
 
 /* Der Name beginnt mit "rollapp-", weil sich alle Seiten unter titushrtm.github.io denselben Speicher teilen. */

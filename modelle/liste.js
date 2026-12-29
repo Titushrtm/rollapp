@@ -21,4 +21,12 @@ const MODELLE = [
       'gemeinsam/motor-2takt-vario.js',
     ],
   },
+  {
+    id: 'vespa-primavera50-4t',
+    name: 'Vespa Primavera 50 4-Takt, Euro 5',
+    titel: 'Vespa Primavera 50, 4&#8209;Takt',
+    text: 'Dein Reparaturbuch für das Modell 2022 mit i-get-Motor, Einspritzung und Euro 5. Du brauchst kein Vorwissen.',
+    art: 'roller',
+    dateien: ['vespa-primavera50-4t/inhalte.js', 'vespa-primavera50-4t/diagnose.js', 'vespa-primavera50-4t/bild.js'],
+  },
 ];
