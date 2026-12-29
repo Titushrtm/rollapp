@@ -6,6 +6,7 @@ Was fehlt, darf im Internet gesucht werden, immer mit Quelle. Passt die Quelle w
 
 - Nie Werte, Kabelfarben oder Kabelwege aus dem Gedächtnis ergänzen und nie von einem anderen Modell übernehmen.
 - Fehlt etwas, den Bereich weglassen. Die App schreibt dann „Fehlt noch“. Ein Fahrzeug darf halb fertig in die App.
+- Titel und Code im Handbuch selbst prüfen, nicht nur den Namen der Webseite. Verlieren Tabellen im Text ihre Spalten, gilt die Zuordnung als unbekannt.
 - Handbücher und PDFs nicht ins Repository legen: Es ist öffentlich und sie sind geschützt. Texte in eigenen Worten schreiben.
 - Jedes Fahrzeug braucht eigene Sicherheitshinweise. Bei Autos auch an Airbag, Klimaanlage und Hochvolt denken.
 

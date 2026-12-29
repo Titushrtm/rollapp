@@ -2,6 +2,14 @@
    Der erste Eintrag ist die aktuelle Version. Er steht auf der Startseite und nach einem Update im Hinweis. */
 const VERSIONEN = [
   {
+    nr: '6',
+    datum: '2026-12-29',
+    neu: [
+      'Neues Reparaturbuch: Vespa Primavera 50, 4-Takt, Euro 5 (Modell 2022).',
+      'Dort fehlen noch Schaltplan und der genaue Wartungsplan.',
+    ],
+  },
+  {
     nr: '5',
     datum: '2026-12-29',
     neu: [
