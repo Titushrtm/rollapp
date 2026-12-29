@@ -10,11 +10,20 @@ Adresse: https://titushrtm.github.io/rollapp/ (GitHub Pages, Branch `main`, Ordn
 
 **Nach jeder Änderung an der App: `python3 werkzeug/version.py` ausführen.** Es schreibt Dateiliste und Version in `sw.js`. Sonst bekommen installierte Apps die Änderung nie.
 
-- `index.html`: Aufbau, CSS und Logik (ein Skript in einem Block, alles eigene Funktionen)
-- `daten.js`: alle Inhalte als globale Konstanten
-  - `FEHLER` Fehlerbilder, `BAUM` Fragenbaum, `CHECK` + `diagnose()` Rundum-Check
-  - `WERTE` + `bewerte()` Messwerte, `MESS` Multimeter, `ERK` Systemerklärungen
-  - `LEX`, `VOR`, `WERK`, `WART`, `LADEN` Begriffe, Vorbereitung, Werkzeug, Wartung, Laden
+Aufteilung: Alles zu einem Rollermodell liegt in `modelle/<modell>/`, die App selbst in `js/`. Normale Skripte mit gemeinsamen globalen Namen, keine Module, damit die Seite auch per Doppelklick läuft. Die Reihenfolge steht unten in `index.html`.
+
+- `index.html`: nur der Aufbau. Einige Texte (Überschriften, Regler, Quellen) sind dort noch auf die LX 50 bezogen.
+- `css/app.css`: gesamte Gestaltung
+- `modelle/vespa-lx50/`
+  - `inhalte.js`: `MODELL` (Kennung und Name), `FEHLER` Fehlerbilder, `BAUM` Fragenbaum, `MESS` Multimeter, `ERK` Systemerklärungen, `LEX`, `VOR`, `WERK`, `WART`, `LADEN`, `PINS`, `MECH`
+  - `diagnose.js`: `CHECK` + `diagnose()` Rundum-Check, `WERTE` + `bewerte()` Messwerte
+  - `schaltplan.js`: `C` Farben, `P` Bauteile, `NET` Kabelbeschreibungen, `B` Zeichnung je System, `F` Defekte, `WEGE` Kabel im Rollerbild, `live()`, `volt()`
+- `js/kern.js`: `S` (gesamter Zustand), Laden und Speichern
+- `js/schaltplan.js`: Zeichenhilfen, `plan()`, `bike()`, Info zu Kabeln und Teilen
+- `js/fehlersuche.js`: Fragen und Fehlerbilder
+- `js/pruefen.js`: Rundum-Check, Bericht, Messwerte
+- `js/wissen.js`: Multimeter, Begriffe, Spritweg, Motor-Animation
+- `js/ansichten.js`: `route()`, alle Klicks, `boot()`
 - `fonts/`: Jost lokal eingebunden (SIL Open Font License)
 - `manifest.webmanifest`, `icons/`: Name und eigenes Icon. PNGs sind aus `icons/icon.svg` erzeugt. Kein Vespa-Logo verwenden.
 - `sw.js`: speichert alle Dateien. Eine neue Version wartet, bis der Nutzer „Jetzt laden“ tippt. Nie automatisch neu laden.
@@ -22,10 +31,9 @@ Adresse: https://titushrtm.github.io/rollapp/ (GitHub Pages, Branch `main`, Ordn
 - `werkzeug/version.py`: siehe oben
 - `tests/`: Prüfungen mit Playwright
 
-Wichtige Stellen in `index.html`:
-- `P` Bauteile, `NET` Kabelbeschreibungen, `B` Zeichnung je System, `F` Defekte
+Wichtig zu wissen:
 - `live()` berechnet aus Schaltern und Defekt, welches Kabel Strom führt. `volt()` liefert die Messgerät-Anzeige.
-- `S` ist der gesamte Zustand. `route()` steuert die Ansichten über den Hash (`#start`, `#fehler`, `#check`, `#plan`, `#wissen`, `#werte`, `#f-<id>`).
+- `route()` steuert die Ansichten über den Hash (`#start`, `#fehler`, `#check`, `#plan`, `#wissen`, `#werte`, `#f-<id>`).
 - Speicherung in localStorage: `vespa-lx50-done`, `vespa-lx50-chk`, `vespa-lx50-mv`. Schlüssel und IDs beibehalten oder umwandeln.
 
 ## Fachliche Regeln, nicht versehentlich ändern
@@ -61,6 +69,6 @@ Ein anderer Browser geht mit der Umgebungsvariable `CHROME=/pfad/zu/chrome`.
 Echtes Safari, iPhone, iPad und Android-Geräte. Geprüft wurde nur in Chromium.
 
 ## Ideen
-1. Weitere Modelle mit eigenem Schaltplan und eigenen Quellen.
+1. Weitere Modelle: neuer Ordner in `modelle/` mit eigenen Quellen und eigener `MODELL.id` (trennt den Speicher), dazu eine Auswahl. Das Rollerbild in `bike()` und die LX-50-Texte in `index.html` müssen dann auch ins Modell.
 2. Fotos zu Reparaturen.
 3. Vor einer Weitergabe an andere klären: Impressum, Datenschutz, Haftungshinweis.

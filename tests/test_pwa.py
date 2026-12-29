@@ -66,8 +66,11 @@ async def main():
         srv.sperre = 'jost-latin-800'
         pg = await c.new_page(); pg.on('pageerror', lambda e: E.append(str(e)))
         ladungen = []; pg.on('load', lambda _: ladungen.append(1))
-        await pg.goto(U + '#werte'); await pg.wait_for_timeout(1500)
-        pruefe('Unvollständiges Update wird verworfen', await pg.is_hidden('#neu') and not (await pg.title()).startswith('NEU') and len(await pg.evaluate('caches.keys()')) == 1)
+        await pg.goto(U + '#werte')
+        # Einen Versuch ganz abwarten, nicht nur eine feste Zeit
+        x = await pg.evaluate('''async()=>{const r=await navigator.serviceWorker.getRegistration(),w=await new Promise(ok=>{if(r.installing)return ok(r.installing);r.addEventListener('updatefound',()=>ok(r.installing));r.update().catch(()=>{})});
+            while(!['redundant','installed'].includes(w.state))await new Promise(z=>setTimeout(z,50));return[w.state,await caches.keys(),r.active.state]}''')
+        pruefe(f'Unvollständiges Update wird verworfen {x}', x[0] == 'redundant' and len(x[1]) == 1 and x[2] == 'activated' and await pg.is_hidden('#neu') and not (await pg.title()).startswith('NEU'))
 
         # Richtiges Update: nur Hinweis, Neuladen erst nach dem Tippen
         srv.sperre = None; await pg.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update())')
