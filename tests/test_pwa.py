@@ -49,9 +49,9 @@ async def main():
         port = srv.port; srv.aus(); await c.set_offline(True)
         pg2 = await c.new_page(); pg2.on('pageerror', lambda e: E.append(str(e)))
         await pg2.goto(U); await pg2.evaluate('document.fonts.ready')
-        pruefe('Offline: Startseite', 'Vespa LX 50' in await pg2.inner_text('h1'))
+        pruefe('Offline: Garage', 'Vespa LX 50' in await pg2.inner_text('#ga')); await pg2.click('[data-fz]'); pruefe('Offline: Startseite', 'Vespa LX 50' in await pg2.inner_text('#fz-titel'))
         pruefe('Offline: alle Schriften', await pg2.evaluate("Promise.all([400,500,700,800].map(w=>document.fonts.load(w+' 16px Jost'))).then(a=>a.every(x=>x.length&&x[0].status=='loaded'))"))
-        for v in await pg2.evaluate("[...document.querySelectorAll('#nav a')].map(a=>a.hash.slice(1)).concat('check')"):
+        for v in await pg2.evaluate("[...document.querySelectorAll('#nav a')].map(a=>a.hash.slice(1)).concat('check','garage')"):
             await pg2.goto(f'{U}?quelle=test#{v}'); await pg2.reload()
             pruefe(f'Offline: #{v}', await pg2.evaluate("v=>{const s=[...document.querySelectorAll('[data-v]')].filter(e=>!e.hidden);return s.length>0&&s.every(e=>e.dataset.v==v)&&s.some(e=>e.innerText.length>80)}", v))
         await pg2.goto(U + 'index.html#f-hupe'); await pg2.reload()
@@ -93,24 +93,34 @@ async def main():
 
         neue_version(91); await pg.click('h2 >> visible=true'); n = len(ladungen); await pg.evaluate(SUCHE)
         pruefe('In Benutzung: wartet', await pg.evaluate(FERTIG) and len(ladungen) == n and await pg.title() == 'NEU 90')
-        await pg.goto(U + '#heft'); await pg.click('#he-neu'); await pg.fill('#he-notiz', 'halb getippt'); await sichtbar(pg, False); await pg.wait_for_timeout(600)
+        await pg.goto(U + '#heft'); await pg.click('#he-neu'); await pg.fill('#he-notiz', 'halb getippt'); await sichtbar(pg, False); await pg.wait_for_timeout(1800)
         pruefe('Offenes Formular bleibt, auch im Hintergrund', await pg.title() == 'NEU 90' and await pg.input_value('#he-notiz') == 'halb getippt')
-        await sichtbar(pg, True); await pg.click('#he-form .go'); await pg.fill('#km-ein', '777'); await pg.evaluate('document.activeElement.blur()'); await sichtbar(pg, False); await pg.wait_for_timeout(600)
+        await sichtbar(pg, True); await pg.click('#he-form .go'); await pg.fill('#km-ein', '777'); await pg.evaluate('document.activeElement.blur()'); await sichtbar(pg, False); await pg.wait_for_timeout(1800)
         pruefe('Getippter Kilometerstand bleibt', await pg.title() == 'NEU 90'); await sichtbar(pg, True); await pg.click('#km-form button')
+        await pg.goto(U + '#garage'); await pg.click('#ga-neu'); await pg.fill('#ga-name', 'halb'); await pg.evaluate('document.activeElement.blur()'); await sichtbar(pg, False); await pg.wait_for_timeout(1800)
+        pruefe('Offenes Fahrzeug-Formular bleibt', await pg.title() == 'NEU 90'); await sichtbar(pg, True); await pg.click('#ga-ab')
         async with pg.expect_file_chooser() as w: await pg.click('#si-im')
-        await w.value; await sichtbar(pg, False); await pg.wait_for_timeout(600); pruefe('Offene Dateiauswahl bleibt', await pg.title() == 'NEU 90')
-        await pg.evaluate("document.getElementById('si-datei').dispatchEvent(new Event('cancel'))"); await sichtbar(pg, True); await pg.click('h2 >> visible=true')
+        await w.value; await sichtbar(pg, False); await pg.wait_for_timeout(1800); pruefe('Offene Dateiauswahl bleibt', await pg.title() == 'NEU 90')
+        await pg.evaluate("document.getElementById('si-datei').dispatchEvent(new Event('cancel'))"); await sichtbar(pg, True); await pg.goto(U + '#heft'); await pg.click('h2 >> visible=true')
         await sichtbar(pg, False); pruefe('Im Hintergrund: lädt', await titel(pg, 91)); pruefe('Eintrag und km noch da', 'halb getippt' in await pg.inner_text('#he-liste') and await pg.input_value('#km-ein') == '777')
 
         # Zwei Tabs: der benutzte darf nicht mitgerissen werden
         zwei = await c.new_page(); zwei.on('pageerror', lambda e: E.append(str(e))); await zwei.goto(U + '#heft'); await zwei.click('#he-neu'); await zwei.fill('#he-notiz', 'Tab 2')
-        neue_version(92); await pg.reload(); await pg.evaluate(SUCHE); pruefe('Erster Tab lädt', await titel(pg, 92)); await zwei.wait_for_timeout(500)
+        neue_version(92); await pg.reload(); await pg.evaluate(SUCHE); pruefe('Erster Tab lädt', await titel(pg, 92)); await zwei.wait_for_timeout(1800)
         pruefe('Zweiter Tab behält die Eingabe', await zwei.title() == 'NEU 91' and await zwei.input_value('#he-notiz') == 'Tab 2')
         await zwei.click('#he-form .go'); await sichtbar(zwei, False); pruefe('Danach lädt auch er', await titel(zwei, 92))
 
         # Update lag schon bereit, als die App geschlossen wurde
         neue_version(93); await pg.click('h2 >> visible=true'); await zwei.close(); await pg.evaluate(SUCHE); await pg.evaluate(FERTIG); drei = await c.new_page(); drei.on('pageerror', lambda e: E.append(str(e))); await drei.goto(U)
         pruefe('Beim nächsten Öffnen sofort aktuell', await titel(drei, 93)); pruefe('Startseite zeigt die Nummer', 'Version 93' in await drei.inner_text('#versionen') or 'Version 93' in await drei.text_content('#versionen'))
+        # Mehrmals: Übernimmt die neue Version schon beim Laden, hängt Chromium in den meisten Fällen
+        for n in (94, 95, 96, 97):
+            neue_version(n); await drei.click('h1 >> visible=true'); await drei.evaluate(SUCHE); await drei.evaluate(FERTIG); vier = await c.new_page(); vier.on('pageerror', lambda e: E.append(str(e)))
+            await vier.goto(U); pruefe(f'Neuer Tab bekommt Version {n}', await titel(vier, n)); await vier.close()
+        # Seite älter als der Dienst: genau einmal neu laden, keine Schleife
+        fuenf = await c.new_page(); l5 = []; fuenf.on('load', lambda _: l5.append(1))
+        await fuenf.add_init_script("new MutationObserver((_,o)=>{if(document.documentElement){document.documentElement.dataset.version='alt';if(document.body)o.disconnect()}}).observe(document,{childList:true,subtree:true})")
+        await fuenf.goto(U); await fuenf.wait_for_timeout(5000); pruefe('Veraltete Seite lädt genau einmal neu', len(l5) == 2)
         pruefe(f'Nichts von fremden Servern {extern}', not extern); pruefe(f'Keine Fehlermeldungen {E}', not E)
         await b.close(); srv.aus()
     shutil.rmtree(tmp)

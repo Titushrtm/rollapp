@@ -1,7 +1,7 @@
 {
   "name": "Rollapp",
   "short_name": "Rollapp",
-  "description": "Reparaturbuch für den Roller, auch ohne Internet",
+  "description": "Reparaturbuch für deine Fahrzeuge, auch ohne Internet",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -1,0 +1,68 @@
+/* Das Reparaturbuch des gewählten Fahrzeugs. Fehlt ein Teil, gilt der leere Wert und die App sagt, was fehlt.
+   Was in welchen Teil gehört, steht in modelle/ANLEITUNG.md. */
+const {
+  KAT = {},
+  FEHLER = [],
+  BAUM = null,
+  ERK = {},
+  MESS = {},
+  LEX = [],
+  VOR = [],
+  WERK = [],
+  WART = [],
+  WARTPLAN = [],
+  LADEN = [],
+  PINS = [],
+  MECH = [],
+  TEXTE = {},
+  CHECK = [],
+  diagnose = () => [],
+  WERTE = [],
+  C = {},
+  SYS = {},
+  SHOW = {},
+  P = {},
+  FG = {},
+  F = { none: ['Kein Defekt', ''] },
+  NET = {},
+  live = () => ({}),
+  volt = () => '',
+  B = null,
+  schienen = () => {},
+  SCHALTER = { liste: [], anfang: {} },
+  WEGE = {},
+  UEBERSICHT = { wege: [], ohne: [] },
+  BILD = null,
+  TEIL = {},
+  MEHR = {},
+  MOTOR = null,
+} = BUCH;
+
+/* Bereiche: Kennung aus data-b in index.html -> [Name, ist er da?] */
+const BEREICHE = {
+  regel: ['Grundregel zur Elektrik', !!TEXTE.regel],
+  bild: ['Lage der Teile', !!BILD],
+  fragen: ['Fragen zur Fehlersuche', !!BAUM],
+  fehler: ['Fehlerbilder', FEHLER.length > 0],
+  check: ['Rundum-Check', CHECK.length > 0],
+  plan: ['Schaltplan', !!B],
+  messen: ['Messen mit dem Multimeter', Object.keys(MESS).length > 0],
+  vor: ['Vorbereitung und Werkzeug', VOR.length > 0],
+  laden: ['Batterie laden', LADEN.length > 0],
+  motor: ['So fährt es', !!MOTOR],
+  lex: ['Begriffe', LEX.length > 0],
+  werte: ['Messwerte', WERTE.length > 0],
+  stecker: ['Stecker und Kabelfarben', PINS.length > 0],
+  daten: ['Technische Daten', MECH.length > 0],
+  wart: ['Wartungstabelle', WART.length > 0],
+  quellen: ['Quellen', !!TEXTE.quellen],
+  wartung: ['Wartungsplan', WARTPLAN.length > 0],
+};
+const hat = b => !BEREICHE[b] || BEREICHE[b][1];
+/* Wörter je nach Fahrzeugart: [am …, ganzen … prüfen] */
+const WORT = {
+  roller: ['Roller', 'ganzen Roller'],
+  moped: ['Moped', 'ganzes Moped'],
+  motorrad: ['Motorrad', 'ganzes Motorrad'],
+  auto: ['Auto', 'ganzes Auto'],
+}[MODELL && MODELL.art] || ['Fahrzeug', 'ganzes Fahrzeug'];

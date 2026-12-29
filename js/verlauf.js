@@ -5,6 +5,7 @@ const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 $('he-wart').innerHTML = WARTPLAN.map(
   p => `<label for="hw-${p.id}"><input type="checkbox" id="hw-${p.id}" value="${p.id}"><span>${p.t}</span></label>`,
 ).join('');
+$('he-arbeiten').hidden = !WARTPLAN.length;
 const gewaehlt = () => [...$('he-wart').querySelectorAll('input')].filter(x => x.checked).map(x => x.value);
 const zeigZahl = () => {
   const n = gewaehlt().length;

@@ -1,3 +1,4 @@
+(()=>{
 /* Rundum-Check: [Gruppe, Hinweis, [[Kennung, Frage, Hilfe]]]. Ja bedeutet immer: in Ordnung. */
 const CHECK=[
 ['Zuerst: Schlüssel abgezogen','Einmal um den Roller gehen.',[['leck','Alles trocken unter dem Roller?','Kein Benzin, kein Öl, kein Benzingeruch.'],['oel','Ist genug 2-Takt-Öl im Öltank?','Der Einfüllstutzen sitzt unter der Sitzbank.'],['bv','Fühlt sich die Vorderbremse fest an?','Hebel ziehen, er darf nicht bis zum Griff gehen.'],['bh','Greift die Hinterradbremse?','Roller schieben und ziehen. Sie soll nach etwa einem Drittel Weg greifen.'],['lenk','Dreht der Lenker leicht und ohne Spiel?','Es darf nichts haken oder klacken.'],['reif','Sind Reifen und Luftdruck in Ordnung?','Vorn 1,6 bar, hinten 2,0 bar. Keine Risse.']]],
@@ -47,7 +48,6 @@ const WERTE=[
 ['Ladestrom','In Reihe zur Batterie, 3000 U/min','etwa 1,5 bis 2 A',1.5,2,'A','Ladespule messen, dann Regler ersetzen. Bei voller Batterie ist wenig normal.','Batterie war stark entladen oder Regler defekt.','leer'],
 ['E-Choke','An seinen zwei Kontakten, kalt','etwa 30 bis 40 Ω',30,40,'Ω','Kurzschluss im Choke.','Choke innen unterbrochen, ersetzen.','kalt'],
 ['Zündkerze','Abstand der Elektroden, Champion RN2C','0,6 bis 0,7 mm',0.6,0.7,'mm','Elektrode vorsichtig aufbiegen.','Elektrode vorsichtig zubiegen oder Kerze ersetzen.','nostart']];
-/* Bewertet eine Eingabe wie 12,4 oder OL */
-function bewerte(w,t){t=t.trim();if(!t||w.length<5)return null;const ol=/^(ol|1\.?|∞)$/i.test(t)&&w[5]=='Ω',v=ol?Infinity:parseFloat(t.replace(',','.'));if(isNaN(v))return[0,'Bitte eine Zahl eingeben.'];
- if(v>=w[3]&&v<=w[4])return[1,'Passt.'];const lo=v<w[3],g=lo?w[3]:w[4],nah=Math.abs(v-g)<=g*.08&&w[5]=='Ω';
- return[0,(nah?'Knapp daneben. Stecker reinigen und noch mal messen. ':lo?'Zu niedrig. ':ol?'Kein Durchgang. ':'Zu hoch. ')+(nah?'':lo?w[6]:w[7])]}
+
+Object.assign(BUCH,{CHECK,diagnose,WERTE});
+})();

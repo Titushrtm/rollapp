@@ -16,7 +16,7 @@ async def main():
             s = await c.new_page(); s.on('pageerror', lambda e: E.append(str(e))); s.set_default_timeout(5000)
             await s.clock.set_fixed_time('2026-03-10T00:30:00+01:00')  # kurz nach Mitternacht, in UTC noch der Vortag
             return s
-        U = (ROOT/'index.html').as_uri() + '#heft'
+        U = (ROOT/'index.html').as_uri() + '#heft'; G = U.replace('#heft', '#garage')
         pg = await seite(); await pg.goto(U); ev = pg.evaluate
 
         # WARTPLAN muss genau zu den Texten in WART passen
@@ -72,23 +72,23 @@ async def main():
 
         # Sicherung
         await pg.goto(U.replace('#heft', '#check')); await pg.click('[data-k1=hupe][data-j="0"]'); await pg.goto(U.replace('#heft', '#werte')); await pg.fill('#mv-0', '12,1')
-        await pg.goto(U.replace('#heft', '#f-hupe')); await pg.check('#c-hupe-1'); await pg.goto(U)
+        await pg.goto(U.replace('#heft', '#f-hupe')); await pg.check('#c-hupe-1'); await pg.goto(G)
         async with pg.expect_download() as d: await pg.click('#si-ex')
         d = await d.value; tmp = pathlib.Path(tempfile.mkdtemp()); f = tmp/d.suggested_filename; await d.save_as(f)
         pruefe('Dateiname', f.name == 'rollapp-sicherung-2026-03-10.json', f.name)
         SP = "Object.fromEntries(Object.entries(localStorage).filter(x=>x[0].startsWith('vespa-lx50-')).map(([k,v])=>[k,JSON.parse(v)]))"; alt = await ev(SP); pruefe('Alle fünf Bereiche gespeichert', len(alt) == 5, alt.keys())
-        neu = await seite(); await neu.goto(U); await neu.set_input_files('#si-datei', f); await neu.wait_for_selector('#si-frage:not([hidden])')
+        neu = await seite(); await neu.goto(G); await neu.set_input_files('#si-datei', f); await neu.wait_for_selector('#si-frage:not([hidden])')
         pruefe('Erst fragen, dann ersetzen', await neu.evaluate(SP) == {} and '3 Einträge' in await neu.inner_text('#si-frage') and '10.03.2026' in await neu.inner_text('#si-frage'), await neu.inner_text('#si-frage'))
         await neu.click('#si-nein'); pruefe('Abbrechen ändert nichts', await neu.evaluate(SP) == {})
         await neu.set_input_files('#si-datei', f); await neu.click('#si-ja'); pruefe('Hin und zurück identisch', await neu.evaluate(SP) == alt)
-        pruefe('Sofort sichtbar', await neu.locator('#he-liste li').count() == 3 and await neu.input_value('#mv-0') == '12,1' and await neu.is_checked('#c-hupe-1') and await neu.evaluate('window.pwn') is None)
-        await neu.reload(); pruefe('Nach Neuladen noch da', await neu.locator('#he-liste li').count() == 3)
+        await neu.evaluate("location.hash='heft'"); pruefe('Sofort sichtbar', await neu.locator('#he-liste li').count() == 3 and await neu.input_value('#mv-0') == '12,1' and await neu.is_checked('#c-hupe-1') and await neu.evaluate('window.pwn') is None)
+        await neu.reload(); pruefe('Nach Neuladen noch da', await neu.locator('#he-liste li').count() == 3); await neu.goto(G)
         gut = json.loads(f.read_text())
         for name, inhalt, text in [('kein JSON', 'hallo', 'keine Sicherung'), ('fremdes JSON', '{"a":1}', 'keine Sicherung'), ('leer', '', 'keine Sicherung'), ('null', 'null', 'keine Sicherung'),
-                                   ('neueres Format', json.dumps({**gut, 'format': 2}), 'neuer als deine App'), ('anderes Modell', json.dumps({**gut, 'modell': 'x'}), 'anderen Rollermodell')]:
+                                   ('neueres Format', json.dumps({**gut, 'format': 3}), 'neuer als deine App'), ('nur Kaputtes', json.dumps({**gut, 'fahrzeuge': [5, {'id': '../x', 'name': 'x', 'daten': {}}]}), 'kein Fahrzeug lesbar')]:
             g = tmp/'x.json'; g.write_text(inhalt); await neu.set_input_files('#si-datei', g); await neu.wait_for_function('t=>document.getElementById("si-txt").textContent.includes(t)', arg=text)
             pruefe(f'Abgelehnt: {name}', await neu.is_hidden('#si-frage') and await neu.evaluate(SP) == alt)
-        k = json.loads(f.read_text()); k['daten']['heft'] += [{'id': 'q', 'datum': '2026-99-01'}, 5, {'id': '"><b>', 'datum': '2026-01-01', 'km': None, 'notiz': '<b>x</b>', 'wart': 'kerze'}]; k['daten']['done'] = {'c-hupe-1': 1, '__x': 1, 'c-hupe-2': '<b>'}; k['daten']['chk'] = []
+        k = json.loads(f.read_text()); d0 = k['fahrzeuge'][0]['daten']; d0['heft'] += [{'id': 'q', 'datum': '2026-99-01'}, 5, {'id': '"><b>', 'datum': '2026-01-01', 'km': None, 'notiz': '<b>x</b>', 'wart': 'kerze'}]; d0['done'] = {'c-hupe-1': 1, '__x': 1, 'c-hupe-2': '<b>'}; d0['chk'] = []
         g = tmp/'x.json'; g.write_text(json.dumps(k)); await neu.set_input_files('#si-datei', g); await neu.wait_for_selector('#si-ja'); pruefe('Unlesbares wird gemeldet', 'nicht übernommen: 2' in await neu.inner_text('#si-frage'))
         await neu.click('#si-ja'); s = await neu.evaluate(SP); pruefe('Nur Gültiges übernommen', len(s['vespa-lx50-heft']) == 4 and s['vespa-lx50-done'] == {'c-hupe-1': 1} and s['vespa-lx50-chk'] == {}, s)
         # Speicher voll: nichts darf halb überschrieben sein
@@ -97,7 +97,7 @@ async def main():
 
         # iPhone-Weg nachgestellt: Teilen statt Download
         ios = await seite(); await ios.add_init_script("Object.defineProperty(navigator,'standalone',{value:true});navigator.canShare=()=>true;navigator.share=async d=>{window.geteilt=[d.files[0].name,await d.files[0].text()]}")
-        await ios.goto(U); await ios.click('#si-ex'); await ios.wait_for_function('window.geteilt'); g = await ios.evaluate('window.geteilt'); pruefe('iPhone: Datei wird geteilt', g[0].endswith('.json') and json.loads(g[1])['app'] == 'rollapp')
+        await ios.goto(G); await ios.click('#si-ex'); await ios.wait_for_function('window.geteilt'); g = await ios.evaluate('window.geteilt'); pruefe('iPhone: Datei wird geteilt', g[0].endswith('.json') and json.loads(g[1])['app'] == 'rollapp')
         await ios.evaluate("()=>{navigator.share=async()=>{throw new DOMException('x','AbortError')}}"); await ios.click('#si-ex'); await ios.wait_for_function("document.getElementById('si-txt').textContent.includes('nichts gesichert')"); pruefe('iPhone: Abbruch wird gemeldet', True)
         # Kaputter Speicher darf den Start nicht verhindern
         kap = await seite(); await kap.add_init_script("for(const k of ['done','chk','mv','heft','km'])localStorage.setItem('vespa-lx50-'+k,'{kaputt')"); await kap.goto(U); pruefe('Start mit kaputtem Speicher', 'Noch keine Einträge' in await kap.inner_text('#he-liste'))

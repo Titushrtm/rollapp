@@ -1,5 +1,4 @@
-/* Der Name kommt in den Bericht, die Kennung in den Speicher. Beides nicht ändern, sonst sind gespeicherte Daten weg. */
-const MODELL={id:'vespa-lx50',name:'Vespa LX 50 2-Takt'};
+(()=>{
 
 /* Texte und Tabellen zur Vespa LX 50: Fehlerbilder, Fragenbaum, Erklärungen, Begriffe, Tabellen.
    Schritt: Text oder [Messart, Text]. Ursache: [Teil, Abhilfe, Schwierigkeit 1 bis 3]. go: System,eingebauter Fehler für den Schaltplan. */
@@ -213,3 +212,22 @@ const PINS=[['1','gi-ne','Ausgang Wechselstrom für Fahrlicht, Tachobeleuchtung 
 
 /* Technische Daten */
 const MECH=[['Motor','49,4 cm³, 40 × 39,3 mm, Verdichtung 10,3:1, Gebläsekühlung'],['Vergaser','Dell’Orto PHVA 17,5, Hauptdüse 53, Leerlaufdüse 32, Chokedüse 50'],['Leerlauf','1800 bis 2000 U/min'],['Tank','etwa 8,5 l, davon 2 l Reserve, mindestens 95 Oktan'],['2-Takt-Öl','etwa 1,2 l im eigenen Öltank, die Pumpe mischt selbst'],['Getriebeöl','SAE 80W-90, etwa 85 ml'],['Riemen','mindestens 17,5 mm breit'],['Reifen vorn','110/70-11, 1,6 bar'],['Reifen hinten','120/70-10, 2,0 bar, zu zweit 2,2 bar'],['Bremse vorn','Scheibe 200 mm, hydraulisch, DOT 4'],['Bremse hinten','Trommel 110 mm, Seilzug'],['Sekundärluft','Filter hinter der rechten Seitenverkleidung, bläst Frischluft in den Auspuff'],['Fahrwerk','Vorn Schwinge mit 70 mm Federweg, hinten ein Federbein']];
+
+/* Texte rund um die Tabellen. warnung: steht über allen Fehlerbildern, nie kürzen. */
+const TEXTE={
+warnung:`<p><b>Sicherheit:</b> Zündkabel und grünes Kabel bei laufendem Motor nie anfassen, dort liegt hohe Spannung an. Motor nur draußen laufen lassen. Kein Funke und keine Flamme neben Benzin. Sicherung nie größer als 7,5 A. Bei Bremse und Lenkung im Zweifel Werkstatt.</p>`,
+regel:`<h2>Drei Stromkreise, eine Regel</h2>
+<p>Fast jeder Elektrikfehler lässt sich damit eingrenzen: Schau zuerst, <b>was noch geht</b>. Fällt eine ganze Gruppe aus, liegt der Fehler am Anfang dieser Gruppe.</p>
+<table class="kreis"><thead><tr><th>Geht das auch …</th><th>Zündung</th><th>Fahrlicht</th><th>Batterie&shy;netz</th></tr></thead><tbody>
+<tr><td>bei leerer Batterie?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>ohne Sicherung?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>bei stehendem Motor?</td><td class="no">nein</td><td class="no">nein</td><td>ja</td></tr></tbody></table>
+<p style="margin-top:12px">Zum Batterienetz gehören Anlasser, Bremslicht, Blinker, Hupe, Tankuhr und Öllampe.</p>`,
+stecker:`<h2>Reglerstecker und Kabelfarben</h2>
+<p>Der Regler sitzt vorne hinter der Hupenabdeckung. Er ist Laderegler, Lichtregler und Blinkrelais in einem.</p>`,
+farben:'Farben und ihre Kürzel im Piaggio-Plan',
+checkGut:'Ob die Batterie geladen wird, zeigt nur eine Messung: Bordspannung unter „Werte“.',
+quellen:`<p>Verkabelung und Farben: Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte, Technik und Wartung: Werkstatthandbuch LX 50 sowie Piaggio-Techniknotizen für 50er 2-Takter. Einbauorte und typische Ursachen: Bedienungsanleitung und Vespa-Foren. Batteriewerte im Ruhezustand sind allgemeine Richtwerte für 12-V-Bleibatterien.</p>
+<p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p>
+<p>Rollapp ist ein privates Projekt und stammt nicht von Piaggio.</p>`};
+
+Object.assign(BUCH,{KAT,FEHLER,BAUM,ERK,MESS,LEX,VOR,WERK,WART,WARTPLAN,LADEN,PINS,MECH,TEXTE});
+})();

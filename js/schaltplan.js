@@ -14,7 +14,10 @@ const sw = c => {
   return `<span class="sw" style="background:${b ? `linear-gradient(${C[a][1]} 33%,${C[b][1]} 33% 67%,${C[a][1]} 67%)` : C[a][1]}"></span>`;
 };
 /* Zeichenhilfen. L: stromführende Kabel, O: fertige Zeichnung, W: Kabel zum Antippen, Y: Verschiebung nach unten */
-let L, O, W, Y;
+let L = {},
+  O,
+  W,
+  Y;
 const w = (c, p, net, on, o = {}) => {
   const i = W.push([c, net]) - 1,
     a = p.split(' ').map(Number);
@@ -23,7 +26,7 @@ const w = (c, p, net, on, o = {}) => {
   const [m, s] = c.split('-'),
     dim = S.net && S.net != net ? 0.22 : 1,
     t = o.w || 4;
-  O.w += `<g opacity="${dim}" fill="none" stroke-linejoin="round"><path d="${d}" stroke="var(--ink)" stroke-width="${t + 3}"/><path d="${d}" stroke="${C[m][1]}" stroke-width="${t}"/>${s ? `<path d="${d}" stroke="${C[s][1]}" stroke-width="1.6"/>` : ''}${on ? `<path d="${d}" class="flow${o.ac ? ' ac' : ''}" stroke="${m == 'rs' || s == 'ne' || m == 'bl' || m == 'ne' || m == 've' ? '#fff' : '#c8141c'}" stroke-width="3.4" stroke-linecap="round"/>` : ''}</g>`;
+  O.w += `<g opacity="${dim}" fill="none" stroke-linejoin="round"><path d="${d}" stroke="var(--ink)" stroke-width="${t + 3}"/><path d="${d}" stroke="${C[m][1]}" stroke-width="${t}"/>${s ? `<path d="${d}" stroke="${C[s][1]}" stroke-width="1.6"/>` : ''}${on ? `<path d="${d}" class="flow${o.ac ? ' ac' : ''}" stroke="${C[m][4] || (s && C[s][4] == 2) ? '#fff' : '#c8141c'}" stroke-width="3.4" stroke-linecap="round"/>` : ''}</g>`;
   if (o.l) O.t += `<text x="${o.l[0]}" y="${o.l[1] + Y}" text-anchor="middle" style="font-size:13px" opacity="${dim}">${cs(c)}</text>`;
   O.h += `<path class="hit" data-w="${i}" d="${d}"/>`;
 };
@@ -63,6 +66,7 @@ const pin = (x, y, n) =>
   (O.s += `<g pointer-events="none"><circle cx="${x}" cy="${y + Y}" r="10" fill="var(--ink)"/><text x="${x}" y="${y + Y + 5}" text-anchor="middle" style="fill:var(--bg);font-weight:700">${n}</text></g>`);
 
 function plan() {
+  if (!B) return;
   L = live();
   O = { w: '', s: '', t: '', h: '' };
   W = [];
@@ -94,6 +98,7 @@ function plan() {
 }
 
 function bike() {
+  if (!BILD) return;
   const n = S.sys,
     on = Object.entries(P).filter(([k, p]) => (n == 'all' ? !UEBERSICHT.ohne.includes(k) : p[1].split(' ').includes(n)));
   const seen = [];
@@ -109,14 +114,9 @@ function bike() {
   };
   const wheel = (x, y) =>
     `<circle cx="${x}" cy="${y}" r="29" fill="var(--ink)"/><circle cx="${x}" cy="${y}" r="16" fill="var(--sky)" stroke="var(--bg)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/>`;
-  $('bike').innerHTML = `<path d="M16 222H330" stroke="var(--ink)" stroke-width="3"/>${wheel(62, 190)}${wheel(262, 190)}
- <path d="M96 60L74 186" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M28 178C30 150 58 142 80 152C94 160 98 174 98 184C80 168 50 166 28 178Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
- <path d="M84 60C80 96 92 140 106 172L196 178C204 196 226 200 236 186C244 170 262 158 296 164C312 150 314 124 304 106L292 98H178C168 118 176 146 160 158H130C120 128 118 90 108 58Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
- <path d="M168 98C168 82 188 82 206 86C234 92 262 84 286 88C300 90 300 100 292 101H176C170 101 168 100 168 98Z" fill="var(--ink)"/>
- <path d="M66 44C68 28 88 22 106 28C116 32 116 50 108 58H82C72 58 66 52 66 44Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M108 36L130 30" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M70 34C62 38 62 52 70 56" fill="${L.gine ? '#ffe45c' : 'var(--sky)'}" stroke="var(--ink)" stroke-width="3"/>
- <path d="M178 152h34v-14h34v14l14 10v28l-20 12h-44l-8-22h-10z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M242 104h44v28h-44z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><path d="M302 110h8v18h-6z" fill="var(--btn)" stroke="var(--ink)" stroke-width="2"/>
+  $('bike').innerHTML = `${BILD.form(wheel)}
  ${hs
-   .flatMap(h => WEGE[h])
+   .flatMap(h => WEGE[h] || [])
    .map(a => ph(...a))
    .join('')}
  ${on
@@ -153,12 +153,13 @@ function mehr(id) {
   );
 }
 function info() {
+  if (!B) return;
   const e = $('info'),
     oben = e.firstElementChild ? e.firstElementChild.scrollTop : 0;
   let h;
   if (S.net) {
     const c = [...new Set(W.filter(q => q[1] == S.net).map(q => q[0]))];
-    h = `<b class="h">${c.map(q => sw(q) + cn(q)).join(' ')}</b>${NET[S.net]}<span class="v">Messgerät zeigt jetzt: ${volt(S.net)}</span>${mehr('n-' + S.net)}`;
+    h = `<b class="h">${c.map(q => sw(q) + cn(q)).join(' ')}</b>${NET[S.net]}${volt(S.net) ? `<span class="v">Messgerät zeigt jetzt: ${volt(S.net)}</span>` : ''}${mehr('n-' + S.net)}`;
   } else if (S.part) {
     const [name, ort, text] = TEIL[S.teil] || [P[S.part][0], P[S.part][3], P[S.part][4]];
     h = `<b class="h">${name}</b>${ort}. ${text}${mehr(MEHR[S.teil] ? S.teil : S.part)}`;
@@ -167,6 +168,7 @@ function info() {
   if (S.mehr) e.firstElementChild.scrollTop = oben;
 }
 function ctl() {
+  if (!ERK.all) return;
   for (const c of ['chips1', 'chips2']) {
     const x = $(c).scrollLeft;
     $(c).innerHTML = Object.entries(SYS)
@@ -174,19 +176,12 @@ function ctl() {
       .join('');
     $(c).scrollLeft = x;
   }
-  $('erk1').innerHTML = erk(S.sys) + `<div style="margin-top:8px"><a class="btn" href="#plan"><b>Im Schaltplan ansehen</b></a></div>`;
+  $('erk1').innerHTML =
+    erk(S.sys) + (B ? `<div style="margin-top:8px"><a class="btn" href="#plan"><b>Im Schaltplan ansehen</b></a></div>` : '');
   $('erk2').innerHTML = erk(S.sys);
-  $('tg').innerHTML =
-    [
-      ['key', 'Zündung'],
-      ['run', 'Motor läuft'],
-      ['start', 'Startknopf'],
-      ['horn', 'Hupe'],
-      ['hi', 'Fernlicht'],
-    ]
-      .map(([k, v]) => `<button data-t="${k}" aria-pressed="${!!S[k]}">${v}</button>`)
-      .join('') +
-    `<button data-t="brake" aria-pressed="${!!S.brake}">Bremse: ${['los', 'vorn', 'hinten'][S.brake]}</button><button data-t="bl" aria-pressed="${!!S.bl}">Blinker: ${['aus', 'links', 'rechts'][S.bl]}</button>`;
+  $('tg').innerHTML = SCHALTER.liste
+    .map(([k, v, st]) => `<button data-t="${k}" aria-pressed="${!!S[k]}">${v}${st ? ': ' + st[S[k]] : ''}</button>`)
+    .join('');
   $('fault').value = S.f;
   $('eff').textContent = F[S.f][1];
   {
@@ -210,12 +205,16 @@ $('fault').onchange = e => {
   const o = S.f;
   S.f = e.target.value;
   S.back = '';
-  if (['cdi', 'kill', 'sup', 'pu', 'plug'].includes(o) || S.f == 'none') S.run = S.key;
+  SCHALTER.defekt?.(o);
   all();
 };
 $('pins').innerHTML = PINS.map(([n, c, t]) => `<tr><td><b>${n}</b> &nbsp;${c ? sw(c) + ' ' + cn(c) : 'leer'}</td><td>${t}</td></tr>`).join(
   '',
 );
+if (BILD) {
+  $('bike').setAttribute('viewBox', BILD.feld);
+  $('bike').setAttribute('aria-label', BILD.text);
+}
 $('leg').innerHTML = Object.keys(C)
   .map(k => `<li>${sw(k)}<span>${C[k][0]} (${C[k][3]})</span></li>`)
   .join('');

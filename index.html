@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de" data-version="eaebfa7e"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rollapp: Reparaturbuch</title>
-<meta name="description" content="Reparaturbuch für die Vespa LX 50 2-Takt (Vergaser), auch ohne Internet.">
+<meta name="description" content="Reparaturbuch für deine Fahrzeuge, auch ohne Internet.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#13222a" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#eaf2f3" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="Rollapp">
@@ -10,30 +10,30 @@
 <link rel="stylesheet" href="css/app.css">
 </head><body>
 
+<header id="kopf"><a href="#garage">Garage</a><b id="kopf-name"></b></header>
 <nav id="nav" aria-label="Bereiche"><a href="#start">Start</a><a href="#fehler">Fehler</a><a href="#plan">Plan</a><a href="#wissen">Wissen</a><a href="#werte">Werte</a><a href="#heft">Heft</a></nav>
 
 <main>
-<section class="sky" data-v="start">
-<h1>Vespa LX 50, 2&#8209;Takt</h1>
-<p>Dein Reparaturbuch für das Vergaser-Modell, Baujahr 2005 bis 2009. Du brauchst kein Vorwissen.</p>
-<div id="weiter"></div>
-<div class="big"><a href="#fehler"><b>Etwas ist kaputt</b>Fragen beantworten, Fehler finden</a><a href="#check"><b>Ganzen Roller prüfen</b>Kurze Tests, dann eine Liste mit Fehlern</a><a href="#plan"><b>Kabel verfolgen</b>Schaltplan zum Antippen</a><a href="#wissen"><b>Erst mal verstehen</b>Messen, Begriffe, Motor</a><a href="#heft"><b>Mein Heft</b>Wartung, Reparaturen, Sicherung</a></div>
+<section class="sky" data-v="garage">
+<h1>Meine Garage</h1>
+<p>Tipp auf dein Fahrzeug.</p>
+<ul id="ga"></ul>
+<p id="ga-leer" hidden>Deine Garage ist leer. Füg zuerst ein Fahrzeug hinzu.</p>
+<div><button id="ga-neu">Fahrzeug hinzufügen</button></div>
+<form id="ga-form" hidden novalidate><h2 id="ga-titel" tabindex="-1">Neues Fahrzeug</h2>
+<label for="ga-modell">Welches Fahrzeug?</label><select id="ga-modell"></select>
+<p id="ga-hinweis">Dafür gibt es noch kein Reparaturbuch. Kilometerstand und Reparaturen kannst du trotzdem schon eintragen.</p>
+<label for="ga-name">Name</label><input id="ga-name" maxlength="40" autocomplete="off" placeholder="z. B. Meine Vespa">
+<p id="ga-fehler" class="m" role="alert"></p>
+<div class="tg"><button class="go">Speichern</button><button type="button" id="ga-ab">Abbrechen</button><button type="button" id="ga-weg">Löschen</button></div></form>
+<p id="ga-txt" role="status"></p>
 </section>
-<section data-v="start">
-<h2>Drei Stromkreise, eine Regel</h2>
-<p>Fast jeder Elektrikfehler lässt sich damit eingrenzen: Schau zuerst, <b>was noch geht</b>. Fällt eine ganze Gruppe aus, liegt der Fehler am Anfang dieser Gruppe.</p>
-<table class="kreis"><thead><tr><th>Geht das auch …</th><th>Zündung</th><th>Fahrlicht</th><th>Batterie&shy;netz</th></tr></thead><tbody>
-<tr><td>bei leerer Batterie?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>ohne Sicherung?</td><td>ja</td><td>ja</td><td class="no">nein</td></tr><tr><td>bei stehendem Motor?</td><td class="no">nein</td><td class="no">nein</td><td>ja</td></tr></tbody></table>
-<p style="margin-top:12px">Zum Batterienetz gehören Anlasser, Bremslicht, Blinker, Hupe, Tankuhr und Öllampe.</p>
-</section>
-<section class="sky" data-v="start">
-<h2>Wo sitzt was?</h2>
-<p>System wählen, dann auf eine Nummer tippen.</p>
-<div class="scroll" id="chips1" role="group" aria-label="System wählen"></div>
-<div class="erk" id="erk1"></div>
-<div class="hg"><svg id="bike" viewBox="0 0 340 232" role="img" aria-label="Roller von links mit den Teilen des gewählten Systems"></svg><ol id="parts"></ol></div>
-</section>
-<section data-v="start"><div id="inst">
+<section class="soft" data-v="garage"><h2>Sicherung</h2>
+<p>Deine Daten liegen nur auf diesem Gerät. Löschst du die App, sind sie weg. Speicher darum ab und zu eine Sicherung, zum Beispiel in deiner Cloud. Sie enthält alle Fahrzeuge.</p>
+<div class="tg"><button id="si-ex">Sicherung speichern</button><button id="si-im">Sicherung einlesen</button></div>
+<input type="file" id="si-datei" accept=".json,application/json" hidden aria-label="Sicherung auswählen">
+<div id="si-frage" class="warn" tabindex="-1" hidden></div><p id="si-txt" role="status"></p></section>
+<section data-v="garage"><div id="inst">
 <h2>Als App speichern</h2>
 <p>Dann startet das Reparaturbuch vom Home-Bildschirm und läuft auch ohne Internet.</p>
 <button id="inst-knopf" class="go" hidden style="margin-bottom:14px">Jetzt installieren</button>
@@ -43,13 +43,28 @@
 <details id="was-neu"><summary>Was ist neu?</summary><div id="versionen"></div></details>
 </section>
 
-<section class="sky" data-v="fehler">
+<section class="sky" data-v="start">
+<h1 id="fz-titel"></h1>
+<p id="fz-text"></p>
+<div id="weiter"></div>
+<div class="big"><a href="#fehler"><b>Etwas ist kaputt</b>Fragen beantworten, Fehler finden</a><a href="#check"><b><span data-wort="Ganz"></span> prüfen</b>Kurze Tests, dann eine Liste mit Fehlern</a><a href="#plan"><b>Kabel verfolgen</b>Schaltplan zum Antippen</a><a href="#wissen"><b>Erst mal verstehen</b>Messen, Begriffe, Motor</a><a href="#heft"><b>Mein Heft</b>Wartung, Reparaturen, Kilometer</a></div>
+</section>
+<section data-v="start" data-b="regel" data-text="regel"></section>
+<section class="sky" data-v="start" data-b="bild">
+<h2>Wo sitzt was?</h2>
+<p>System wählen, dann auf eine Nummer tippen.</p>
+<div class="scroll" id="chips1" role="group" aria-label="System wählen"></div>
+<div class="erk" id="erk1"></div>
+<div class="hg"><svg id="bike" role="img"></svg><ol id="parts"></ol></div>
+</section>
+
+<section class="sky" data-v="fehler" data-b="fragen">
 <h2>Finde den Fehler mit ein paar Fragen</h2>
 <div class="wz" id="wz" aria-live="polite"></div>
-<p style="margin:14px auto 0"><a class="btn" href="#check">Ich weiß es nicht: ganzen Roller prüfen</a></p>
+<p data-nur="check" style="margin:14px auto 0"><a class="btn" href="#check">Ich weiß es nicht:&nbsp;<span data-wort="ganz"></span>&nbsp;prüfen</a></p>
 </section>
-<section data-v="fehler">
-<div class="warn"><p><b>Sicherheit:</b> Zündkabel und grünes Kabel bei laufendem Motor nie anfassen, dort liegt hohe Spannung an. Motor nur draußen laufen lassen. Kein Funke und keine Flamme neben Benzin. Sicherung nie größer als 7,5 A. Bei Bremse und Lenkung im Zweifel Werkstatt.</p></div>
+<section data-v="fehler" data-b="fehler">
+<div class="warn" data-text="warnung"></div>
 <h2>Alle Fehlerbilder</h2>
 <p>Die Schritte gehen von einfach nach schwer. Hak ab, was du geprüft hast. „Selbst“ schafft jeder, „Geübt“ braucht Zeit und Werkzeug, „Werkstatt“ braucht Spezialwerkzeug oder Erfahrung.</p>
 <div><label for="q" style="display:block"><b>Suchen</b></label><input type="search" id="q" placeholder="z. B. Blinker, ruckelt, Öl" autocomplete="off"></div>
@@ -57,22 +72,22 @@
 <div id="fl"></div><p id="leer" hidden>Nichts gefunden. Versuch ein kürzeres Wort oder nutze die Fragen oben.</p>
 </section>
 
-<section class="sky" data-v="check">
+<section class="sky" data-v="check" data-b="check">
 <h2>Rundum-Check</h2>
 <p>Teste der Reihe nach. „Ja“ heißt: in Ordnung. Du kannst Fragen auslassen. Aus der Kombination ergibt sich, wo der Fehler sitzt.</p>
 <div class="bar" aria-hidden="true"><i id="ckb"></i></div><p id="ckn" style="margin:0 auto"></p>
 </section>
-<section data-v="check"><div id="ck"></div></section>
-<section class="soft" data-v="check" id="ergs"><h2>Ergebnis</h2><div id="erg" aria-live="polite"></div>
+<section data-v="check" data-b="check"><div id="ck"></div></section>
+<section class="soft" data-v="check" data-b="check" id="ergs"><h2>Ergebnis</h2><div id="erg" aria-live="polite"></div>
 <div class="tg"><button id="bk">Bericht kopieren</button><button id="ckr">Check neu beginnen</button></div><p id="bkt" aria-live="polite" style="margin:0 auto"></p><textarea id="rep" hidden readonly aria-label="Bericht"></textarea>
 <p style="margin-top:12px">Der Bericht enthält Check, Messwerte und abgehakte Schritte. Praktisch, wenn du jemanden fragst oder in die Werkstatt gehst.</p></section>
 
-<section data-v="plan">
+<section data-v="plan" data-b="plan">
 <h2>Schaltplan zum Antippen</h2>
 <div class="scroll" id="chips2" role="group" aria-label="System wählen"></div>
 <details id="lesen"><summary>So liest du den Plan</summary><p>Jede farbige Linie ist ein Kabel in seiner echten Farbe. Wandernde Striche heißen: Es führt gerade Strom. Ein schwarzer Punkt verbindet Kabel. Kreuzen sie sich ohne Punkt, haben sie nichts miteinander zu tun. Die drei Balken am Ende sind Masse, also der Rahmen. Nummern im Kreis sind die Pins am Stecker. „ge/sw“ heißt gelbes Kabel mit schwarzem Streifen.</p><p>Tipp ein Kabel an: Dann siehst du, wohin es geht und was ein Messgerät dort jetzt anzeigen würde.</p></details>
 <div class="pg" style="margin-top:14px">
-<div class="side"><div class="ctl"><p style="margin-bottom:6px"><b>Schalter am Roller</b></p><div class="tg" id="tg" role="group" aria-label="Schalter am Roller"></div>
+<div class="side"><div class="ctl"><p style="margin-bottom:6px"><b>Schalter am <span data-wort="am"></span></b></p><div class="tg" id="tg" role="group" aria-label="Schalter"></div>
 <label for="fault"><b>Defekt einbauen</b> und sehen, was ausfällt</label>
 <select id="fault"></select><p id="eff" aria-live="polite"></p><p id="fix" style="margin:8px 0 0"></p></div><div class="erk" id="erk2"></div></div>
 <div class="dia"><div class="pbox"><svg id="sch" role="group" aria-label="Schaltplan"></svg></div>
@@ -80,45 +95,33 @@
 </div>
 </section>
 
-<section class="sky" data-v="wissen" id="messen">
+<section class="sky" data-v="wissen" data-b="messen" id="messen">
 <h2>Messen mit dem Multimeter</h2>
-<p>Du brauchst nur fünf Messungen. Wähl eine, dann stellt sich das Messgerät richtig ein.</p>
+<p>Du brauchst nur <span id="mm-zahl"></span>. Wähl eine, dann stellt sich das Messgerät richtig ein.</p>
 <div class="scroll" id="mms" role="group" aria-label="Messung wählen"></div>
 <div class="mm"><svg id="mm" viewBox="0 0 300 250" role="img" aria-label="Multimeter mit eingestelltem Drehschalter"></svg><div id="mmt"></div></div>
 </section>
-<section data-v="wissen">
+<section data-v="wissen" data-b="vor">
 <div class="two"><div><h2>Bevor du anfängst</h2><ol id="vor"></ol></div><div><h2>Das brauchst du</h2><ul id="werk"></ul></div></div>
 </section>
-<section data-v="wissen" style="padding-top:0"><h2>Batterie richtig laden</h2><ol id="laden" style="padding-left:22px;margin-top:0"></ol></section>
-<section class="soft" data-v="wissen">
-<h2>So fährt der Roller</h2>
-<div class="mg">
-<figure><svg id="eng" viewBox="0 60 340 230" role="img" aria-label="Zweitaktmotor mit Variomatik in Bewegung"></svg>
-<label for="gas"><b>Gas geben</b></label><input type="range" id="gas" min="0" max="100" value="45"><figcaption><span id="engt"></span> Vereinfacht: Zwischen Kupplung und Rad sitzt noch das Getriebe.</figcaption>
-<p style="margin-top:12px"><b>Zwei Takte:</b> Der Kolben geht hoch. Oben wird das Gemisch zusammengedrückt, unten strömt neues ins Kurbelgehäuse. Der Funke zündet, der Kolben wird nach unten gedrückt. Dabei gehen die Abgase raus und frisches Gemisch strömt nach.</p></figure>
-<figure><svg id="fuel" viewBox="0 0 340 322" role="img" aria-label="Weg von Benzin, Öl und Luft zum Motor"></svg>
-<figcaption>Der Benzinhahn öffnet nur, wenn der Motor dreht und Unterdruck zieht. Tropft er im Stand, ist er defekt. Das 2-Takt-Öl mischt die Pumpe selbst dazu, du tankst also normales Benzin.</figcaption></figure>
-</div></section>
-<section data-v="wissen"><h2>Begriffe kurz erklärt</h2><div class="lex" id="lex"></div></section>
+<section data-v="wissen" data-b="laden" style="padding-top:0"><h2>Batterie richtig laden</h2><ol id="laden" style="padding-left:22px;margin-top:0"></ol></section>
+<section class="soft" data-v="wissen" data-b="motor" id="motor"></section>
+<section data-v="wissen" data-b="lex"><h2>Begriffe kurz erklärt</h2><div class="lex" id="lex"></div></section>
 
-<section data-v="werte"><h2>Messwerte prüfen</h2><p>Trag ein, was dein Messgerät zeigt. Die Seite sagt dir, ob es passt. Bei keinem Durchgang schreib OL.</p>
+<section data-v="werte" data-b="werte"><h2>Messwerte prüfen</h2><p>Trag ein, was dein Messgerät zeigt. Die Seite sagt dir, ob es passt. Bei keinem Durchgang schreib OL.</p>
 <div id="mw"></div>
 </section>
-<section class="sky" data-v="werte"><h2>Reglerstecker und Kabelfarben</h2>
-<p>Der Regler sitzt vorne hinter der Hupenabdeckung. Er ist Laderegler, Lichtregler und Blinkrelais in einem.</p>
+<section class="sky" data-v="werte" data-b="stecker"><div data-text="stecker"></div>
 <table class="stack"><thead><tr><th>Pin und Kabel</th><th>Aufgabe</th></tr></thead><tbody id="pins"></tbody></table>
-<h3>Farben und ihre Kürzel im Piaggio-Plan</h3><ul class="leg" id="leg"></ul></section>
-<section data-v="werte"><h2>Technische Daten</h2><div class="dl" id="mech"></div></section>
-<section class="soft" data-v="werte"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div><p style="margin-top:14px"><a class="btn" href="#heft">Was ist bei mir fällig?</a></p></section>
-<section data-v="werte"><h2>Quellen und Genauigkeit</h2>
-<p>Verkabelung und Farben: Piaggio-Schaltplan „Vespa LX 50 2T“. Messwerte, Technik und Wartung: Werkstatthandbuch LX 50 sowie Piaggio-Techniknotizen für 50er 2-Takter. Einbauorte und typische Ursachen: Bedienungsanleitung und Vespa-Foren. Batteriewerte im Ruhezustand sind allgemeine Richtwerte für 12-V-Bleibatterien.</p>
-<p>Die Lage im Rollerbild ist schematisch. Batterie: Das Handbuch nennt 12 V 4 Ah, der Schaltplan 9 Ah. Nimm die Größe, die in deinem Batteriefach steckt. Weicht eine Kabelfarbe bei dir ab, zählt dein Kabelbaum.</p>
-<p>Rollapp ist ein privates Projekt und stammt nicht von Piaggio.</p></section>
+<h3 data-text="farben"></h3><ul class="leg" id="leg"></ul></section>
+<section data-v="werte" data-b="daten"><h2>Technische Daten</h2><div class="dl" id="mech"></div></section>
+<section class="soft" data-v="werte" data-b="wart"><h2>Wartung nach Plan</h2><div class="dl" id="wart"></div><p style="margin-top:14px"><a class="btn" href="#heft">Was ist bei mir fällig?</a></p></section>
+<section data-v="werte" data-b="quellen"><h2>Quellen und Genauigkeit</h2><div data-text="quellen"></div></section>
 
 <section class="sky" data-v="heft"><h2>Mein Kilometerstand</h2>
 <form id="km-form" class="km" novalidate><label for="km-ein">Was zeigt dein Tacho?</label><span><input id="km-ein" inputmode="numeric" autocomplete="off" placeholder="z. B. 12345"> km <button class="go">Speichern</button></span></form>
 <p id="km-txt" role="status" style="margin:8px auto 0"></p></section>
-<section data-v="heft"><h2>Wartung</h2>
+<section data-v="heft" data-b="wartung"><h2>Wartung</h2>
 <p id="wa-immer"></p><div id="wa"></div>
 <p style="margin-top:14px">Die Abstände stehen unter <a href="#werte">Werte</a>. „Bald“ heißt: in höchstens 500 km oder 60 Tagen.</p></section>
 <section class="soft" data-v="heft" id="verlauf"><h2>Verlauf</h2>
@@ -130,28 +133,11 @@
 <p id="he-fehler" class="m" role="alert"></p>
 <div class="tg"><button class="go">Speichern</button><button type="button" id="he-ab">Abbrechen</button></div></form>
 <p id="he-txt" role="status"></p><ul id="he-liste"></ul></section>
-<section data-v="heft"><h2>Sicherung</h2>
-<p>Deine Daten liegen nur auf diesem Gerät. Löschst du die App, sind sie weg. Speicher darum ab und zu eine Sicherung, zum Beispiel in deiner Cloud.</p>
-<div class="tg"><button id="si-ex">Sicherung speichern</button><button id="si-im">Sicherung einlesen</button></div>
-<input type="file" id="si-datei" accept=".json,application/json" hidden aria-label="Sicherung auswählen">
-<div id="si-frage" class="warn" tabindex="-1" hidden></div><p id="si-txt" role="status"></p></section>
+<section data-v="heft"><h2>Sicherung</h2><p>Deine Daten liegen nur auf diesem Gerät. Eine Sicherung für alle Fahrzeuge speicherst du in der Garage.</p><p><a class="btn" href="#garage">Zur Garage</a></p></section>
 </main>
 <div id="neu" role="status" hidden><div id="neu-text"></div><button id="neu-ok">OK</button></div>
 
-<!-- Reihenfolge wichtig: erst das Modell, dann die App -->
-<script src="modelle/vespa-lx50/inhalte.js"></script>
-<script src="modelle/vespa-lx50/diagnose.js"></script>
-<script src="modelle/vespa-lx50/schaltplan.js"></script>
-<script src="modelle/vespa-lx50/mehr.js"></script>
-<script src="js/kern.js"></script>
-<script src="js/schaltplan.js"></script>
-<script src="js/fehlersuche.js"></script>
-<script src="js/pruefen.js"></script>
-<script src="js/wissen.js"></script>
-<script src="js/wartung.js"></script>
-<script src="js/verlauf.js"></script>
-<script src="js/sicherung.js"></script>
-<script src="js/ansichten.js"></script>
-<script src="js/version.js"></script>
-<script src="js/pwa.js"></script>
+<!-- start.js lädt das Reparaturbuch des gewählten Fahrzeugs und danach die App -->
+<script src="modelle/liste.js"></script>
+<script src="js/start.js"></script>
 </body></html>

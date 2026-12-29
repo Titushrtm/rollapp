@@ -1,5 +1,6 @@
 /* Fragen */
 function wiz() {
+  if (!BAUM) return;
   const n = S.wz.at(-1),
     b = S.wz.length > 1 ? '<button data-wb>Zurück</button><button data-wr>Von vorn</button>' : '';
   let h = '';
@@ -29,7 +30,7 @@ $('fl').innerHTML = Object.entries(KAT)
               })
               .join(
                 '',
-              )}</ol><table class="urs"><thead><tr><th>Mögliche Ursache</th><th>Abhilfe</th><th>Wer</th></tr></thead><tbody>${f.u.map(u => `<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td class="lv lv${u[2]}">${LV[u[2]]}</td></tr>`).join('')}</tbody></table><div class="tg">${f.go ? `<button data-go="${f.go}">Im Schaltplan zeigen</button>` : ''}<button data-rep="${f.id}">Reparatur eintragen</button><button data-un="${f.id}">Häkchen löschen</button></div></details>`,
+              )}</ol><table class="urs"><thead><tr><th>Mögliche Ursache</th><th>Abhilfe</th><th>Wer</th></tr></thead><tbody>${f.u.map(u => `<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td class="lv lv${u[2]}">${LV[u[2]]}</td></tr>`).join('')}</tbody></table><div class="tg">${f.go && B ? `<button data-go="${f.go}">Im Schaltplan zeigen</button>` : ''}<button data-rep="${f.id}">Reparatur eintragen</button><button data-un="${f.id}">Häkchen löschen</button></div></details>`,
         )
         .join('')}</div>`,
   )

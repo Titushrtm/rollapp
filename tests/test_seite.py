@@ -17,7 +17,7 @@ async def main():
  for(const k in BAUM)if(!seen.has(k))o.push('verwaist '+k);const nie=ids.filter(i=>!ziel.has(i));
  for(const k in ERK)ERK[k][1].forEach(i=>ids.includes(i)||o.push('ERK '+i));return{fehler:o,Fehlerbilder:ids.length,Schritte:FEHLER.reduce((a,f)=>a+f.s.length,0),Defekte:opt.length-1,Pfade:pf,ohneFrage:nie}}'''))
         # Links und Ansichten
-        print('Links',await ev("[...document.querySelectorAll('a[href^=\"#\"]')].filter(a=>!['start','fehler','check','plan','wissen','werte','heft'].includes(a.hash.slice(1))&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)"))
+        print('Links',await ev("[...document.querySelectorAll('a[href^=\"#\"]')].filter(a=>!['garage','start','fehler','check','plan','wissen','werte','heft'].includes(a.hash.slice(1))&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)"))
         click=lambda s:ev(f"document.querySelector(`{s}`).dispatchEvent(new MouseEvent('click',{{bubbles:true,cancelable:true}}))")
         # alle Defekte: was leuchtet, was sagt das Messgeraet
         await pg.goto(U+'#plan')
@@ -34,7 +34,7 @@ async def main():
         r=[]
         for f in ['none','batt','gnd','fuse','kill']:
             await pg.select_option('#fault',f)
-            r+=await ev('''()=>{const I=document.getElementById('info'),bad=[];for(let i=0;i<document.querySelectorAll('#sch [data-w]').length;i++){document.querySelector(`#sch [data-w="${i}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}));if(/undefined|zeigt jetzt: *$/.test(I.innerText)||I.innerText.length<40)bad.push(i+I.innerText)}return bad}''')
+            r+=await ev('''()=>{const I=document.getElementById('info'),bad=[];for(let i=0;i<document.querySelectorAll('#sch [data-w]').length;i++){document.querySelector(`#sch [data-w="${i}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}));if(/undefined|zeigt jetzt:\\s*</.test(I.innerText+I.innerHTML)||I.innerText.length<40)bad.push(i+I.innerText)}return bad}''')
         print('Kabelinfo',r)
         # Buttons in Anleitungen
         r=await ev('''async()=>{const o=[];const w=()=>new Promise(r=>setTimeout(r,60));for(const f of FEHLER){location.hash='f-'+f.id;await w();const d=document.getElementById('f-'+f.id);if(!d.open||d.closest('[data-v]').hidden)o.push('auf '+f.id);for(const b of d.querySelectorAll('[data-go],[data-mm]')){b.click();await w();const h=location.hash;if(!['#plan','#wissen'].includes(h))o.push(f.id+h);const z=document.querySelector((h=='#plan'?'#fix':'#mmt')+' a');if(!z||z.hash!='#f-'+f.id)o.push('zurueck '+f.id+' '+h);location.hash='f-'+f.id;await w()}}return o}''')
